@@ -372,6 +372,7 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .brow span{font-size:13px;color:var(--mut)}
 .ctr{display:flex;align-items:center;gap:2px;flex:none!important;background:var(--glass);border:1px solid var(--gb);border-radius:14px}
 .ctr button{width:40px;height:40px;border:0;background:transparent;font-size:20px;border-radius:12px}
+.ctr.sug b{color:var(--mut)}
 .ctr b{width:18px;text-align:center;font-variant-numeric:tabular-nums}
 .tg{width:44px;height:44px;border-radius:50%;border:2px solid var(--gb);background:transparent;flex:none;display:grid;place-items:center;font-size:18px}
 .tg.on{background:var(--ag);border-color:transparent;color:#fff}
@@ -690,7 +691,7 @@ const CAPS=[['Tops',['tshirt','shirt','knit','dress']],['Bottoms',['jeans','chin
 const COUNT=['under','socks','swim'];
 function looksOf(L){const on=r=>L.filter(x=>x.cap===r&&S.pk.has(x.id)),t=on(0),dr=t.filter(x=>x.id==='dress').length,base=(t.length-dr)*on(1).length+dr,lay=on(2).length;return{looks:base*(1+lay),base,pieces:t.length+on(1).length+lay}}
 function basicsSheet(L){const d=S.days;return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${d} days</b>: one set a day${d>5?', up to 5, with one wash mid-trip':''}.</span></p><div class="basics">${L.map(row).join('')}</div>`}
-function row(x){const on=S.pk.has(x.id),n=on?x.q:0;return `<div class="brow">${art(x.id)}<div><b>${x.n}</b><span>${x.worn?'Wear it':(I[x.id].l*Math.max(1,x.q)).toFixed(1)+'L'}</span></div>${COUNT.includes(x.id)?`<div class="ctr"><button data-a="qty" data-v="${x.id}" data-d="-1" aria-label="Fewer ${x.n}">−</button><b>${n}</b><button data-a="qty" data-v="${x.id}" data-d="1" aria-label="More ${x.n}">+</button></div>`:`<button class="tg ${ON(on)}" data-a="tog" data-v="${x.id}" aria-pressed="${on}" aria-label="${x.n}"></button>`}</div>`}
+function row(x){const on=S.pk.has(x.id),n=on?x.q:(S.zero&&S.zero.has(x.id)?0:x.q);return `<div class="brow">${art(x.id)}<div><b>${x.n}</b><span>${x.worn?'Wear it':(I[x.id].l*Math.max(1,x.q)).toFixed(1)+'L'}</span></div>${COUNT.includes(x.id)?`<div class="ctr ${on?'':'sug'}"><button data-a="qty" data-v="${x.id}" data-d="-1" aria-label="Fewer ${x.n}">−</button><b>${n}</b><button data-a="qty" data-v="${x.id}" data-d="1" aria-label="More ${x.n}">+</button></div>`:`<button class="tg ${ON(on)}" data-a="tog" data-v="${x.id}" aria-pressed="${on}" aria-label="${x.n}"></button>`}</div>`}
 function wearSheet(L){const cols=CAPS.map(([n],r)=>[n,L.filter(x=>x.cap===r)]),lk=looksOf(L);
 const cp=x=>`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em>×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}</button>`;
 const d=S.days,rc=recN(d);
@@ -722,7 +723,7 @@ case'next':if(S.step===0&&!(S.pc0&&S.pm)){toast('<b>Pick a place and a month</b>
 case'skip':S.needs=[];go(3);break;
 case'city':S.city=v;S.pc0=true;render();break;
 case'month':setMonth(+v);break;
-case'days':S.days=Math.min(7,Math.max(2,S.days+ +v));S.qo={};if(S.auto)build().filter(x=>!x.maybe).forEach(x=>S.pk.add(x.id));render();break;
+case'days':S.days=Math.min(7,Math.max(2,S.days+ +v));S.qo={};S.zero=new Set();if(S.auto)build().filter(x=>!x.maybe).forEach(x=>S.pk.add(x.id));render();break;
 case'budget':S.budget=+v;render();break;
 case'bag':S.bag=v;render();break;
 case'part':S.part=+v;render();break;
@@ -735,7 +736,7 @@ case'group':openSheet(v);break;
 case'close':closeSheet();break;
 case'tog':S.pk.has(v)?S.pk.delete(v):S.pk.add(v);render();break;
 case'packall':packAll();break;
-case'qty':{const x=build().find(y=>y.id===v),cur=S.pk.has(v)?x.q:0,n=Math.max(0,Math.min(9,cur+ +b.dataset.d));if(n===0)S.pk.delete(v);else{S.qo[v]=n;S.pk.add(v)}render();break}
+case'qty':{const x=build().find(y=>y.id===v),z=S.zero||(S.zero=new Set()),cur=S.pk.has(v)||!z.has(v)?x.q:0,n=Math.max(0,Math.min(9,cur+ +b.dataset.d));if(n===0){S.pk.delete(v);z.add(v)}else{S.qo[v]=n;S.pk.add(v);z.delete(v)}render();break}
 case'other':toast('<b>Custom items are next.</b> For now, pick from the list.');break;
 case'swap':{const alt=b.dataset.alt;S.pk.delete(v);if(alt){['top','bottom','layer'].forEach(k=>{if(S[k]===v)S[k]=alt});S.pk.add(alt)}render();toast(stats(build()).full?'<b>Better.</b> Still a bit full.':'<b>Done.</b> The bag closes now.');break}
 case'check':S.ck.has(v)?S.ck.delete(v):S.ck.add(v);render();break;
