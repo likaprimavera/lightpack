@@ -400,6 +400,17 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .screen .g-wear .art svg,.screen .g-basics .art svg{position:absolute;left:50%;top:50%;width:52px;height:52px}
 .screen .g-wear .art svg:first-child,.screen .g-basics .art svg:first-child{transform:translate(-80%,-62%)}
 .screen .g-wear .art svg:nth-child(2),.screen .g-basics .art svg:nth-child(2){width:50px;height:50px;transform:translate(-22%,-40%)}
+.start{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:24px var(--e) 8px}
+.drop{position:relative;height:clamp(240px,42svh,330px);width:100%;overflow:hidden}
+.drop .bag{position:absolute;left:50%;bottom:6px;width:190px;height:auto;transform:translateX(-50%)}
+.fall{position:absolute;left:50%;top:calc(100% - 212px);width:66px;height:66px;margin-left:-33px;opacity:0;z-index:2;animation:fall 4s cubic-bezier(.5,0,.75,.4) infinite;animation-delay:calc(var(--i)*.5s)}
+.fall svg{width:100%;height:100%}
+@keyframes fall{0%{transform:translate(var(--x),-150px) rotate(var(--r));opacity:0}8%{opacity:1}55%{transform:translate(calc(var(--x)*.25),40px) rotate(calc(var(--r)*-1)) scale(.8);opacity:1}68%,100%{transform:translate(0,70px) scale(.35);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fall{animation:none;opacity:1;transform:translate(calc(var(--x)*2.4),calc(var(--i)*-12px - 40px)) rotate(var(--r)) scale(.7)}}
+.itx{display:flex;flex-direction:column;gap:8px}
+.itx .brand{font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--ag);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start}
+.itx .h{font-size:44px;line-height:1;letter-spacing:-.02em}
+.itx p{font-size:17px;line-height:1.45;color:var(--mut);max-width:30ch}
 .intro2{font-size:15px;color:var(--mut);line-height:1.45}
 .rec{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mut);margin-bottom:10px}
 .rec i{font-size:20px;color:var(--ring);flex:none;margin-top:-1px}
@@ -614,7 +625,7 @@ function miniBag(b){const s=b===15?.74:b===20?.87:1;return `<svg viewBox="0 0 60
 const BODY='M44 64Q44 40 68 40H132Q156 40 156 64V196Q156 212 140 212H60Q44 212 44 196Z';
 function bagSvg(p,o){const ty=v=>((1-Math.min(Math.max(v,0),1))*172).toFixed(1);return `<svg class="bag ${o.full?'full':''}" viewBox="0 0 200 232" aria-hidden="true"><defs><clipPath id="${o.id}"><path d="${BODY}"/></clipPath></defs><ellipse cx="104" cy="222" rx="72" ry="8" fill="var(--shd)"/><path d="M54 74C30 98 32 162 46 198M146 74C170 98 168 162 154 198" stroke="#22382B" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M82 42C82 18 118 18 118 42" stroke="#22382B" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${BODY}" fill="var(--empty)"/><g clip-path="url(#${o.id})"><g class="lvl" data-to="${ty(p)}" style="transform:translateY(${ty(o.from??p)}px)"><rect x="40" y="38" width="120" height="180" class="lf"/><rect x="40" y="38" width="120" height="5" fill="rgba(255,255,255,.3)"/></g>${o.res?`<rect x="40" y="40" width="120" height="26" fill="url(#lpH)"/>`:''}</g><path d="${BODY}" fill="url(#lpS)"/><path d="${BODY}" fill="none" stroke="#22382B" stroke-width="4"/><path d="M66 130H134Q140 130 140 136V182Q140 190 132 190H68Q60 190 60 182V136Q60 130 66 130Z" fill="none" stroke="rgba(20,30,24,.5)" stroke-width="2.5"/><path d="M68 142H132" stroke="rgba(20,30,24,.5)" stroke-width="2" stroke-dasharray="3 3"/><path d="M52 60Q100 50 148 60" stroke="#22382B" stroke-width="3" stroke-dasharray="${o.closed?'0':'5 5'}" fill="none"/><rect x="${o.closed?140:96}" y="${o.closed?54:50}" width="10" height="14" rx="3" fill="${o.closed?'#FF5A1F':'#22382B'}"/></svg>`}
 
-const fresh=()=>({step:0,city:'edi',month:10,part:null,pc0:false,pm:false,days:3,bag:'pack',goals:[],budget:0,smart:false,top:'tshirt',bottom:'jeans',layer:'hoodie',needs:['meds'],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false,qo:{}});
+const fresh=()=>({intro:true,step:0,city:'edi',month:10,part:null,pc0:false,pm:false,days:3,bag:'pack',goals:[],budget:0,smart:false,top:'tshirt',bottom:'jeans',layer:'hoodie',needs:['meds'],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false,qo:{}});
 let S=fresh();
 const city=()=>CITIES.find(c=>c.id===S.city);
 const pc=()=>city().cl[S.month];
@@ -674,6 +685,9 @@ return `${hdr()}<div class="pad"><div><span class="tag">${city().n} · ${MONL[S.
 <div class="lay">${tile(GR[0])}${tile(GR[1])}${tile(GR[2])}<div class="bw">${bagSvg(s.p,{id:'bg1',full:s.full,res:s.res,from:S.prevP})}<div class="pct"><b>${Math.round(s.p*100)}<small>%</small></b><span>${s.full?'Too full to close':s.used===0?'Empty. Tap a group.':s.left.toFixed(1)+'L free'}</span></div></div>${tile(GR[3])}${tile(GR[4])}${tile(GR[5])}</div>
 ${sg?`<div class="fullb"><div><b>Bag’s full</b>${sg.t}</div><button data-a="swap" data-v="${sg.id}" data-alt="${sg.alt||''}">${sg.b}</button></div>`:''}
 </div><div class="cta"><button class="btn" data-a="${allIn?'next':'packall'}">${allIn?'Night-before check':'Pack the suggested items'}</button></div>`}
+function vIntro(){const F=[['tshirt',-46,-14],['jeans',38,12],['socks',-18,20],['hoodie',30,-10],['passport',-36,16],['charger',20,-18],['cap',-8,10],['brush',44,24]];
+return `<div class="start"><div class="drop" aria-hidden="true">${bagSvg(.72,{id:'bgI',from:0})}${F.map(([id,x,r],i)=>`<span class="fall" style="--i:${i};--x:${x}px;--r:${r}deg">${art(id)}</span>`).join('')}</div>
+<div class="itx"><span class="brand">LightPack</span><h1 class="h">Pack calculator</h1><p>Everything you need for a short trip, worked out to fit one small bag.</p></div></div><div class="cta"><button class="btn" data-a="start">Calculate pack</button></div>`}
 function vCheck(){const p=P(),L=build(),s=stats(L),miss=L.filter(x=>x.ess&&!S.pk.has(x.id)),inb=L.filter(x=>S.pk.has(x.id)),ok=!s.full;
 return `${hdr()}<div class="pad"><h2 class="h">Night-before check</h2><p class="sub">${city().n}, ${MONL[S.month]}. ${p.t}.</p>
 <div class="nb">${bagSvg(s.p,{id:'bg2',full:s.full,closed:ok,res:s.res,from:s.p})}<div><b class="${ok?'ok':'no'}">${ok?'The bag closes':'It won’t close'}</b><span>${Math.round(s.p*100)}% full · ${s.used.toFixed(1)} of ${s.cap.toFixed(0)}L usable</span></div></div>
@@ -701,7 +715,7 @@ const pt=(el,side)=>{const r=el.getBoundingClientRect();return[side?r.right-R.le
 for(let i=0;i<2;i++)cols[i].forEach(a=>cols[i+1].forEach(b=>{const[x1,y1]=pt(a,1),[x2,y2]=pt(b,0),m=(x1+x2)/2,on=a.classList.contains('on')&&b.classList.contains('on');d+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" class="${on?'ln on':'ln'}"/>`}));
 box.querySelector('.lines').innerHTML=`<defs><linearGradient id="lnG" x1="0" x2="1"><stop offset="0" stop-color="#F2682A"/><stop offset=".55" stop-color="#E0336E"/><stop offset="1" stop-color="#7B4DE8"/></linearGradient></defs>`+d}
 function fly(id){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const scrn=$('#app'),SR=scrn.getBoundingClientRect(),t=scr.querySelector('.g-'+I[id].g),b=scr.querySelector('.bw .bag');if(!t||!b)return;const a=t.getBoundingClientRect(),c=b.getBoundingClientRect(),fx=a.left+a.width/2-SR.left-26,fy=a.top+a.height*.4-SR.top-26,tx=c.left+c.width/2-SR.left-26,ty=c.top+c.height*.45-SR.top-26,el=document.createElement('div');el.className='fly';el.innerHTML=art(id);scrn.appendChild(el);const mx=(fx+tx)/2,my=Math.min(fy,ty)-60,r=(Math.random()*60-30)|0;el.animate([{transform:`translate(${fx}px,${fy}px) scale(1) rotate(0)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.3) rotate(${r*2}deg)`,opacity:.4}],{duration:620,easing:'cubic-bezier(.45,0,.6,1)'}).onfinish=()=>el.remove()}
-function render(){const V=[vSetup,vStyle,vNeeds,vLay,vCheck][S.step];const y=scr.scrollTop;scr.innerHTML=V();scr.scrollTop=y;
+function render(){const V=S.intro?vIntro:[vSetup,vStyle,vNeeds,vLay,vCheck][S.step];const y=scr.scrollTop;scr.innerHTML=V();scr.scrollTop=y;
 if(S.sheet){sheet.innerHTML=sheetHtml();requestAnimationFrame(drawCaps)}
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.lvl[data-to]').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));
 if(S.step>=3){S.prevP=stats(build()).p}
@@ -741,6 +755,7 @@ case'other':toast('<b>Custom items are next.</b> For now, pick from the list.');
 case'swap':{const alt=b.dataset.alt;S.pk.delete(v);if(alt){['top','bottom','layer'].forEach(k=>{if(S[k]===v)S[k]=alt});S.pk.add(alt)}render();toast(stats(build()).full?'<b>Better.</b> Still a bit full.':'<b>Done.</b> The bag closes now.');break}
 case'check':S.ck.has(v)?S.ck.delete(v):S.ck.add(v);render();break;
 case'done':{build().filter(x=>x.ess).forEach(x=>S.pk.add(x.id));CHK.forEach(c=>S.ck.add(c[0]));render();const s=stats(build());over.innerHTML=`${bagSvg(s.p,{id:'bg4',closed:!s.full,full:s.full,from:s.p})}<h3>${s.full?'Almost there':'Ready for '+city().n}</h3><p>${s.full?'Take one thing out and the bag closes.':'Essentials in, bag closed. Have a good trip, Mara.'}</p><button class="btn" style="flex:none;width:100%" data-a="restart">Start a new trip</button>`;over.classList.add('on');break}
+case'start':S.intro=false;scr.scrollTop=0;render();$('#app').scrollTop=0;break;
 case'restart':over.classList.remove('on');S=fresh();closeSheet();go(0);break;
 }});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet()});
@@ -750,7 +765,7 @@ const cm=$('#cMonth'),cj=$('#cJump');
 cm.insertAdjacentHTML('beforeend',[[10,'November'],[0,'January'],[6,'July']].map(([m,n])=>`<button class="cb" data-cm="${m}">${n}</button>`).join(''));
 cj.insertAdjacentHTML('beforeend',['Setup','Style','Needs','Flat lay','Check'].map((n,i)=>`<button class="cb" data-cj="${i}">${n}</button>`).join(''));
 cm.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(b){S.pc0=true;setMonth(+b.dataset.cm)}});
-cj.addEventListener('click',e=>{const b=e.target.closest('[data-cj]');if(!b)return;const n=+b.dataset.cj;over.classList.remove('on');if(n>0){S.pc0=S.pm=true}if(n>=3&&!S.auto){S.auto=true;build().filter(x=>!x.maybe).forEach(x=>S.pk.add(x.id))}go(n)});
+cj.addEventListener('click',e=>{const b=e.target.closest('[data-cj]');if(!b)return;const n=+b.dataset.cj;S.intro=false;over.classList.remove('on');if(n>0){S.pc0=S.pm=true}if(n>=3&&!S.auto){S.auto=true;build().filter(x=>!x.maybe).forEach(x=>S.pk.add(x.id))}go(n)});
 $('#cR').addEventListener('click',()=>{over.classList.remove('on');S=fresh();closeSheet();go(0)});
 function cons(){const p=P(),s=stats(build()),f=S.step>=3?s.p:0;$('#cProf').textContent=`${city().n}, ${MONL[S.month]} · ${p.n}`;$('#cPack').textContent=p.pk;$('#cWhy').textContent=p.why;$('#cFillT').textContent=Math.round(f*100)+'%';$('#cFill').style.width=Math.min(100,f*100)+'%';$('#cMeter').classList.toggle('full',S.step>=3&&s.full);
 cm.querySelectorAll('[data-cm]').forEach(b=>b.classList.toggle('on',+b.dataset.cm===S.month));cj.querySelectorAll('[data-cj]').forEach(b=>b.classList.toggle('on',+b.dataset.cj===S.step));document.querySelectorAll('.wc').forEach(b=>b.classList.toggle('on',b.dataset.c===S.city&&+b.dataset.m===S.month))}
