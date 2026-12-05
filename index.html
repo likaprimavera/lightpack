@@ -16,7 +16,7 @@
    COLOUR warm paper table, forest-green bag, ink, one signal red-orange for "don't forget"
    TYPE Schibsted Grotesk 800 display + 400/500 text
    LAYOUT laptop: title and demo console left, phone on a table field bleeding right; phone: title, app, console */
-:root{color-scheme:light dark;--bg:light-dark(#EDE5D6,#181510);--bg2:light-dark(#E3D8C3,#211D17);--app:light-dark(#F8F3EA,#1F1B16);--tile:light-dark(#FFFFFF,#2A251E);--ink:light-dark(#1E1A15,#F2ECE0);--mut:light-dark(#65584A,#B8AC97);--line:light-dark(rgba(30,26,21,.14),rgba(242,236,224,.16));--shd:light-dark(rgba(84,58,28,.2),rgba(0,0,0,.5));--empty:light-dark(#E7DDCB,#3A342B);--forest:#2F4A3A;--acc:#D93A14;--acc2:#FF5A1F;--g:max(5vw,16px)}
+:root{color-scheme:light dark;--bg:light-dark(#EDE5D6,#181510);--bg2:light-dark(#E3D8C3,#211D17);--app:light-dark(#F8F3EA,#1F1B16);--tile:light-dark(#FFFFFF,#2A251E);--ink:light-dark(#1E1A15,#F2ECE0);--mut:light-dark(#65584A,#B8AC97);--line:light-dark(rgba(30,26,21,.14),rgba(242,236,224,.16));--shd:light-dark(rgba(84,58,28,.2),rgba(0,0,0,.5));--empty:light-dark(#E7DDCB,#3A342B);--forest:#2F4A3A;--acc:#D93A14;--acc2:#FF5A1F;--g:max(5vw,16px);--ag:linear-gradient(135deg,#F2682A 0%,#E0336E 55%,#7B4DE8 100%);--ring:#E0336E;--glass:light-dark(rgba(255,255,255,.58),rgba(255,255,255,.08));--gb:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.14));--e:20px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -274,6 +274,51 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 @media(max-width:760px){.sh,.prob,.ppl,.nx{grid-template-columns:minmax(0,1fr)}.wx5{grid-template-columns:repeat(2,minmax(0,1fr))}.route,.cues{grid-template-columns:minmax(0,1fr)}.pitch div{padding:0 6px}.pitch span{display:none}.nav nav{display:none}}
 @media(max-width:600px){.stage{padding:12px 8px 24px}.phone{width:100%;max-width:420px;height:min(800px,calc(100svh - 24px));border-radius:42px;padding:6px;box-shadow:8px 10px 0 var(--shd)}.screen{inset:6px;border-radius:36px}.island{top:6px}.pitch b{font-size:13px}}
 .live>div>small{display:block}
+/* app skin v2: light gradient, glass controls, gradient accent, one edge */
+.screen{background:radial-gradient(110% 55% at 0% 0%,light-dark(#FFE2CC,#3A2230) 0%,transparent 62%),radial-gradient(90% 50% at 100% 35%,light-dark(#E4DCFB,#26234A) 0%,transparent 62%),radial-gradient(120% 55% at 40% 100%,light-dark(#D6ECF7,#132A3C) 0%,transparent 62%),light-dark(#FBF7F2,#15131B)}
+.screen .chip,.screen .mo,.screen .wxc,.screen .stepr,.screen .seg,.screen .bago,.screen .card,.screen .need,.screen .grp,.screen .why,.screen .ci,.screen .priv,.screen .plan,.screen .msel,.screen .nb,.screen .it.on,.screen .ghost{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--gb);box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.1)),0 6px 18px -10px rgba(70,40,90,.28)}
+.screen .chip.on,.screen .mo.on,.screen .seg button.on{background:var(--ag);color:#fff;border-color:transparent}
+.screen .seg button.on small{color:rgba(255,255,255,.85)}
+.screen .seg{border-radius:16px}
+.screen .bago.on,.screen .card.on,.screen .need.on,.screen .plan.on{border-color:transparent;box-shadow:0 0 0 2.5px var(--ring),0 8px 20px -10px rgba(224,51,110,.45)}
+.screen .card.on::after,.screen .need.on::after,.plan.on::after{background:var(--ag);color:#fff}
+.screen .btn{background:var(--ag);color:#fff;box-shadow:0 12px 26px -12px rgba(200,50,110,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.screen .btn2{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--gb)}
+.screen .prog i.on{background:var(--ag)}
+.screen .ghost{border:1px solid var(--gb);color:var(--ring)}
+.screen .grp .mb i{background:var(--ag)}
+.screen .lf{fill:url(#lpA)}
+.screen .bag.full .lf{fill:var(--acc)}
+.cta{background:linear-gradient(to top,light-dark(rgba(246,240,246,.96),rgba(21,19,27,.96)) 70%,transparent)}
+.sheet{background:light-dark(rgba(251,247,242,.9),rgba(28,25,34,.92));-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+.pad{padding:0 var(--e) 18px}
+.ah{padding:2px var(--e) 8px}
+.ah .ib{margin-left:-12px}
+.cta{padding:12px var(--e) 22px}
+.sheet{padding:8px var(--e) 24px}
+.sc{margin-inline:calc(-1 * var(--e));padding-inline:var(--e);scroll-padding-inline:var(--e)}
+.sbar{padding:6px 28px 0}
+.hint{font-weight:400;color:var(--mut)}
+.when{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:8px}
+.msel{position:relative;display:flex;align-items:center;border-radius:16px;height:52px}
+.msel select{appearance:none;-webkit-appearance:none;width:100%;height:100%;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--ink);padding:0 36px 0 14px;cursor:pointer}
+.msel i{position:absolute;right:12px;pointer-events:none;font-size:18px}
+.when .seg{height:52px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wxc{display:block;border-radius:20px;padding:12px 14px}
+.wxt{display:flex;align-items:center;gap:12px}
+.say{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.4;display:flex;gap:10px;align-items:flex-start}
+.av{display:flex;flex:none;padding-top:2px}
+.av i{width:20px;height:20px;border-radius:50%;border:2px solid light-dark(#fff,#2a2530);margin-left:-6px}
+.av i:first-child{margin-left:0;background:#F2A97E}.av i:nth-child(2){background:#8FA9D9}.av i:nth-child(3){background:#B79BE0}
+.bags{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bago{padding:10px 8px;border-radius:18px}
+.bago svg{width:84px;height:60px}
+.plan{width:124px;border-radius:18px;padding:6px 6px 10px;position:relative;text-align:left}
+.plan .pv{border-radius:13px;overflow:hidden;display:block}
+.plan .pv svg{display:block;width:100%;height:auto}
+.plan b{display:block;font-size:14px;font-weight:500;margin:6px 4px 0}
+.plan.on::after{content:"\ea5e";font-family:tabler-icons;position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:15px}
 @media(max-width:600px){html,body{height:100%}body{overflow:hidden;background:var(--app)}.nav,.intro,.band,footer,.deco{display:none!important}.first{display:block;padding:0;height:100%}.stage{margin:0;padding:0;min-height:0;height:100%;background:var(--app);border-radius:0;display:block}.phone{width:100%;max-width:none;height:100svh;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:var(--app)}.screen{inset:0;border-radius:0;padding-top:env(safe-area-inset-top,0px)}.island,.sbar{display:none}.ah{padding-top:8px}.cta{padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}.toast{top:calc(12px + env(safe-area-inset-top,0px))}}
 body.apponly .nav,body.apponly .intro,body.apponly .band,body.apponly footer{display:none}
 body.apponly .first{display:block;padding:0;max-width:none}
@@ -284,6 +329,7 @@ body.apponly .stage{margin:0;min-height:100svh;border-radius:0;padding:24px 16px
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="lpS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".24"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+<linearGradient id="lpA" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#F2682A"/><stop offset=".55" stop-color="#E0336E"/><stop offset="1" stop-color="#7B4DE8"/></linearGradient>
 <pattern id="lpH" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--empty)"/><rect width="3" height="8" fill="rgba(255,90,31,.55)"/></pattern>
 </defs></svg>
 
@@ -298,7 +344,7 @@ body.apponly .stage{margin:0;min-height:100svh;border-radius:0;padding:24px 16px
 <h1>Pack light for the weather you’ll actually get</h1>
 <p class="lead">Pick a place and a month. LightPack lays out a small-bag pack that fits the forecast, your plans and your budget, in under a minute.</p>
 <div class="mara">
-<div><h3>Demo: Mara’s weekend</h3><p>Grad student, 3 days in Edinburgh in November, one 20L bag, tight budget.</p></div>
+<div><h3>Demo: Mara’s weekend</h3><p>Grad student, 3 days in Edinburgh in November, one 30L backpack, tight budget.</p></div>
 <div class="crow" id="cMonth"><span>Switch the month and watch the pack change</span></div>
 <div class="crow" id="cJump"><span>Jump to a screen</span></div>
 <div class="live"><div><small id="cProf">Cool and wet</small><b id="cPack">Rainy City Break</b></div><em id="cFillT">0%</em><div class="meter" id="cMeter"><i id="cFill" style="width:0"></i></div><small id="cWhy"></small></div>
@@ -408,7 +454,7 @@ under:{n:'Underwear',g:'wear',l:0.35,s:()=>sv([['M20 26H80L76 42C66 46 59 54 57 
 socks:{n:'Socks',g:'wear',l:0.35,s:()=>sv([['M24 10H42V54C42 64 35 70 26 68L16 66C10 64 10 56 16 54L24 52Z',C.white],['M60 10H78V54C78 64 71 70 62 68L52 66C46 64 46 56 52 54L60 52Z',C.white]],sc('M24 17H42M24 22H42M60 17H78M60 22H78',C.forest,2.6)+fl('M16 54L24 52V58C20 60 17 62 14 63C11 61 12 56 16 54Z M52 54L60 52V58C56 60 53 62 50 63C47 61 48 56 52 54Z','rgba(0,0,0,.12)'))},
 boots:{n:'Waterproof boots',g:'wear',l:5,s:()=>shoes(C.brown,'#3B2C22',true)},
 trainers:{n:'Trainers',g:'wear',l:4.5,s:()=>shoes('#C9D5DC',C.white,false)},
-trainers2:{n:'Extra trainers',g:'wear',l:4.5,s:()=>shoes('#C9D5DC',C.white,false)},
+trainers2:{n:'Extra trainers',g:'wear',l:5,s:()=>shoes('#C9D5DC',C.white,false)},
 sandals:{n:'Sandals',g:'wear',l:1.6,s:()=>sv([['M16 30C16 10 40 10 40 30L41 82C41 94 17 94 17 82Z',C.tan],['M58 30C58 10 82 10 82 30L83 82C83 94 59 94 59 82Z',C.tan]],sc('M18 36C24 42 34 42 40 36M60 36C66 42 76 42 82 36M18 62H40M60 62H82',C.black,4.5))},
 beanie:{n:'Beanie',g:'wear',l:0.4,s:()=>{let r='';for(let x=22;x<=78;x+=6)r+=`M${x} 64V78`;return sv([['M20 64C20 26 80 26 80 64Z',C.sage],['M16 60H84V80H16Z',C.sage],[circ(50,20,9),C.white]],st(r,1.4,.2)+st('M16 60H84',1.6,.25)+hi('M28 52C30 40 38 33 46 31',1.6,.4))}},
 gloves:{n:'Gloves',g:'wear',l:0.3,s:()=>sv([['M20 32C20 20 40 20 40 32V76H20V60C12 60 10 46 18 44L20 44Z',C.navy],['M60 32C60 20 80 20 80 32V44L82 44C90 46 88 60 80 60V76H60Z',C.navy]],st('M20 68H40M60 68H80',4,.25)+hi('M24 30C25 26 28 24 31 24',1.4,.4))},
@@ -442,7 +488,18 @@ const CITIES=[{id:'edi',n:'Edinburgh',plug:1,cl:'ccwwmmmmmwwc'},{id:'lis',n:'Lis
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const PROF={h:{n:'Hot and dry',t:'24–33°C, sunny',pk:'Sun Seeker',why:'Strong sun, no rain. Breathe and cover up.',wx:'sun',ck:'Sunscreen in the outside pocket',ex:['lis',6],key:['cap','shades','spf','sandals']},u:{n:'Hot and humid',t:'26–34°C, sudden showers',pk:'Tropic Light',why:'Sticky heat and showers. Quick-dry wins.',wx:'humid',ck:'Umbrella in the outside pocket',ex:['bkk',6],key:['umbrella','tshirt','spf','sandals']},m:{n:'Mild',t:'14–22°C, mixed',pk:'Easy City Break',why:'Cool evenings. One layer does the job.',wx:'part',ck:'Check tomorrow’s forecast once more',ex:['edi',6],key:['fleece','trainers','shades','chinos']},w:{n:'Cool and wet',t:'5–11°C, rain most days',pk:'Rainy City Break',why:'Rain most days. Waterproof beats bulky.',wx:'rain',ck:'Rain shell and boots by the door',ex:['edi',10],key:['rain','boots','umbrella','beanie']},c:{n:'Cold',t:'−3–5°C, snow likely',pk:'Cold Escape',why:'Near freezing. Wear the big coat there.',wx:'snow',ck:'Coat, hat and gloves by the door',ex:['rey',0],key:['puffer','beanie','gloves','scarf']}};
-const GOALS=[['city','City','ti-building'],['eats','Casual eats','ti-tools-kitchen-2'],['hiking','Hiking','ti-trekking'],['beach','Beach','ti-beach'],['shopping','Shopping','ti-shopping-bag']];
+const GOALS=[['city','City walks'],['hiking','Mountains'],['eats','Food spots'],['beach','Beach and swim'],['shopping','Shopping']];
+const SAY={h:'Most travellers say it’s hot and bright all day, and evenings stay warm. Shade and water matter more than layers.',u:'Most travellers say it’s sticky from the morning, with a quick downpour most afternoons. Clothes take ages to dry.',m:'Most travellers say days are warm and sunny, but evenings turn chilly. Good to have a sweater.',w:'Most travellers say it’s grey and drizzly most days. Shoes get wet first, so waterproof ones pay off.',c:'Most travellers say the wind makes it feel colder than it is. A hat and gloves make evenings easy.'};
+const PARTS=[['Early','1–10'],['Mid','11–20'],['Late','21–31']];
+const BAGS=[['pack','30L backpack','Carry-on only',18],['combo','Backpack + case','Adds a cabin case',42]];
+const bagName=()=>BAGS.find(b=>b[0]===S.bag)[1];
+const SC={
+city:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#DCE9F5"/><circle cx="98" cy="18" r="9" fill="#FFC46B"/><rect x="6" y="36" width="20" height="48" fill="#9AADC8"/><rect x="28" y="20" width="22" height="64" fill="#5E7399"/><rect x="52" y="42" width="18" height="42" fill="#B3C1D7"/><rect x="72" y="28" width="24" height="56" fill="#46597D"/><rect x="98" y="48" width="18" height="36" fill="#9AADC8"/>${[28,38,48,58].map(y=>`<rect x="33" y="${y}" width="4" height="5" fill="#FFE7B0"/><rect x="41" y="${y}" width="4" height="5" fill="#FFE7B0"/><rect x="77" y="${y+8}" width="4" height="5" fill="#FFE7B0"/><rect x="86" y="${y+8}" width="4" height="5" fill="#FFE7B0"/>`).join('')}<rect y="76" width="120" height="8" fill="#B9C6D8"/><circle cx="60" cy="66" r="7" fill="#7FA483"/><rect x="59" y="70" width="2" height="8" fill="#6A4E3A"/></svg>`,
+hiking:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#E1EEF0"/><circle cx="94" cy="20" r="9" fill="#FFC46B"/><path d="M34 84L70 24L110 84Z" fill="#9DB4AE"/><path d="M-6 84L36 30L78 84Z" fill="#5E7F6B"/><path d="M36 30L27 42L33 40L37 45L44 41Z M70 24L61 36L67 34L71 39L78 35Z" fill="#fff"/><path d="M0 74C30 66 60 80 120 70V84H0Z" fill="#7FA483"/></svg>`,
+eats:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#F6E5D6"/><rect y="0" width="120" height="12" fill="#E06B4A"/>${[0,24,48,72,96].map(x=>`<rect x="${x+12}" y="0" width="12" height="12" fill="#fff"/>`).join('')}<circle cx="60" cy="50" r="25" fill="#fff"/><circle cx="60" cy="50" r="17" fill="#F3EEE6"/><circle cx="54" cy="46" r="7" fill="#8FA58A"/><circle cx="66" cy="52" r="6" fill="#E8B23A"/><circle cx="57" cy="58" r="4.5" fill="#E06B4A"/><rect x="22" y="28" width="3" height="44" rx="1.5" fill="#8C8378"/><rect x="95" y="28" width="4" height="44" rx="2" fill="#8C8378"/></svg>`,
+beach:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#DDF0F7"/><circle cx="24" cy="18" r="9" fill="#FFC46B"/><rect y="40" width="120" height="20" fill="#6FB7D2"/><path d="M0 44q10-5 20 0t20 0t20 0t20 0t20 0t20 0" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><rect y="58" width="120" height="26" fill="#F3DDB3"/><path d="M84 40V74" stroke="#6A4E3A" stroke-width="2.5"/><path d="M62 42Q84 18 106 42Z" fill="#FF7A59"/><path d="M77 42Q84 26 91 42Z" fill="#fff" opacity=".6"/><rect x="24" y="66" width="34" height="11" rx="2" fill="#9B7BE6"/><path d="M30 66v11M38 66v11M46 66v11" stroke="#fff" stroke-width="2" opacity=".6"/></svg>`,
+shopping:`<svg viewBox="0 0 120 84" aria-hidden="true"><rect width="120" height="84" fill="#F3E6F1"/><path d="M32 36C32 22 50 22 50 36" fill="none" stroke="#B12A5A" stroke-width="3"/><rect x="22" y="34" width="38" height="42" rx="4" fill="#E0336E"/><path d="M70 28C70 12 92 12 92 28" fill="none" stroke="#5A35B8" stroke-width="3"/><rect x="58" y="26" width="46" height="50" rx="4" fill="#7B4DE8"/><rect x="68" y="44" width="26" height="8" rx="2" fill="#fff" opacity=".5"/></svg>`};
+function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" stroke-width="3.5" fill="none"/><path d="${rr(27,10,36,50,10)}" fill="#2F4A3A"/><path d="${rr(34,34,22,18,4)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`;const cs=`<path d="M70 14V6H80V14" stroke="#6A4E3A" stroke-width="3" fill="none"/><path d="${rr(62,14,26,44,5)}" fill="#D8C3A0"/><path d="M69 18V54M81 18V54" stroke="rgba(0,0,0,.18)" stroke-width="2"/><circle cx="67" cy="60" r="2.5" fill="#26231F"/><circle cx="83" cy="60" r="2.5" fill="#26231F"/>`;return `<svg viewBox="0 0 90 64" aria-hidden="true"><g transform="translate(${k==='combo'?-14:0} 0)">${bp}</g>${k==='combo'?cs:''}</svg>`}
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const ROWS=[['top','Top',['tshirt','shirt','knit']],['bottom','Bottom',['jeans','chinos','skirt','shorts']],['layer','Layer',['hoodie','fleece','blazer']]];
 const NEEDS=[['meds','Medication'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
@@ -454,7 +511,7 @@ function miniBag(b){const s=b===15?.74:b===20?.87:1;return `<svg viewBox="0 0 60
 const BODY='M44 64Q44 40 68 40H132Q156 40 156 64V196Q156 212 140 212H60Q44 212 44 196Z';
 function bagSvg(p,o){const ty=v=>((1-Math.min(Math.max(v,0),1))*172).toFixed(1);return `<svg class="bag ${o.full?'full':''}" viewBox="0 0 200 232" aria-hidden="true"><defs><clipPath id="${o.id}"><path d="${BODY}"/></clipPath></defs><ellipse cx="104" cy="222" rx="72" ry="8" fill="var(--shd)"/><path d="M54 74C30 98 32 162 46 198M146 74C170 98 168 162 154 198" stroke="#22382B" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M82 42C82 18 118 18 118 42" stroke="#22382B" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${BODY}" fill="var(--empty)"/><g clip-path="url(#${o.id})"><g class="lvl" data-to="${ty(p)}" style="transform:translateY(${ty(o.from??p)}px)"><rect x="40" y="38" width="120" height="180" class="lf"/><rect x="40" y="38" width="120" height="5" fill="rgba(255,255,255,.3)"/></g>${o.res?`<rect x="40" y="40" width="120" height="26" fill="url(#lpH)"/>`:''}</g><path d="${BODY}" fill="url(#lpS)"/><path d="${BODY}" fill="none" stroke="#22382B" stroke-width="4"/><path d="M66 130H134Q140 130 140 136V182Q140 190 132 190H68Q60 190 60 182V136Q60 130 66 130Z" fill="none" stroke="rgba(20,30,24,.5)" stroke-width="2.5"/><path d="M68 142H132" stroke="rgba(20,30,24,.5)" stroke-width="2" stroke-dasharray="3 3"/><path d="M52 60Q100 50 148 60" stroke="#22382B" stroke-width="3" stroke-dasharray="${o.closed?'0':'5 5'}" fill="none"/><rect x="${o.closed?140:96}" y="${o.closed?54:50}" width="10" height="14" rx="3" fill="${o.closed?'#FF5A1F':'#22382B'}"/></svg>`}
 
-const fresh=()=>({step:0,city:'edi',month:10,days:3,bag:20,goals:['city','eats'],budget:0,smart:false,top:'tshirt',bottom:'jeans',layer:'hoodie',needs:['meds'],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false});
+const fresh=()=>({step:0,city:'edi',month:10,part:1,days:3,bag:'pack',goals:['city','eats'],budget:0,smart:false,top:'tshirt',bottom:'jeans',layer:'hoodie',needs:['meds'],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false});
 let S=fresh();
 const city=()=>CITIES.find(c=>c.id===S.city);
 const pc=()=>city().cl[S.month];
@@ -487,7 +544,7 @@ if(p!=='w'&&p!=='c')add('shades');
 add('notebook',{maybe:1});
 return L.map(x=>({...x,...I[x.id],ess:!!I[x.id].ess}))}
 const vol=x=>x.worn?0:x.l*x.q;
-function stats(L){const cap=S.bag*.8,res=S.goals.includes('shopping'),used=L.filter(x=>S.pk.has(x.id)).reduce((a,x)=>a+vol(x),0),lim=cap*(res?.85:1);return{cap,used,p:used/cap,full:used>lim+.001,left:lim-used,res}}
+function stats(L){const cap=BAGS.find(b=>b[0]===S.bag)[3],res=S.goals.includes('shopping'),used=L.filter(x=>S.pk.has(x.id)).reduce((a,x)=>a+vol(x),0),lim=cap*(res?.85:1);return{cap,used,p:used/cap,full:used>lim+.001,left:lim-used,res}}
 
 const $=s=>document.querySelector(s);
 const scr=$('#scr'),sheet=$('#sheet'),scrim=$('#scrim'),toastEl=$('#toast'),over=$('#over');
@@ -495,12 +552,12 @@ let tt;function toast(h){toastEl.innerHTML=h;toastEl.classList.add('on');clearTi
 const hdr=()=>`<div class="ah"><button class="ib" data-a="back" aria-label="Back" style="visibility:${S.step?'visible':'hidden'}"><i class="ti ti-chevron-left" aria-hidden="true"></i></button><div class="prog" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div><span class="stp">${S.step+1}/5</span></div>`;
 const ON=(c)=>c?'on':'';
 function vSetup(){const p=P();return `${hdr()}<div class="pad"><h2 class="h">Where to?</h2>
-<div class="lbl">City</div><div class="sc">${CITIES.map(c=>`<button class="chip ${ON(S.city===c.id)}" data-a="city" data-v="${c.id}">${c.n}</button>`).join('')}</div>
-<div class="lbl">Month</div><div class="months">${MON.map((m,i)=>`<button class="mo ${ON(S.month===i)}" data-a="month" data-v="${i}">${m}</button>`).join('')}</div>
-<div class="wxc">${wx(p.wx)}<div><b>${p.n}</b><span>${p.t}</span></div></div>
+<div class="lbl">Place</div><div class="sc">${CITIES.map(c=>`<button class="chip ${ON(S.city===c.id)}" data-a="city" data-v="${c.id}">${c.n}</button>`).join('')}</div>
+<div class="lbl">When</div><div class="when"><label class="msel"><span class="sr">Month</span><select id="msel">${MONL.map((m,i)=>`<option value="${i}"${S.month===i?' selected':''}>${m}</option>`).join('')}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></label><div class="seg" role="group" aria-label="Part of the month">${PARTS.map((t,i)=>`<button class="${ON(S.part===i)}" data-a="part" data-v="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div></div>
+<div class="wxc"><div class="wxt">${wx(p.wx)}<div><b>${PARTS[S.part][0]} ${MONL[S.month]}: ${p.n.toLowerCase()}</b><span>${p.t}</span></div></div><p class="say"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><span>${SAY[pc()]}</span></p></div>
 <div class="row2"><div><div class="lbl">Days</div><div class="stepr"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><b>${S.days} days</b><button data-a="days" data-v="1" aria-label="More days">+</button></div></div><div><div class="lbl">Budget</div><div class="seg">${BUD.map((b,i)=>`<button class="${ON(S.budget===i)}" data-a="budget" data-v="${i}">${b[0]}<small>${b[1]}</small></button>`).join('')}</div></div></div>
-<div class="lbl">Bag</div><div class="bags">${[15,20,30].map(b=>`<button class="bago ${ON(S.bag===b)}" data-a="bag" data-v="${b}">${miniBag(b)}<b>${b}L</b><span>${b===15?'1–2 days':b===20?'2–4 days':'4–7 days'}</span></button>`).join('')}</div>
-<div class="lbl">Plans</div><div class="wrap">${GOALS.map(g=>`<button class="chip ${ON(S.goals.includes(g[0]))}" data-a="goal" data-v="${g[0]}" aria-pressed="${S.goals.includes(g[0])}"><i class="ti ${g[2]}" aria-hidden="true"></i>${g[1]}</button>`).join('')}</div>
+<div class="lbl">Bag</div><div class="bags">${BAGS.map(b=>`<button class="bago ${ON(S.bag===b[0])}" data-a="bag" data-v="${b[0]}" aria-pressed="${S.bag===b[0]}">${bagIcon(b[0])}<b>${b[1]}</b><span>${b[2]}</span></button>`).join('')}</div>
+<div class="lbl">Plans <span class="hint">· pick any</span></div><div class="sc">${GOALS.map(g=>`<button class="plan ${ON(S.goals.includes(g[0]))}" data-a="goal" data-v="${g[0]}" aria-pressed="${S.goals.includes(g[0])}"><span class="pv">${SC[g[0]]}</span><b>${g[1]}</b></button>`).join('')}</div>
 </div><div class="cta"><button class="btn" data-a="next">Next: pick styles</button></div>`}
 function vStyle(){return `${hdr()}<div class="pad"><h2 class="h">What do you like to wear?</h2><p class="sub">Garments only. No gender labels.</p>
 <div class="seg" style="margin-top:4px"><button class="${ON(!S.smart)}" data-a="smart" data-v="0">Casual</button><button class="${ON(S.smart)}" data-a="smart" data-v="1">Smart</button></div>
@@ -515,12 +572,11 @@ function swapSugg(L){const c=L.filter(x=>S.pk.has(x.id)&&!x.ess&&!x.worn&&vol(x)
 function vLay(){const p=P(),L=build(),s=stats(L),core=L.filter(x=>!x.maybe),ess=core.filter(x=>x.ess),allIn=core.every(x=>S.pk.has(x.id));
 const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=it.slice(0,g==='wear'?2:1).map(x=>art(x.id)).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span><div class="mb"><i style="width:${it.length?k/it.length*100:0}%"></i></div></button>`};
 const sg=s.full?swapSugg(L):null;
-return `${hdr()}<div class="pad"><div><span class="tag">${city().n} · ${MONL[S.month]} · ${S.days} days · ${S.bag}L</span><h2 class="h">${p.pk}</h2></div>
+return `${hdr()}<div class="pad"><div><span class="tag">${city().n} · ${MONL[S.month]} · ${S.days} days · ${bagName()}</span><h2 class="h">${p.pk}</h2></div>
 <p class="why"><b>Why this pack?</b> ${p.why}</p>
-<div class="sc ms" aria-label="Change month">${MON.map((m,i)=>`<button class="mo ${ON(S.month===i)}" data-a="month" data-v="${i}" ${S.month===i?'aria-current="true"':''}>${m}</button>`).join('')}</div>
+<div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}${x.n}</button>`).join('')}</div></div>
 <div class="lay">${tile(GR[0])}${tile(GR[4])}<div class="bw">${bagSvg(s.p,{id:'bg1',full:s.full,res:s.res,from:S.prevP})}<div class="pct"><b>${Math.round(s.p*100)}<small>%</small></b><span>${s.full?'Too full to close':s.used===0?'Empty. Tap a group.':s.left.toFixed(1)+'L free'}</span></div></div>${tile(GR[1])}${tile(GR[2])}${tile(GR[3])}</div>
 ${sg?`<div class="fullb"><div><b>Bag’s full</b>${sg.t}</div><button data-a="swap" data-v="${sg.id}" data-alt="${sg.alt||''}">${sg.b}</button></div>`:''}
-<div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}${x.n}</button>`).join('')}</div></div>
 </div><div class="cta"><button class="btn" data-a="${allIn?'next':'packall'}">${allIn?'Night-before check':'Pack the suggested items'}</button></div>`}
 function vCheck(){const p=P(),L=build(),s=stats(L),miss=L.filter(x=>x.ess&&!S.pk.has(x.id)),inb=L.filter(x=>S.pk.has(x.id)),ok=!s.full;
 return `${hdr()}<div class="pad"><h2 class="h">Night-before check</h2><p class="sub">${city().n}, ${MONL[S.month]}. ${p.t}.</p>
@@ -549,13 +605,14 @@ const AUTO={c:['knit','jeans','fleece'],w:['tshirt','jeans','hoodie'],m:['tshirt
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 switch(a){
 case'back':go(Math.max(0,S.step-1));break;
-case'next':if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${S.days} days in ${S.bag}L</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
+case'next':if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${S.days} days · ${bagName()}</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
 case'skip':S.needs=[];go(3);break;
 case'city':S.city=v;render();break;
 case'month':setMonth(+v);break;
 case'days':S.days=Math.min(7,Math.max(2,S.days+ +v));render();break;
 case'budget':S.budget=+v;render();break;
-case'bag':S.bag=+v;render();break;
+case'bag':S.bag=v;render();break;
+case'part':S.part=+v;render();break;
 case'goal':S.goals=S.goals.includes(v)?S.goals.filter(x=>x!==v):[...S.goals,v];render();break;
 case'smart':S.smart=v==='1';[S.top,S.bottom,S.layer]=S.smart?['shirt','chinos','blazer']:['tshirt','jeans','hoodie'];render();break;
 case'pick':S[b.dataset.k]=v;render();break;
@@ -571,6 +628,7 @@ case'done':{build().filter(x=>x.ess).forEach(x=>S.pk.add(x.id));CHK.forEach(c=>S
 case'restart':over.classList.remove('on');S=fresh();closeSheet();go(0);break;
 }});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet()});
+$('#app').addEventListener('change',e=>{if(e.target.id==='msel')setMonth(+e.target.value)});
 /* console */
 const cm=$('#cMonth'),cj=$('#cJump');
 cm.insertAdjacentHTML('beforeend',[[10,'November'],[0,'January'],[6,'July']].map(([m,n])=>`<button class="cb" data-cm="${m}">${n}</button>`).join(''));
@@ -590,7 +648,7 @@ $('#wx5').innerHTML=Object.entries(PROF).map(([k,p])=>{const c=CITIES.find(x=>x.
 $('#wx5').addEventListener('click',e=>{const b=e.target.closest('.wc');if(!b)return;S.city=b.dataset.c;closeSheet();over.classList.remove('on');S.auto=true;S.month=+b.dataset.m;S.pk=new Set(build().filter(x=>!x.maybe).map(x=>x.id));S.prevP=0;go(3);$('#demo').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})});
 const RT=[['ti-map-pin','Trip setup','Place, month, bag, plans and budget.','~20s'],['ti-shirt','Style cards','Top, bottom, layer. Or let it choose.','~15s'],['ti-heart-handshake','Personal needs','Optional chips. Never asks gender.','~5s'],['ti-backpack','Flat lay','Tap a group, tick items, watch it fill.','~15s'],['ti-moon','Night-before check','Essentials in. The bag closes.','~5s']];
 $('#route').innerHTML=RT.map(r=>`<div class="st"><div class="dot"><i class="ti ${r[0]}" aria-hidden="true"></i></div><small>${r[3]}</small><h3>${r[1]}</h3><p>${r[2]}</p></div>`).join('');
-const PT=[['Hook',20,'#26231F','Ask the room: who packed for rain and got sun, or forgot a charger?'],['Problem and user',40,'#6B2A3A','Short trips, small bags, budgets. They overpack and still forget.'],['Solution',30,'#34405F','Place and month in, a visual pack that fits the bag out.'],['Live demo',80,'#2F4A3A','Mara: Edinburgh, November, 20L. Fill the bag, then switch to July.'],['Next steps',10,'#D93A14','Live forecasts, saved bags, 5 user chats this week.']];
+const PT=[['Hook',20,'#26231F','Ask the room: who packed for rain and got sun, or forgot a charger?'],['Problem and user',40,'#6B2A3A','Short trips, small bags, budgets. They overpack and still forget.'],['Solution',30,'#34405F','Place and month in, a visual pack that fits the bag out.'],['Live demo',80,'#2F4A3A','Mara: Edinburgh, November, 30L backpack. Fill the bag, then switch to July.'],['Next steps',10,'#D93A14','Live forecasts, saved bags, 5 user chats this week.']];
 $('#pbar').innerHTML=PT.map(p=>`<div style="flex:${p[1]};background:${p[2]}"><b>${p[0]}</b><span>${p[1]}s</span></div>`).join('');
 $('#cues').innerHTML=PT.map(p=>`<div><b>${p[0]}</b><small>${p[1]} seconds</small><p>${p[3]}</p></div>`).join('');
 const hashMode=()=>document.body.classList.toggle('apponly',location.hash==='#app');
