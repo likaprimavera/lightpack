@@ -397,8 +397,8 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .g-basics{grid-column:1;grid-row:2}
 .screen .g-wear .art,.screen .g-basics .art{display:block}
 .screen .g-wear .art svg,.screen .g-basics .art svg{position:absolute;left:50%;top:50%;width:52px;height:52px}
-.screen .g-wear .art svg:first-child,.screen .g-basics .art svg:first-child{transform:translate(-50%,-74%)}
-.screen .g-wear .art svg:nth-child(2),.screen .g-basics .art svg:nth-child(2){width:46px;height:46px;transform:translate(-50%,-30%)}
+.screen .g-wear .art svg:first-child,.screen .g-basics .art svg:first-child{transform:translate(-80%,-62%)}
+.screen .g-wear .art svg:nth-child(2),.screen .g-basics .art svg:nth-child(2){width:50px;height:50px;transform:translate(-22%,-40%)}
 .intro2{font-size:15px;color:var(--mut);line-height:1.45}
 .rec{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.4;color:var(--mut);margin-bottom:10px}
 .rec i{font-size:20px;color:var(--ring);flex:none;margin-top:-1px}
@@ -694,7 +694,7 @@ function row(x){const on=S.pk.has(x.id),n=on?x.q:0;return `<div class="brow">${a
 function wearSheet(L){const cols=CAPS.map(([n],r)=>[n,L.filter(x=>x.cap===r)]),lk=looksOf(L);
 const cp=x=>`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em>×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}</button>`;
 const d=S.days,rc=recN(d);
-return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Recommended for <b>${d} days</b>: ${rc[0]} tops, ${rc[1]} bottoms, ${rc[2]} layers. You wear one outfit on the way.</span></p><div class="capw"><div class="caph"><b>${lk.looks} looks</b><span>from ${lk.pieces} pieces. Every line is a match.</span></div><div class="cap"><svg class="lines" aria-hidden="true"></svg>${cols.map(([n,it])=>`<div class="ccol"><small>${n}</small>${it.map(cp).join('')}</div>`).join('')}</div><p class="cnote">A 3×3 capsule in your ${S.smart?'chic':'casual'} style. Dashed pieces complete the 9. Add one for more looks.</p></div>`}
+return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Recommended for <b>${d} days</b>: ${rc[0]} tops, ${rc[1]} bottoms, ${rc[2]} layers. You wear one outfit on the way.</span></p><div class="capw"><div class="caph">${lk.looks?`<b>${lk.looks} looks</b><span>from ${lk.pieces} pieces. Every line is a match.</span>`:`<span>Tap pieces to add them to your bag. Every line is a match.</span>`}</div><div class="cap"><svg class="lines" aria-hidden="true"></svg>${cols.map(([n,it])=>`<div class="ccol"><small>${n}</small>${it.map(cp).join('')}</div>`).join('')}</div><p class="cnote">A 3×3 capsule in your ${S.smart?'chic':'casual'} style. Dashed pieces complete the 9. Add one for more looks.</p></div>`}
 function drawCaps(){const box=sheet.querySelector('.cap');if(!box)return;const R=box.getBoundingClientRect(),cols=[...box.querySelectorAll('.ccol')].map(c=>[...c.querySelectorAll('.cp')]);let d='';
 const pt=(el,side)=>{const r=el.getBoundingClientRect();return[side?r.right-R.left-4:r.left-R.left+4,r.top-R.top+r.height*.42]};
 for(let i=0;i<2;i++)cols[i].forEach(a=>cols[i+1].forEach(b=>{const[x1,y1]=pt(a,1),[x2,y2]=pt(b,0),m=(x1+x2)/2,on=a.classList.contains('on')&&b.classList.contains('on');d+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" class="${on?'ln on':'ln'}"/>`}));
