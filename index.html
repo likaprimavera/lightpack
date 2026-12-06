@@ -420,6 +420,21 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .rec b{color:var(--ink)}
 .card.on::after,.need.on::after,.plan.on::after,.it .ck,.tg,.ci i,.dc.on::after,.it.on .ck::before,.tg.on::before,.ci.on i::before{line-height:1}
 .it .ck,.tg,.ci i{display:grid;place-items:center}
+/* v7 */
+.start{padding-bottom:24px}
+.cta.cta-start{padding-bottom:42px}
+.ah{min-height:44px;padding-top:0!important;padding-bottom:4px}
+.msel select:focus,.msel select:focus-visible{outline:none}
+.screen .msel:focus-within{border-color:transparent;box-shadow:0 0 0 2.5px var(--ring),0 8px 20px -10px rgba(224,51,110,.45)}
+.toast{background:rgba(44,38,54,.78);color:var(--ink);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--gb);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.needs{margin-top:12px!important}
+.plans{margin-top:4px}
+.tag.trip{display:inline-flex;align-self:flex-start;margin:6px 0 14px;padding:6px 12px;border-radius:999px;color:var(--ink);font-size:13px;font-weight:500;border:1px solid transparent;background:linear-gradient(135deg,rgba(242,104,42,.14),rgba(224,51,110,.14) 55%,rgba(123,77,232,.14)) padding-box,var(--ag) border-box}
+.lay{grid-template-columns:86px minmax(0,1fr) 86px}
+.grp .mb{display:none}
+.screen .g-wear .art svg{width:50px;height:50px}
+.screen .g-wear .art svg:first-child{transform:translate(-72%,-60%)}
+.screen .g-wear .art svg:nth-child(2){width:48px;height:48px;transform:translate(-30%,-42%)}
 /* v6 */
 .lay{grid-template-columns:96px minmax(0,1fr) 96px}
 .tag.trip{display:block;margin:4px 0 10px}
@@ -468,6 +483,9 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .mq button{width:30px;height:30px;border:0;background:transparent;font-size:17px;border-radius:9px;line-height:1;padding:0}
 .it .mq b{display:inline-block;min-width:14px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .it.cnt:not(.on) .mq b{color:var(--mut)}
+.screen .it{border:1px solid var(--gb)!important;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5)}
+.screen .it.on{border:2px solid #FFFFFF!important}
+.screen .maybe+.its .it:not(.on){border:1.5px dashed var(--gb)!important;background:transparent}
 .screen .it.add{border:2px solid var(--gb);background:transparent;display:flex;flex-direction:column;align-items:center;color:var(--mut)}
 .it.add .plus{width:100%;aspect-ratio:1;display:grid;place-items:center;font-size:30px}
 .cp{border-width:2px}
@@ -658,19 +676,19 @@ charger:{n:'Charger',g:'tech',l:0.4,ess:1,s:()=>sv([[rr(34,14,32,36,6),C.white]]
 pbank:{n:'Power bank',g:'tech',l:0.4,s:()=>sv([[rr(28,12,44,76,8),'#3A3840']],[42,47,52,57].map((x,i)=>dot(x,22,1.8,i<3?'#9BD19B':'rgba(255,255,255,.25)')).join('')+fl(rr(42,80,16,4,2),'rgba(0,0,0,.5)')+hi('M32 20V80',1.4,.2))},
 buds:{n:'Earbuds',g:'tech',l:0.2,s:()=>sv([['M26 36C26 18 74 18 74 36V62C74 82 26 82 26 62Z',C.white]],st('M26 42H74',1.4,.22)+dot(50,56,1.8,'#7BC47F')+hi('M30 34C32 26 40 23 48 23',1.6,.6))},
 adapter:{n:'Plug adapter',g:'tech',l:0.3,s:()=>sv([[rr(26,26,48,48,8),C.white]],fl('M36 74h6v14h-6zM58 74h6v14h-6zM47 74h6v10h-6z','#8C8378')+fl(rr(38,38,8,14,2),'rgba(0,0,0,.35)')+fl(rr(54,38,8,14,2),'rgba(0,0,0,.35)')+st('M30 62H70',1.2,.15))},
-brush:{n:'Dental care',g:'care',l:0.35,s:()=>{const T='rotate(-58 60 58)';return sv([['M12 24H40V30L36 88H16L12 30Z',C.white],[rr(19,86,14,10,3),C.navy],[rr(30,53,62,10,5),C.sky,T],[rr(86,52,22,13,5),C.white,T],...[90,94,98,102].map((x,k)=>[rr(x-1.5,38,3,15,1.2),k%2?'#8FD0E8':'#FFFFFF',T])],fl('M15 46H37L36 60H16Z',C.sky)+st('M12 28H40',1.2,.25)+`<g transform="${T}">${fl(rr(38,56,28,3.5,1.75),'rgba(255,255,255,.5)')}</g>`)}},
+brush:{n:'Dental care',g:'care',l:0.35,s:()=>sv([[rr(6,50,62,11,5.5),C.sky],[rr(64,52,12,7,3),C.sky],[rr(72,48,24,15,6),C.white],...[76,80,84,88,92].map((x,i)=>[rr(x-1.6,33,3.2,16,1.2),i%2?'#8FD0E8':'#FFFFFF'])],st('M74 49H94',1,.2)+fl(rr(14,53,30,4,2),'rgba(255,255,255,.45)'),-35)},
 paste:{n:'Toothpaste',g:'care',l:0.2,s:()=>sv([['M24 12H76V20L66 80H34L24 20Z',C.white],[rr(40,78,20,16,3),C.navy]],st('M24 16H76',1.2,.25)+fl('M29 38H71L69 54H31Z',C.sky)+st('M28 26H72',1,.12),-12)},
 deo:{n:'Deodorant',g:'care',l:0.25,s:()=>sv([[rr(34,24,32,68,8),C.oxford],[rr(32,8,36,20,6),C.navy]],fl('M34 46H66V64H34Z','rgba(52,64,95,.25)')+hi('M38 30V86',1.4,.4))},
 spf:{n:'Sunscreen',g:'care',l:0.3,s:()=>sv([[rr(30,22,40,70,8),C.sun],[rr(40,8,20,16,3),C.white]],dot(50,56,9,'#FF8A3D')+st('M50 41V44M50 68V71M35 56H38M62 56H65',1.6,.3)+hi('M34 28V86',1.4,.4))},
 skin:{n:'Skincare',g:'care',l:0.2,s:()=>sv([[rr(32,34,36,58,8),C.tan],[rr(43,10,14,26,4),C.black]],fl('M38 54H62V74H38Z',C.white)+st('M42 60H58M42 66H54',1.2,.2)+hi('M36 40V86',1.4,.35))},
 meds:{n:'Medicine',g:'care',l:0.2,ess:1,s:()=>sv([[rr(14,22,72,56,8),'#DCE6EE']],[30,50,70].map(x=>[36,62].map(y=>fl(rr(x-8,y-7,16,14,7),'#C5D2DC')+fl(rr(x-6,y-4.5,12,9,4.5),x===50&&y===62?'rgba(0,0,0,0)':'#F2547D')+fl(`M${x} ${y-4.5}H${x+1.5}Q${x+6} ${y-4.5} ${x+6} ${y}Q${x+6} ${y+4.5} ${x+1.5} ${y+4.5}H${x}Z`,'#F7F4EE')).join('')).join('')+hi('M20 30H80',1.2,.5),-10)},
-hair:{n:'Hair and styling',g:'care',l:0.4,s:()=>sv([[rr(56,12,24,78,8),'#9B7BE6'],[rr(58,6,20,10,3),C.white],[rr(14,40,40,14,6),C.tan],['M18 54H50V62H18Z',C.tan]],[18,24,30,36,42,48].map(x=>fl(rr(x,54,3,20,1.5),C.tan)).join('')+fl(rr(60,42,16,22,3),'rgba(255,255,255,.35)')+hi('M60 20V84',1.4,.4),0)},
+hair:{n:'Hair & styling',g:'care',l:0.4,s:()=>sv([[rr(14,28,72,20,8),C.tan],['M18 48H82V54H18Z',C.tan]],[20,27,34,41,48,55,62,69,76].map(x=>fl(rr(x,52,4,26,2),C.tan)).join('')+hi('M22 34H78',1.6,.4)+st('M18 48H82',1.2,.2),-14)},
 groom:{n:'Grooming kit',g:'care',l:0.2,s:()=>sv([[rr(30,8,14,56,6),C.char],[rr(22,62,30,12,4),'#BDB5A8'],['M60 18L66 18L72 84Q69 90 66 84L63 30Z','#BDB5A8'],['M74 18L80 18L77 30L74 84Q71 90 68 84Z','#D9D3CC']],fl(rr(24,74,26,6,2),'#8C8378')+hi('M34 14V58',1.4,.3)+st('M22 68H52',1,.2),-8)},
 period:{n:'Period products',g:'care',l:0.5,s:()=>sv([[rr(14,28,72,52,10),C.plum]],st('M18 38H82',2,.38)+fl(rr(74,34,8,10,2),'#E3DCCF')+[30,44,58].map(x=>dot(x,60,3,'rgba(255,255,255,.25)')).join(''))},
 glasses:{n:'Glasses',g:'care',l:0.3,s:()=>sv([[circ(28,50,14),'#DCE6EE'],[circ(72,50,14),'#DCE6EE']],sc(circ(28,50,14)+circ(72,50,14),C.black,3.4)+sc('M42 47C46 43 54 43 58 47',C.black,3.4)+sc('M14 46L6 32M86 46L94 32',C.black,3)+hi('M20 46C22 41 26 40 30 40M64 46C66 41 70 40 74 40',2,.8))},
 lenses:{n:'Contact lenses',g:'care',l:0.2,s:()=>sv([['M30 42H70V58H30Z','#E3DCCF'],[circ(30,50,18),C.white],[circ(70,50,18),C.sky]],st(circ(30,50,11),1.6,.2)+st(circ(70,50,11),1.6,.2))},
 passport:{n:'Passport',g:'docs',l:0.1,ess:1,s:()=>sv([[rr(26,8,50,84,4),'#6B2A3A']],sc(circ(51,42,10),'rgba(232,178,58,.9)',2)+fl('M40 62H62V65H40zM44 70H58V72H44z','rgba(232,178,58,.9)')+st('M31 8V92',1.4,.25),-8)},
-cards:{n:'Cards and cash',g:'docs',l:0.1,ess:1,s:()=>sv([['M24 14H70V44H24Z',C.sky],[rr(14,26,72,56,6),C.brown]],fl('M30 20h8v6h-8z',C.mustard)+'<path d="'+rr(18,30,64,48,4)+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>')},
+cards:{n:'Cards & cash',g:'docs',l:0.1,ess:1,s:()=>sv([['M24 14H70V44H24Z',C.sky],[rr(14,26,72,56,6),C.brown]],fl('M30 20h8v6h-8z',C.mustard)+'<path d="'+rr(18,30,64,48,4)+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>')},
 phone:{n:'Boarding pass',g:'docs',l:0,s:()=>sv([[rr(30,4,40,92,8),C.black]],fl(rr(33,12,34,76,3),C.white)+fl(rr(33,12,34,12,3),C.navy)+fl('M39 34h8v8h-8zM53 34h8v8h-8zM39 48h8v8h-8zM50 46h3v3h-3zM56 50h5v6h-5zM50 54h4v3h-4z',C.black)+st('M39 66H61M39 72H54',1.6,.25),8)},
 cash:{n:'Cash',g:'docs',l:0.05,s:()=>sv([['M14 36H80V72H14Z','#B8C9A8'],['M22 28H88V64H22Z','#A9BFA4']],st(circ(55,46,8),1.6,.25)+st('M28 34V58M82 34V58',1.2,.2))},
 umbrella:{n:'Umbrella',g:'extras',l:0.6,s:()=>sv([['M43 10L57 10L60 72H40Z',C.navy],[rr(44,72,12,22,4),C.brown]],st('M47 12L46 70M53 12L54 70',1.2,.3)+sc('M40 40H60',C.mustard,3)+hi('M45 16L43 66',1.2,.3),30)},
@@ -841,7 +859,7 @@ shopping:V1('6 14 88 82',SC_NECK)};
 function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" stroke-width="3.5" fill="none"/><path d="${rr(27,10,36,50,10)}" fill="#2F4A3A"/><path d="${rr(34,34,22,18,4)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`;const cs=`<path d="M70 14V6H80V14" stroke="#6A4E3A" stroke-width="3" fill="none"/><path d="${rr(62,14,26,44,5)}" fill="#D8C3A0"/><path d="M69 18V54M81 18V54" stroke="rgba(0,0,0,.18)" stroke-width="2"/><circle cx="67" cy="60" r="2.5" fill="#26231F"/><circle cx="83" cy="60" r="2.5" fill="#26231F"/>`;return `<svg viewBox="0 0 90 64" aria-hidden="true"><g transform="translate(${k==='combo'?-14:0} 0)">${bp}</g>${k==='combo'?cs:''}</svg>`}
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const NEEDS=[['meds','Medicine'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
-const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs and money']];
+const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs & money']];
 /* CAPSULE. Counts decide how many, weather decides which, picks decide the look.
    FORM = [tops, bottoms, layers] by trip length and bag:
      30L backpack: 1 day 1/1/1 · 2-3 days 2/1/1 · 4-6 days 3/1/1 · 7+ days 3/2/2
@@ -873,9 +891,9 @@ const svgc={};const art=id=>svgc[id]||(svgc[id]=I[id].s());
 function wx(t){const cl='<path d="M14 36h22a8 8 0 0 0 0-16a11 11 0 0 0-21-2a9 9 0 0 0-1 18Z" fill="#F3EEE3" stroke="#8C8378" stroke-width="1.5"/>';const sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.sun}"/>`+[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return `<path d="M${x+c*(r+3)} ${y+s*(r+3)}L${x+c*(r+7)} ${y+s*(r+7)}" stroke="${C.sun}" stroke-width="2.5" stroke-linecap="round"/>`}).join('');const b={sun:sun(24,24,9),part:sun(30,16,7)+cl,rain:cl+'<path d="M18 40l-2 6M26 40l-2 6M34 40l-2 6" stroke="#4C8FD0" stroke-width="2.5" stroke-linecap="round"/>',snow:cl+[18,26,34].map(x=>`<circle cx="${x}" cy="43" r="2.2" fill="#8DB3D9"/>`).join(''),humid:sun(30,16,7)+cl+'<path d="M20 40c-2 3-2 6 0 6s2-3 0-6ZM30 40c-2 3-2 6 0 6s2-3 0-6Z" fill="#4C8FD0"/>'};return `<svg viewBox="0 0 48 48" aria-hidden="true">${b[t]}</svg>`}
 function miniBag(b){const s=b===15?.74:b===20?.87:1;return `<svg viewBox="0 0 60 64" aria-hidden="true"><g transform="translate(30 62) scale(${s}) translate(-30 -62)"><path d="M23 12C23 4 37 4 37 12" stroke="#22382B" stroke-width="3.5" fill="none"/><path d="${rr(12,10,36,52,10)}" fill="#2F4A3A"/><path d="${rr(19,36,22,18,4)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/></g></svg>`}
 const BODY='M44 64Q44 40 68 40H132Q156 40 156 64V196Q156 212 140 212H60Q44 212 44 196Z';
-function bagSvg(p,o){const ty=v=>((1-Math.min(Math.max(v,0),1))*172).toFixed(1);return `<svg class="bag ${o.full?'full':''}" viewBox="0 0 200 232" aria-hidden="true"><defs><clipPath id="${o.id}"><path d="${BODY}"/></clipPath></defs><ellipse cx="104" cy="222" rx="72" ry="8" fill="var(--shd)"/><path d="M54 74C30 98 32 162 46 198M146 74C170 98 168 162 154 198" stroke="#22382B" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M82 42C82 18 118 18 118 42" stroke="#22382B" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${BODY}" fill="var(--empty)"/><g clip-path="url(#${o.id})"><g class="lvl" data-to="${ty(p)}" style="transform:translateY(${ty(o.from??p)}px)"><rect x="40" y="38" width="120" height="180" class="lf"/><rect x="40" y="38" width="120" height="5" fill="rgba(255,255,255,.3)"/></g>${o.res?`<rect x="40" y="40" width="120" height="26" fill="url(#lpH)"/>`:''}</g><path d="${BODY}" fill="url(#lpS)"/><path d="${BODY}" fill="none" stroke="#22382B" stroke-width="4"/><path d="M66 130H134Q140 130 140 136V182Q140 190 132 190H68Q60 190 60 182V136Q60 130 66 130Z" fill="none" stroke="rgba(20,30,24,.5)" stroke-width="2.5"/><path d="M68 142H132" stroke="rgba(20,30,24,.5)" stroke-width="2" stroke-dasharray="3 3"/><path d="M52 60Q100 50 148 60" stroke="#22382B" stroke-width="3" stroke-dasharray="${o.closed?'0':'5 5'}" fill="none"/><rect x="${o.closed?140:96}" y="${o.closed?54:50}" width="10" height="14" rx="3" fill="${o.closed?'#FF5A1F':'#22382B'}"/></svg>`}
+function bagSvg(p,o){const ty=v=>((1-Math.min(Math.max(v,0),1))*172).toFixed(1);return `<svg class="bag ${o.full?'full':''}" viewBox="0 0 200 232" aria-hidden="true"><defs><clipPath id="${o.id}"><path d="${BODY}"/></clipPath></defs><ellipse cx="104" cy="222" rx="72" ry="8" fill="var(--shd)"/><path d="M50 76C40 104 40 160 47 196M150 76C160 104 160 160 153 196" stroke="#22382B" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M82 42C82 18 118 18 118 42" stroke="#22382B" stroke-width="8" fill="none" stroke-linecap="round"/><path d="${BODY}" fill="var(--empty)"/><g clip-path="url(#${o.id})"><g class="lvl" data-to="${ty(p)}" style="transform:translateY(${ty(o.from??p)}px)"><rect x="40" y="38" width="120" height="180" class="lf"/><rect x="40" y="38" width="120" height="5" fill="rgba(255,255,255,.3)"/></g>${o.res?`<rect x="40" y="40" width="120" height="26" fill="url(#lpH)"/>`:''}</g><path d="${BODY}" fill="url(#lpS)"/><path d="${BODY}" fill="none" stroke="#22382B" stroke-width="4"/><path d="M66 130H134Q140 130 140 136V182Q140 190 132 190H68Q60 190 60 182V136Q60 130 66 130Z" fill="none" stroke="rgba(20,30,24,.5)" stroke-width="2.5"/><path d="M68 142H132" stroke="rgba(20,30,24,.5)" stroke-width="2" stroke-dasharray="3 3"/><path d="M52 60Q100 50 148 60" stroke="#22382B" stroke-width="3" stroke-dasharray="${o.closed?'0':'5 5'}" fill="none"/><rect x="${o.closed?140:96}" y="${o.closed?54:50}" width="10" height="14" rx="3" fill="${o.closed?'#FF5A1F':'#22382B'}"/></svg>`}
 
-const fresh=()=>({intro:true,step:0,city:'edi',month:10,part:null,pc0:false,pm:false,days:3,bag:'pack',goals:[],budget:0,smart:false,sel:null,needs:['meds'],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false,qo:{}});
+const fresh=()=>({intro:true,step:0,city:'edi',month:10,part:null,pc0:false,pm:false,days:3,bag:'pack',goals:[],budget:0,smart:false,sel:null,needs:[],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false,qo:{}});
 let S=fresh();
 const city=()=>CITIES.find(c=>c.id===S.city)||CITIES[0];
 /* climate for a place + month + part: monthly normals sit mid-month, so Early leans to the month before, Late to the month after */
@@ -945,7 +963,7 @@ const pctB=v=>Math.max(1,Math.round(v/BAGS.find(b=>b[0]===S.bag)[3]*100))+'%';
 function swapSugg(L){const c=L.filter(x=>S.pk.has(x.id)&&!x.ess&&!x.worn&&vol(x)>0).sort((a,b)=>(b.maybe?1:0)-(a.maybe?1:0)||vol(b)-vol(a))[0];if(!c)return null;const a=c.alt&&fits(c.alt)&&!L.some(x=>x.id===c.alt&&S.pk.has(x.id))?I[c.alt]:null;if(a&&!c.maybe)return{id:c.id,alt:c.alt,t:`Swap the ${c.n.toLowerCase()} for a ${a.n.toLowerCase()}. Frees ${pctB(c.l-a.l)} of the bag.`,b:'Swap'};return{id:c.id,t:`Leave the ${c.n.toLowerCase()} at home. Frees ${pctB(vol(c))} of the bag.`,b:'Leave it'}}
 const EO=['passport','cards','insure','meds','charger'];
 function vLay(){const p=P(),L=build(),s=stats(L),core=L.filter(x=>!x.maybe),ess=core.filter(x=>x.ess).sort((a,b)=>EO.indexOf(a.id)-EO.indexOf(b.id)),restIn=core.filter(x=>!x.ess).every(x=>S.pk.has(x.id));
-const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=(g==='wear'?[core.find(x=>x.cap===0),core.find(x=>x.cap===1)].filter(Boolean).map(x=>x.id):g==='basics'?['socks']:g==='extras'?['bottle']:it.slice(0,1).map(x=>x.id)).map(art).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span><div class="mb"><i style="width:${it.length?k/it.length*100:0}%"></i></div></button>`};
+const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=(g==='wear'?[core.find(x=>x.cap===0),core.find(x=>x.cap===1)].filter(Boolean).map(x=>x.id):g==='basics'?['socks']:g==='extras'?['bottle']:it.slice(0,1).map(x=>x.id)).map(art).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span></button>`};
 const sg=s.full?swapSugg(L):null;
 return `${hdr()}<div class="pad"><div><span class="tag trip">${city().n} · ${MONL[S.month]} · ${dayW(S.days)} · ${bagName()}</span><h2 class="h">Time to pack</h2></div>
 <p class="intro2">Tick things off as they go in, so nothing gets left behind.</p>
@@ -955,7 +973,7 @@ ${sg?`<div class="fullb"><div><b>Bag’s full</b>${sg.t}</div><button data-a="sw
 </div><div class="cta"><button class="btn" data-a="${restIn?'next':'packall'}">${restIn?'Final check':'Packing complete'}</button></div>`}
 function vIntro(){const F=[['tshirt',-46,-14],['jeans',38,12],['socks',-18,20],['hoodie',30,-10],['passport',-36,16],['charger',20,-18],['cap',-8,10],['brush',44,24]];
 return `<div class="start"><div class="drop" aria-hidden="true">${bagSvg(.72,{id:'bgI',from:0})}${F.map(([id,x,r],i)=>`<span class="fall" style="--i:${i};--x:${x}px;--r:${r}deg">${art(id)}</span>`).join('')}</div>
-<div class="itx"><span class="brand">LightPack</span><h1 class="h">Pack Right</h1><p>Ever packed too much, or not enough? We work out the wardrobe you need from the forecast and what travellers say, so it all fits one small bag.</p></div></div><div class="cta"><button class="btn" data-a="start">Plan my pack</button></div>`}
+<div class="itx"><span class="brand">LightPack</span><h1 class="h">Pack Right</h1><p>Ever packed too much, or not enough, trying to cover everything without knowing the details? We connected the dots to make your travels lighter.</p></div></div><div class="cta cta-start"><button class="btn" data-a="start">Plan my pack</button></div>`}
 function vCheck(){const p=P(),L=build(),s=stats(L),miss=L.filter(x=>x.ess&&!S.pk.has(x.id)),inb=L.filter(x=>S.pk.has(x.id)),ok=!s.full;
 return `${hdr()}<div class="pad"><h2 class="h">Final check</h2><p class="sub">${city().n}, ${MONL[S.month]}. ${p.t}.</p>
 <div class="nb">${bagSvg(s.p,{id:'bg2',full:s.full,closed:ok,res:s.res,from:s.p})}<div><b class="${ok?'ok':'no'}">${ok?'The bag closes':'It won’t close'}</b><span>${Math.round(s.p*100)}% full</span></div></div>
