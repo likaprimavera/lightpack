@@ -479,6 +479,26 @@ body.apponly .nav,body.apponly .intro,body.apponly .band,body.apponly footer{dis
 body.apponly .first{display:block;padding:0;max-width:none}
 body.apponly .stage{margin:0;min-height:100svh;border-radius:0;padding:24px 16px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* place picker */
+.plc{position:relative;z-index:5}
+.screen .pin{display:flex;align-items:center;gap:10px;height:52px;border-radius:16px;padding:0 6px 0 14px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);border:1px solid var(--gb);box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.8),rgba(255,255,255,.1)),0 6px 18px -10px rgba(70,40,90,.28)}
+.pin:focus-within{border-color:var(--ring)}
+.pin>i{font-size:20px;color:var(--mut);flex:none}
+.pin input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:16px;font-weight:700;color:var(--ink);outline:none;padding:0}
+.pin input::placeholder{color:var(--mut);font-weight:500}
+.pco{font-size:13px;color:var(--mut);white-space:nowrap;padding-right:2px}
+.pin.typing .pco{display:none}
+.pclr{width:40px;height:40px;flex:none;border:0;background:transparent;border-radius:12px;display:grid;place-items:center;color:var(--mut);font-size:18px}
+.plist{position:absolute;left:0;right:0;top:calc(100% + 6px);border-radius:18px;padding:6px;max-height:min(330px,52vh);overflow:auto;overscroll-behavior:contain;background:light-dark(rgba(255,255,255,.92),rgba(36,30,40,.94));-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--gb);box-shadow:0 22px 44px -18px rgba(20,10,40,.6)}
+.plist[hidden]{display:none}
+.po{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:6px 10px;border:0;background:transparent;border-radius:12px;text-align:left}
+.po b{display:block;font-size:16px;font-weight:500;line-height:1.2}
+.po b mark{background:none;color:inherit;font-weight:800}
+.po small{display:block;font-size:13px;color:var(--mut);margin-top:1px}
+.po em{font-style:normal;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.po.act,.po:hover{background:light-dark(rgba(30,26,21,.06),rgba(255,255,255,.09))}
+.pnone{padding:8px 10px 6px;font-size:13px;color:var(--mut)}
+.pnone b{color:var(--ink);font-weight:700}
 </style>
 </head>
 <body>
@@ -665,7 +685,120 @@ insure:{n:'Insurance card',g:'docs',l:0.02,ess:1,s:()=>sv([[rr(12,24,76,52,6),'#
 license:{n:'Driver’s licence',g:'docs',l:0.02,s:()=>sv([[rr(12,24,76,52,6),'#9CC3D5']],fl(rr(12,24,76,9,6),'rgba(52,64,95,.35)')+fl(rr(20,38,22,28,3),C.white)+fl(circ(31,48,5),'#8C8378')+fl('M23 64Q31 53 39 64Z','#8C8378')+fl(rr(50,42,30,4,2),'rgba(0,0,0,.3)')+fl(rr(50,52,24,4,2),'rgba(0,0,0,.2)')+fl(rr(50,62,28,4,2),'rgba(0,0,0,.2)'))},
 notebook:{n:'Notebook',g:'extras',l:0.6,s:()=>sv([[rr(26,12,48,76,4),C.black]],sc('M66 12V88',C.sage,3)+st('M30 12V88',1.2,.3),-10)}
 };
-const CITIES=[{id:'bcn',n:'Barcelona',cl:'mmmmmuuuummm'},{id:'lis',n:'Lisbon',cl:'wwmmmhhhhmww'},{id:'edi',n:'Edinburgh',plug:1,cl:'ccwwmmmmmwwc'},{id:'ber',n:'Berlin',cl:'cccwmmmmmwwc'},{id:'rey',n:'Reykjavík',cl:'cccccwmmwccc'},{id:'bkk',n:'Bangkok',plug:1,cl:'hhhhuuuuuuhh'}];
+/* Places: offline climate normals, approximate (showcase). Country: name, adapter needed for a traveller with EU plugs (C/F). */
+const CTRY={gb:['United Kingdom',1],ie:['Ireland',1],fr:['France'],nl:['Netherlands'],be:['Belgium'],de:['Germany'],at:['Austria'],ch:['Switzerland',1],cz:['Czechia'],hu:['Hungary'],pl:['Poland'],dk:['Denmark'],se:['Sweden'],no:['Norway'],fi:['Finland'],is:['Iceland'],pt:['Portugal'],es:['Spain'],it:['Italy'],gr:['Greece'],hr:['Croatia'],mt:['Malta',1],tr:['Turkey'],ua:['Ukraine'],ge:['Georgia'],ee:['Estonia'],ae:['UAE',1],qa:['Qatar',1],il:['Israel'],ma:['Morocco'],eg:['Egypt'],za:['South Africa',1],ke:['Kenya',1],tz:['Tanzania',1],th:['Thailand',1],sg:['Singapore',1],my:['Malaysia',1],id:['Indonesia'],vn:['Vietnam'],jp:['Japan',1],kr:['South Korea'],cn:['China',1],hk:['Hong Kong',1],tw:['Taiwan',1],ph:['Philippines',1],in:['India',1],np:['Nepal',1],lk:['Sri Lanka',1],mv:['Maldives',1],us:['USA',1],ca:['Canada',1],mx:['Mexico',1],cu:['Cuba',1],br:['Brazil',1],ar:['Argentina',1],pe:['Peru'],cl:['Chile'],co:['Colombia',1],au:['Australia',1],nz:['New Zealand',1]};
+/* name|country|avg daily high per month °C|rain per month (d dry, s showers, r rainy, m humid and wet)|day-night spread|other names */
+const PLACES=`Edinburgh|gb|7,7,9,12,15,17,19,19,16,13,9,7|rrrsssssrrrr|6
+London|gb|8,9,12,15,18,21,24,23,20,16,11,9|rsssssssssrr|7
+Manchester|gb|7,8,10,13,16,19,20,20,17,14,10,7|rrrsssssrrrr|6
+Dublin|ie|8,9,10,12,15,17,19,19,17,14,10,8|rrssssssrrrr|6|Baile Átha Cliath
+Paris|fr|7,8,12,16,20,23,25,25,21,16,10,7|ssssssssssss|8
+Nice|fr|13,13,15,17,21,25,28,28,25,21,16,13|ssssdddsssss|7
+Lyon|fr|7,9,13,17,21,25,28,27,23,17,11,7|ssssssssssss|9
+Amsterdam|nl|6,7,10,14,17,20,22,22,19,15,10,7|rrsssssssrrr|6
+Brussels|be|6,7,11,15,18,21,23,23,19,15,10,6|rrsssssssrrr|7|Bruxelles
+Berlin|de|3,5,9,15,19,22,24,24,19,14,8,4|ssssssssssss|7
+Munich|de|2,4,9,14,18,22,24,23,19,14,7,3|ssssrrrrssss|8|München
+Frankfurt|de|4,6,11,16,20,23,26,25,20,15,8,4|ssssssssssss|8
+Vienna|at|3,6,11,16,21,24,27,26,21,15,8,4|ssssssssssss|8|Wien
+Zurich|ch|3,5,10,14,19,22,24,24,19,14,8,4|sssrrrrrssss|8|Zürich
+Geneva|ch|5,6,11,15,19,23,26,25,21,15,9,5|ssssssssssss|8|Genève
+Prague|cz|1,3,8,14,19,22,24,24,19,13,6,2|ssssssssssss|8|Praha
+Budapest|hu|3,6,11,17,22,25,28,27,22,16,9,4|ssssssssssss|9
+Kraków|pl|1,3,8,14,19,22,24,24,19,13,7,2|sssssrrsssss|9|Krakow,Cracow
+Warsaw|pl|0,2,7,14,19,22,24,24,18,12,6,1|ssssssssssss|8|Warszawa
+Copenhagen|dk|3,3,6,11,16,19,21,21,17,12,8,4|sssssssssrrr|5|København
+Stockholm|se|0,0,4,10,16,20,23,21,16,10,5,1|ssssssssssss|6
+Oslo|no|-2,-1,4,10,16,20,22,21,16,9,3,-1|ssssssssssss|7
+Bergen|no|4,4,6,10,14,17,18,18,15,11,7,5|rrrrrrrrrrrr|5
+Tromsø|no|-2,-2,0,3,8,13,16,15,10,5,1,-1|rrrrsssssrrr|4|Tromso
+Helsinki|fi|-3,-3,1,8,15,19,22,20,15,8,3,-1|ssssssssssss|6
+Reykjavík|is|3,3,4,6,10,12,14,13,11,7,4,3|rrrrsssssrrr|5|Reykjavik
+Tallinn|ee|-1,-1,3,10,16,20,22,21,16,10,4,1|ssssssssssss|6
+Lisbon|pt|15,16,19,20,23,26,28,29,27,23,18,15|rrrsssddssrr|7|Lisboa
+Porto|pt|14,15,17,18,20,23,25,25,24,21,17,14|rrrrsdddsrrr|7|Oporto
+Funchal|pt|19,19,19,20,21,23,25,26,26,24,22,20|ssssdddddsss|5|Madeira
+Barcelona|es|14,15,17,19,23,26,29,29,26,22,17,14|sssssmmmmsss|6
+Madrid|es|10,12,16,18,22,28,32,31,26,19,13,10|ddsssddddsss|10
+Seville|es|16,18,22,23,27,33,36,36,31,26,20,17|sssssdddddss|11|Sevilla
+Valencia|es|16,17,19,21,24,28,30,31,28,24,20,17|ssssssmmmsss|8
+Málaga|es|17,18,20,22,25,28,31,31,28,24,20,18|ssssdddddsss|8|Malaga
+Palma|es|15,15,17,20,23,28,31,31,28,24,19,16|sssssddsssss|9|Mallorca,Majorca
+Tenerife|es|21,21,22,23,24,26,28,29,28,26,24,22|ssdddddddsss|5|Canary Islands,Santa Cruz
+Rome|it|12,14,16,19,24,28,31,31,27,22,16,13|ssssssddssrr|9|Roma
+Milan|it|6,9,14,18,23,27,30,29,24,18,11,6|ssssssssssrs|8|Milano
+Venice|it|7,9,13,17,22,26,29,28,24,18,12,8|ssssssssssss|7|Venezia
+Florence|it|10,12,16,19,24,29,32,32,27,21,14,10|ssssssddssrr|11|Firenze
+Naples|it|13,14,16,19,23,27,30,30,27,22,17,14|rrssssddssrr|8|Napoli
+Athens|gr|13,14,16,20,25,30,33,33,29,23,19,15|ssssddddddss|8|Athina
+Santorini|gr|14,14,16,19,23,27,29,29,26,22,19,16|sssddddddsss|5|Thira
+Dubrovnik|hr|12,13,15,18,22,26,29,29,26,21,17,13|rrrsssddsrrr|7
+Split|hr|11,12,15,18,23,27,30,30,26,21,16,12|rrsssssdssrr|7
+Valletta|mt|16,16,18,20,24,29,32,32,29,25,21,18|ssssddddssss|6|Malta
+Istanbul|tr|9,10,12,17,22,27,29,29,25,20,15,11|rrrsssddssrr|6
+Antalya|tr|15,16,18,21,26,31,34,34,31,26,21,17|rrssdddddsrr|9
+Kyiv|ua|-1,0,6,14,21,24,26,26,20,13,6,1|ssssssssssss|7|Kiev,Київ,Киев
+Lviv|ua|0,1,7,14,20,23,25,25,19,13,6,1|ssssrrrrssss|8|Lvov,Львів,Львов
+Odesa|ua|2,3,7,14,20,25,28,28,22,16,9,4|ssssssssssss|6|Odessa,Одеса,Одесса
+Tbilisi|ge|7,9,14,19,24,28,32,31,26,20,13,8|ssssssssssss|10
+Dubai|ae|24,25,28,33,38,40,41,41,39,35,30,26|dddddddddddd|10
+Doha|qa|22,23,27,32,38,41,42,41,39,35,29,24|dddddddddddd|9
+Tel Aviv|il|18,18,20,23,26,28,30,31,30,28,24,20|rrsddddddsrr|8
+Marrakech|ma|18,20,23,26,29,33,37,37,32,28,22,19|ssssdddddsss|12|Marrakesh
+Cairo|eg|19,21,24,28,32,34,35,35,33,30,25,20|dddddddddddd|10
+Cape Town|za|26,27,25,23,20,18,18,18,19,21,24,25|ddssrrrrrssd|10
+Nairobi|ke|25,27,26,24,23,22,21,22,25,25,23,24|dssrrsddddrs|12
+Zanzibar|tz|32,32,31,29,28,28,27,28,29,30,31,31|mmmmmsssssmm|7
+Bangkok|th|32,33,34,35,34,33,33,33,32,32,32,31|ddssmmmmmmdd|8
+Phuket|th|32,33,33,33,32,31,31,31,30,31,31,31|ddsmmmmmmmms|7
+Chiang Mai|th|29,32,35,36,34,32,31,31,31,31,30,28|dddsmmmmmmsd|14
+Singapore|sg|31,32,32,32,32,31,31,31,31,31,31,30|mmmmmmmmmmmm|7
+Kuala Lumpur|my|32,33,33,33,33,32,32,32,32,32,32,32|mmmmmmmmmmmm|9|KL
+Bali|id|30,30,31,31,31,30,29,30,30,31,31,30|mmmmssddsmmm|7|Denpasar,Ubud
+Hanoi|vn|19,20,23,27,32,33,33,32,31,29,26,22|sssmmmmmmsss|6
+Ho Chi Minh City|vn|32,33,34,35,34,32,32,32,31,31,31,31|dddsmmmmmmsd|9|Saigon
+Tokyo|jp|10,10,14,19,23,26,30,31,27,22,17,12|dddssmmmrssd|7
+Kyoto|jp|9,10,14,20,25,28,32,33,29,23,17,12|dddssmmmrssd|9
+Osaka|jp|10,10,14,20,24,28,32,33,29,23,17,12|dddssmmmrssd|7
+Sapporo|jp|-1,0,4,11,17,21,25,26,22,16,8,2|ssssssssssss|7
+Seoul|kr|2,5,11,18,23,27,29,30,26,20,12,4|dddsssmmsddd|8
+Beijing|cn|2,5,12,20,26,30,31,30,26,19,10,3|dddddsmmsddd|11|Peking
+Shanghai|cn|8,10,14,20,25,28,32,32,28,23,17,11|sssssmmmssss|6
+Hong Kong|hk|19,19,22,25,29,30,31,31,30,28,24,20|ddsrmmmmmsdd|5
+Taipei|tw|19,20,22,26,29,32,34,33,31,28,24,21|rrrrmmmmmrrr|6
+Manila|ph|30,31,32,34,34,33,31,31,31,31,31,30|ddddsmmmmmsd|8
+Mumbai|in|31,32,33,33,34,32,30,29,30,33,34,32|ddddsmmmmsdd|8|Bombay
+Delhi|in|21,24,30,36,40,39,35,34,34,33,28,23|ddddddmmmddd|11|New Delhi
+Goa|in|32,32,32,33,33,30,29,29,30,32,33,33|dddddmmmmsdd|9
+Kathmandu|np|19,21,25,28,29,29,28,28,28,26,23,20|ddssrmmmmsdd|12
+Colombo|lk|31,31,32,32,31,30,30,30,30,30,30,30|ssmmmmssmmmm|7|Sri Lanka
+Malé|mv|30,31,31,32,31,31,30,30,30,30,30,30|ddsmmmmmmmms|4|Male,Maldives
+New York|us|4,6,10,17,22,27,29,29,25,18,12,7|ssssssssssss|7|NYC,Manhattan
+Chicago|us|0,2,8,15,21,27,29,28,24,17,9,2|ssssssssssss|8
+San Francisco|us|14,16,17,18,19,21,21,22,23,21,17,14|rrrsddddddsr|7|SF
+Los Angeles|us|20,20,21,22,23,25,28,29,28,26,23,20|ssdddddddddd|9|LA
+Las Vegas|us|14,17,21,26,31,37,40,39,34,27,19,13|dddddddddddd|13|Vegas
+Miami|us|24,25,26,28,30,32,33,33,32,30,27,25|ssssmmmmmmss|7
+Seattle|us|8,9,12,15,18,21,25,25,21,15,10,7|rrrrsssddrrr|6
+Honolulu|us|27,27,28,28,29,30,31,31,31,30,29,28|ssssddddddss|7|Hawaii
+Toronto|ca|-2,-1,4,11,18,24,27,26,21,14,7,1|ssssssssssss|8
+Vancouver|ca|6,8,10,13,17,19,22,22,19,13,9,6|rrrrssddsrrr|6
+Montreal|ca|-5,-4,2,11,18,24,26,25,20,13,5,-2|ssssssssssss|9|Montréal
+Mexico City|mx|22,24,26,27,27,25,24,24,23,23,23,22|dddssrrrrsdd|13|CDMX
+Cancún|mx|28,29,30,31,32,32,33,33,32,31,29,28|sssssmmmmmms|6|Cancun
+Havana|cu|26,26,28,29,30,31,32,32,31,29,28,26|dddsmmmmmmsd|7|La Habana
+Rio de Janeiro|br|30,31,30,28,26,25,25,26,26,27,28,29|mmmsssssssmm|7|Rio
+Buenos Aires|ar|30,29,26,23,19,16,15,17,19,22,26,29|ssssssssssss|9
+Lima|pe|26,27,26,24,22,20,19,19,20,21,23,25|dddddddddddd|6
+Cusco|pe|19,19,19,20,20,19,19,20,20,21,21,20|rrrsdddddssr|15|Cuzco,Machu Picchu
+Santiago|cl|30,29,27,23,18,15,15,17,19,23,26,29|dddssrrsdddd|14
+Bogotá|co|19,20,20,19,19,18,18,18,19,19,19,19|ssrrrsssrrrs|11|Bogota
+Sydney|au|26,26,25,23,20,17,17,18,20,22,24,25|sssrssssssss|7
+Melbourne|au|26,26,24,20,17,14,13,15,17,20,22,24|ssssssssssss|11
+Auckland|nz|24,24,23,21,18,16,15,15,17,18,20,22|ssssrrrrrsss|8`;
+const LEGACY={Edinburgh:'edi',Barcelona:'bcn',Lisbon:'lis',Berlin:'ber','Reykjavík':'rey',Bangkok:'bkk'};
+const nrm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const CITIES=PLACES.split('\n').map(l=>{const[n,cc,hi,rn,d,aka]=l.split('|');return{id:LEGACY[n]||nrm(n).replace(/[^a-z]+/g,'-'),n,cc,co:CTRY[cc][0],plug:CTRY[cc][1]||0,hi:hi.split(',').map(Number),rn,d:+d,aka:aka?aka.split(','):[]}});
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const PROF={h:{n:'Hot and dry',t:'24–33°C, sunny',pk:'Sun Seeker',why:'Strong sun, no rain. Breathe and cover up.',wx:'sun',ck:'Sunscreen in the outside pocket',ex:['lis',6],key:['cap','shades','spf','sandals']},u:{n:'Hot and humid',t:'26–34°C, sudden showers',pk:'Tropic Light',why:'Sticky heat and showers. Quick-dry wins.',wx:'humid',ck:'Umbrella in the outside pocket',ex:['bkk',6],key:['umbrella','tshirt','spf','sandals']},m:{n:'Mild',t:'14–22°C, mixed',pk:'Easy City Break',why:'Cool evenings. One layer does the job.',wx:'part',ck:'Check tomorrow’s forecast once more',ex:['edi',6],key:['denim','trainers','shades','chinos']},w:{n:'Cool and wet',t:'5–11°C, rain most days',pk:'Rainy City Break',why:'Rain most days. Waterproof beats bulky.',wx:'rain',ck:'Rain shell and boots by the door',ex:['edi',10],key:['rain','boots','umbrella','beanie']},c:{n:'Cold',t:'−3–5°C, snow likely',pk:'Cold Escape',why:'Near freezing. Wear the big coat there.',wx:'snow',ck:'Coat, hat and gloves by the door',ex:['rey',0],key:['puffer','beanie','gloves','scarf']}};
@@ -732,9 +865,15 @@ function bagSvg(p,o){const ty=v=>((1-Math.min(Math.max(v,0),1))*172).toFixed(1);
 
 const fresh=()=>({intro:true,step:0,city:'edi',month:10,part:null,pc0:false,pm:false,days:3,bag:'pack',goals:[],budget:0,smart:false,sel:null,needs:['meds'],pk:new Set(),auto:false,sheet:null,ck:new Set(),prevP:0,done:false,qo:{}});
 let S=fresh();
-const city=()=>CITIES.find(c=>c.id===S.city);
-const pc=()=>city().cl[S.month];
-const P=()=>PROF[pc()];
+const city=()=>CITIES.find(c=>c.id===S.city)||CITIES[0];
+/* climate for a place + month + part: monthly normals sit mid-month, so Early leans to the month before, Late to the month after */
+function clim(c=city(),m=S.month,pt=S.part){const nb=pt===0?(m+11)%12:pt===2?(m+1)%12:m,H=Math.round((2*c.hi[m]+c.hi[nb])/3),r=c.rn[m],k=(H>=27&&/[mr]/.test(r))||(H>=24&&r==='m')?'u':H>=27?'h':H>=16?'m':H>=8?'w':'c';return{H,lo:H-c.d,r,k,snow:H<=3&&r!=='d'}}
+const deg=v=>(v<0?'−':'')+Math.abs(v);
+const rainTxt=({k,r,snow})=>k==='c'?(snow?'snow likely':r==='d'?'crisp and dry':'cold rain or sleet'):k==='w'?{d:'mostly dry',s:'showers on and off',r:'rain most days',m:'rain most days'}[r]:k==='m'?{d:'mostly sunny',s:'mixed, some showers',r:'regular showers',m:'warm and humid'}[r]:k==='h'?(r==='d'?'sunny':'mostly sunny'):r==='r'?'humid, rain most days':'humid, sudden showers';
+const pc=()=>clim().k;
+const P=()=>{const c=clim(),b=PROF[c.k],dry=c.r==='d';return{...b,n:dry&&c.k==='w'?'Cool and dry':dry&&c.k==='c'?'Cold and dry':b.n,t:`${c.lo<0?deg(c.lo)+' to '+deg(c.H):c.lo+'–'+c.H}°C, ${rainTxt(c)}`,wx:c.k==='w'&&dry||c.k==='c'&&dry?'part':c.k==='c'&&!c.snow?'rain':b.wx}};
+const SAY2={wd:'Most travellers say days are crisp and clear, but it gets cold fast after sunset.',ws:'Most travellers say it’s changeable, sun one hour and drizzle the next. Layers beat one big coat.',cd:'Most travellers say it’s cold but bright, and the dry air bites. Lip balm and gloves help.',cr:'Most travellers say it’s raw and damp rather than snowy. Waterproof shoes and a warm hat do the most.',md:'Most travellers say it’s pleasant and sunny, with cooler mornings. Light layers cover it.',mr:'Most travellers say it’s mild but showery, so a light rain jacket earns its place.',mm:'Most travellers say it’s warm and a bit sticky, with the odd shower. Breathable fabrics help.'};
+const say=()=>{const c=clim();return SAY2[c.k==='c'?(c.snow?'':c.r==='d'?'cd':'cr'):c.k+c.r]||SAY[c.k]};
 function build(){const p=pc(),d=S.days,L=[],hot=p==='h'||p==='u',wet=p==='w',cold=p==='c',g=k=>S.goals.includes(k);
 const add=(id,o={})=>{if(!L.some(x=>x.id===id))L.push({id,q:1,...o,...(S.qo[id]!=null?{q:S.qo[id]}:{})})};
 const sl=sel(),all=CAPK.flatMap(k=>sl[k]),upMost=all.filter(isUp).length>all.length/2,big=S.bag==='combo'?1:0;
@@ -772,9 +911,9 @@ let tt;function toast(h){toastEl.innerHTML=h;toastEl.classList.add('on');clearTi
 const hdr=()=>`<div class="ah">${S.step?'<button class="ib" data-a="back" aria-label="Back"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>':''}<div class="prog" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=S.step?'on':''}"></i>`).join('')}</div><span class="stp">${S.step+1}/5</span></div>`;
 const ON=(c)=>c?'on':'';
 function vSetup(){const p=P();return `${hdr()}<div class="pad"><h2 class="h">Where to?</h2>
-<div class="lbl">Place</div><div class="sc">${CITIES.map(c=>`<button class="chip ${ON(S.pc0&&S.city===c.id)}" data-a="city" data-v="${c.id}">${c.n}</button>`).join('')}</div>
+<div class="plc"><label class="sr" for="pq">Place</label><div class="pin"><i class="ti ti-search" aria-hidden="true"></i><input id="pq" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="plist" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Search a city or country" value="${S.pc0?city().n:''}">${S.pc0?`<span class="pco">${city().co}</span><button class="pclr" data-a="pclr" aria-label="Clear place"><i class="ti ti-x" aria-hidden="true"></i></button>`:''}</div><div class="plist" id="plist" role="listbox" aria-label="Places" hidden></div></div>
 <div class="lbl">When</div><div class="when"><label class="msel"><span class="sr">Month</span><select id="msel"><option value="" disabled${S.pm?'':' selected'}>Month</option>${MONL.map((m,i)=>`<option value="${i}"${S.pm&&S.month===i?' selected':''}>${m}</option>`).join('')}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></label><div class="seg" role="group" aria-label="Part of the month">${PARTS.map((t,i)=>`<button class="${ON(S.part===i)}" data-a="part" data-v="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div></div>
-${S.pc0&&S.pm?`<div class="wxc"><div class="wxt">${wx(p.wx)}<div><b>${S.part!=null?PARTS[S.part][0]+' ':''}${MONL[S.month]}: ${p.n.toLowerCase()}</b><span>${p.t}</span></div></div><p class="say"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><span>${SAY[pc()]}</span></p></div>`:`<div class="wxc wxe"><i class="ti ti-cloud" aria-hidden="true"></i><span>Pick a place and a month to see the weather, and what travellers say about it.</span></div>`}
+${S.pc0&&S.pm?`<div class="wxc"><div class="wxt">${wx(p.wx)}<div><b>${S.part!=null?PARTS[S.part][0]+' ':''}${MONL[S.month]}: ${p.n.toLowerCase()}</b><span>${p.t}</span></div></div><p class="say"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><span>${say()}</span></p></div>`:`<div class="wxc wxe"><i class="ti ti-cloud" aria-hidden="true"></i><span>Pick a place and a month to see the weather, and what travellers say about it.</span></div>`}
 <div class="dbrow"><div><div class="lbl">How many days?</div><div class="stepr"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><b>${S.days} days</b><button data-a="days" data-v="1" aria-label="More days">+</button></div></div><div><div class="lbl">Bag <span class="hint">· ${S.bag==='pack'?'30L':'+ case'}</span></div><div class="seg bagseg">${BAGS.map(b=>`<button class="${ON(S.bag===b[0])}" data-a="bag" data-v="${b[0]}" aria-label="${b[1]}" aria-pressed="${S.bag===b[0]}">${bagIcon(b[0])}</button>`).join('')}</div></div></div>
 <div class="lbl">Plans <span class="hint">· pick any</span></div><div class="plans">${GOALS.map(g=>`<button class="plan ${ON(S.goals.includes(g[0]))}" data-a="goal" data-v="${g[0]}" aria-pressed="${S.goals.includes(g[0])}"><span class="pv">${SC1[g[0]]}</span><b>${g[1]}</b></button>`).join('')}</div>
 </div><div class="cta"><button class="btn" data-a="next">Next</button></div>`}
@@ -850,6 +989,7 @@ case'back':go(Math.max(0,S.step-1));break;
 case'next':if(S.step===0&&!(S.pc0&&S.pm)){toast('<b>Pick a place and a month</b> so we can check the weather.');break}if(S.step===1){const sl=sel();if(!sl.top.length||!(sl.bottom.length||sl.top.some(x=>DRESS.includes(x)))){toast('<b>Pick at least one top and one bottom.</b> A dress counts as both.');break}if(!S.askUp&&(S.goals.includes('night')||S.goals.includes('eats'))&&!CAPK.some(k=>sl[k].some(isUp))){S.askUp=1;askUp();break}}if(S.step===3&&build().some(x=>!x.maybe&&x.ess&&!S.pk.has(x.id))){scr.scrollTo({top:0,behavior:'smooth'});const df=scr.querySelector('.df');if(df){df.classList.remove('blink');void df.offsetWidth;df.classList.add('blink')}toast('<b>Tick off everything in Don’t forget</b> before the final check.');break}if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${S.days} days · ${bagName()}</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
 case'skip':S.needs=[];go(3);break;
 case'city':S.city=v;S.pc0=true;render();break;
+case'pclr':S.pc0=false;render();$('#pq').focus();break;
 case'month':setMonth(+v);break;
 case'days':S.days=Math.min(7,Math.max(2,S.days+ +v));S.qo={};S.zero=new Set();if(S.auto)build().filter(x=>!x.maybe&&!x.ess).forEach(x=>S.pk.add(x.id));render();break;
 case'budget':S.budget=+v;render();break;
@@ -875,6 +1015,28 @@ case'restart':over.classList.remove('on');S=fresh();closeSheet();go(0);break;
 }});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet()});
 $('#app').addEventListener('change',e=>{if(e.target.id==='msel')setMonth(+e.target.value)});
+/* place search */
+const CAKA={uk:'gb',england:'gb',scotland:'gb',britain:'gb','great britain':'gb',america:'us','united states':'us',holland:'nl',emirates:'ae',czech:'cz',korea:'kr',deutschland:'de',espana:'es',italia:'it',україна:'ua',украина:'ua'};
+function lev(a,b){const d=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function findPlaces(raw){const q=nrm(raw);if(!q)return{l:[]};const cq=Object.keys(CAKA).find(k=>k.startsWith(q)&&q.length>=2);
+const sc=c=>{const n=nrm(c.n),a=c.aka.map(nrm);if(n.startsWith(q))return 0;if(a.some(x=>x.startsWith(q)))return 1;if(nrm(c.co).startsWith(q)||(cq&&CAKA[cq]===c.cc))return 2;if(n.split(/[\s-]+/).some(w=>w.startsWith(q)))return 2.5;if(q.length>2&&(n.includes(q)||a.some(x=>x.includes(q))))return 3;return 9};
+const l=CITIES.map((c,i)=>[sc(c),i,c]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]);
+if(l.length)return{l:l.slice(0,8)};
+const dist=c=>Math.min(lev(q,nrm(c.n)),lev(q,nrm(c.n).slice(0,q.length)),...c.aka.map(x=>lev(q,nrm(x))),lev(q,nrm(c.co)));
+const r=CITIES.map(c=>[dist(c),c]).sort((a,b)=>a[0]-b[0]),ok=r.filter(x=>x[0]<=Math.min(r[0][0]+1,Math.max(2,Math.ceil(q.length*.4))));return{l:(ok.length?ok:r).slice(0,ok.length?4:3).map(x=>x[1]),near:true}}
+let pAct=-1;
+function pList(){const inp=$('#pq'),box=$('#plist');if(!inp||!box)return;const{l,near}=findPlaces(inp.value),q=nrm(inp.value);pAct=l.length?0:-1;
+inp.closest('.pin').classList.toggle('typing',!S.pc0||inp.value!==city().n);
+if(!q){box.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');return}
+box.innerHTML=(near?`<div class="pnone">No match for <b>${inp.value.replace(/[<>&"]/g,'')}</b>. Did you mean:</div>`:'')+l.map((c,i)=>{const n=nrm(c.n).startsWith(q)?`<mark>${c.n.slice(0,q.length)}</mark>${c.n.slice(q.length)}`:c.n;return `<button class="po${i===pAct?' act':''}" id="po${i}" role="option" aria-selected="${i===pAct}" tabindex="-1" data-a="city" data-v="${c.id}"><span><b>${n}</b><small>${c.co}</small></span>${S.pm?`<em>${MON[S.month]} ${deg(clim(c,S.month,S.part).H)}°</em>`:''}</button>`}).join('');
+box.hidden=false;inp.setAttribute('aria-expanded','true');if(pAct>=0)inp.setAttribute('aria-activedescendant','po0')}
+function pMove(d){const o=[...document.querySelectorAll('#plist .po')];if(!o.length)return;pAct=(pAct+d+o.length)%o.length;o.forEach((b,i)=>{b.classList.toggle('act',i===pAct);b.setAttribute('aria-selected',i===pAct)});o[pAct].scrollIntoView({block:'nearest'});$('#pq').setAttribute('aria-activedescendant','po'+pAct)}
+function pClose(){const box=$('#plist'),inp=$('#pq');if(!box)return;box.hidden=true;inp.setAttribute('aria-expanded','false');if(S.pc0&&inp.value.trim()===''){S.pc0=false;render()}else if(S.pc0){inp.value=city().n;inp.closest('.pin').classList.remove('typing')}}
+$('#app').addEventListener('input',e=>{if(e.target.id==='pq')pList()});
+$('#app').addEventListener('keydown',e=>{if(e.target.id!=='pq')return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if($('#plist').hidden)pList();else pMove(e.key==='ArrowDown'?1:-1)}else if(e.key==='Enter'){e.preventDefault();const o=document.querySelectorAll('#plist .po')[pAct];if(o&&!$('#plist').hidden)o.click();else e.target.blur()}else if(e.key==='Escape'){pClose();e.target.blur()}});
+$('#app').addEventListener('focusin',e=>{if(e.target.id==='pq')e.target.select()});
+$('#app').addEventListener('focusout',e=>{if(e.target.id==='pq')setTimeout(()=>{if(document.activeElement!==$('#pq'))pClose()},120)});
+$('#app').addEventListener('pointerdown',e=>{if(e.target.closest('#plist'))e.preventDefault()});
 /* console */
 const cm=$('#cMonth'),cj=$('#cJump');
 cm.insertAdjacentHTML('beforeend',[[10,'November'],[0,'January'],[6,'July']].map(([m,n])=>`<button class="cb" data-cm="${m}">${n}</button>`).join(''));
