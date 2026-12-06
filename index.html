@@ -349,14 +349,12 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .caph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .caph b{font-size:22px;font-weight:800;letter-spacing:-.02em;background:var(--ag);-webkit-background-clip:text;background-clip:text;color:transparent}
 .caph span{font-size:13px;color:var(--mut)}
-.cap{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px;margin-top:10px}
+.cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;align-items:start}
+.ccol{display:flex;flex-direction:column;gap:10px}.ccol small{font-size:13px;color:var(--mut);text-align:center}
 .cap .cp{position:relative;z-index:1;background:light-dark(#FFFFFF,#2B2633)}
 .cpx{visibility:hidden}
 .cap .cp.mb{background:light-dark(#FBF7F2,#1C1922)}
-.capo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px;margin-top:16px}.capo small{grid-column:1/-1;font-size:13px;color:var(--mut)}
-.cap .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
-.ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:3 4;opacity:.5;stroke-linejoin:round}
-.ln.on{stroke:url(#lnG);stroke-width:3;stroke-dasharray:none;opacity:1}
+.capo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;margin-top:16px}.capo small{grid-column:1/-1;font-size:13px;color:var(--mut)}
 .cp{position:relative;border:1.5px solid var(--gb);background:light-dark(rgba(255,255,255,.75),rgba(40,36,48,.9));border-radius:16px;padding:4px 4px 6px;text-align:center}
 .cp svg{width:100%;aspect-ratio:1;display:block}
 .cp b{display:block;font-size:13px;font-weight:500;line-height:1.15}
@@ -842,12 +840,12 @@ function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" 
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const NEEDS=[['meds','Medicine'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
 const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs and money']];
-/* CAPSULE. Piece counts come from trip length (FORM), bottoms x tops x layers:
-     1 day 1x1x1 · 2 days 1x2x1 · 3-5 days 2x2x1 · 6-9 days 2x3x2 · 10+ days 3x3x3.
-   Outfits = tops x bottoms x layers (a dress is a bottom that needs no top). On 3-5 day trips a second bottom of the
-   same kind (two pairs of trousers) is optional. Each size has its own layout (LAY); the 9-piece one is the Latin square
-     T L B / B T L / L B T  with rows, columns, the top-right to bottom-left diagonal and two corner Ls as outfit lines.
-   Rain shell or puffer sits outside the capsule and is worn on the way.
+/* CAPSULE. Piece counts (FORM) are [tops, bottoms, layers], sized to fit the bag:
+     30L backpack: 1 day 1/1/1 · 2-3 days 2/1/1 · 4-6 days 3/1/1 · 7+ days 3/2/2
+     Backpack + case: 1 day 1/1/1 · 2 days 2/1/1 · 3-5 days 2/2/1 · 6+ days 3/2/2
+   Never more than 2 bottoms; a dress counts as a bottom. A second layer only comes if it is a different kind
+   (warm knit vs jacket). With the case, on 3-5 day trips a second bottom of the same kind is optional.
+   Outfits = tops x bottoms x layers. Rain shell or puffer sits outside the capsule and is worn on the way.
    STYLE. Two sets, each garment lives in one. Picks are many per row and kept across both tabs.
    SEASON. Only shorts and the casual dress (and sandals, in build) are dropped in cool and cold profiles. Warm layers stay everywhere: evenings get chilly.
    FILL: picks first (up to 3 a row), then suggestions from the same set that suit the climate. Slots past the day count are optional (dashed). */
@@ -861,7 +859,8 @@ const OUTER=['coat','lcoat','rain','puffer'];
 function sel(){const s=S.sel||{top:[],bottom:[],layer:[]},o={};CAPK.forEach(k=>o[k]=s[k].filter(fits));return o}
 function fillFor(k,up,p){const hot=p==='h'||p==='u',U={top:['shirt','blouse'],bottom:['trousers','chinos'],layer:hot?['blazer']:p==='m'?['blazer','lcoat']:['blazer','coat']}[k],C0={top:['tshirt','longtee','tank'],bottom:hot?['shorts','jeans','joggers']:['jeans','joggers','chinos'],layer:hot?['denim','cardi','hoodie']:p==='m'?['denim','hoodie','cardi']:['knit','hoodie','denim']}[k];return up?[...U,...C0]:[...C0,...U]}
 const dayW=d=>d+(d===1?' day':' days');
-const FORM=d=>d<=1?[1,1,1]:d===2?[2,1,1]:d<=5?[2,2,1]:d<=9?[3,2,2]:[3,3,3];
+const FORM=(d,bag=S.bag)=>bag==='combo'?(d<=1?[1,1,1]:d===2?[2,1,1]:d<=5?[2,2,1]:[3,2,2]):(d<=1?[1,1,1]:d<=3?[2,1,1]:d<=6?[3,1,1]:[3,2,2]);
+const LKIND=id=>['denim','blazer','lcoat','coat'].includes(id)?'jacket':'warm';
 const BKIND=id=>DRESS.includes(id)?'dress':['skirt','dskirt'].includes(id)?'skirt':id==='shorts'?'shorts':'pants';
 const basicsN=d=>d;
 const CHK=[['charge','Charge phone and power bank'],['pass','Save the boarding pass offline'],['wx',''],['liq','Liquids under 100ml, in one clear bag']];
@@ -886,10 +885,11 @@ function build(){const p=pc(),d=S.days,L=[],hot=p==='h'||p==='u',wet=p==='w',col
 const add=(id,o={})=>{if(!L.some(x=>x.id===id))L.push({id,q:1,...o,...(S.qo[id]!=null?{q:S.qo[id]}:{})})};
 const sl0=sel(),sl={top:sl0.top.filter(x=>!DRESS.includes(x)),bottom:[...sl0.bottom,...sl0.top.filter(x=>DRESS.includes(x))],layer:sl0.layer},all=CAPK.flatMap(k=>sl0[k]),upMost=all.filter(isUp).length>all.length/2,F=FORM(d);
 CAPK.forEach((k,r)=>{const n=F[r],pk=sl[k].slice(0,n),up=pk.length?pk.every(isUp):upMost,a=[...pk],fill=fillFor(k,up,p).filter(x=>fits(x)&&!a.includes(x));
-while(a.length<n&&fill.length)a.push(fill.shift());
+if(r===2&&n>1){const k0=a[0]||fill[0];const rest=[...a.slice(1),...fill].filter(x=>x!==k0);a.length=0;if(k0)a.push(k0);for(const x of rest){if(a.length>=n)break;if(!a.some(y=>LKIND(y)===LKIND(x)))a.push(x)}}
+else while(a.length<n&&fill.length)a.push(fill.shift());
 if(r===0&&g('night')&&!all.some(x=>isUp(x)||DRESS.includes(x))&&n>1&&pk.length<n)a[n-1]='shirt';
 const tee=a.find(x=>TEES.includes(x));
-a.forEach((id,j)=>add(id,{cap:r,slot:j,maybe:r===1&&j===1&&d>=3&&d<=5&&BKIND(a[0])===BKIND(id)?1:0,worn:r===1&&j===0?1:0,...(r===0&&id===tee&&d>=3?{q:d<=4?2:3}:{})}))});
+a.forEach((id,j)=>add(id,{cap:r,slot:j,maybe:S.bag==='combo'&&r===1&&j===1&&d>=3&&d<=5&&BKIND(a[0])===BKIND(id)?1:0,worn:r===1&&j===0?1:0}))});
 {const o=wet||p==='u'?'rain':cold&&!L.some(x=>x.id==='coat')?'puffer':null;if(o)add(o,{cap:3,worn:1});else{const c=L.find(x=>x.cap===2&&OUTER.includes(x.id));if(c)c.worn=1}}
 const bq=basicsN(d);
 add(wet||cold?'boots':'trainers',{worn:1});
@@ -964,28 +964,15 @@ if(g==='wear')return head+wearSheet(L);
 const plus=g==='care'?`<button class="it add" data-a="other"><span class="plus" aria-hidden="true"><i class="ti ti-plus"></i></span><b>Add your own</b></button>`:'';
 return head+(g==='basics'?basicsRec():'')+`<div class="its">${core.map(itc).join('')}${plus}</div>${mb.length?`<p class="maybe">Room to spare? Maybe add:</p><div class="its">${mb.map(itc).join('')}</div>`:''}`}
 const COUNT=['under','socks','swim'];
-/* LAY: cells are [cap,slot] or null; lines are lists of cells [row,col]; off shifts a line so corner Ls sit beside the row and column lines. */
-const cT=j=>[0,j],cB=j=>[1,j],cY=j=>[2,j];
-const LAY={
-'1':{g:[[cT(0),cY(0),cB(0)]],ln:[[[0,0],[0,1],[0,2]]]},
-'2':{g:[[cT(0),null,null],[null,cY(0),cB(0)],[cT(1),null,null]],ln:[[[0,0],[1,1]],[[2,0],[1,1]],[[1,1],[1,2]]]},
-'5':{g:[[cT(0),null,cB(0)],[null,cY(0),null],[cT(1),null,cB(1)]],ln:[[[0,0],[1,1]],[[2,0],[1,1]],[[1,1],[0,2]],[[1,1],[2,2]]]},
-'7':{g:[[cT(0),null,cB(0)],[cB(1),cT(1),cY(0)],[cY(1),null,cT(2)]],ln:[[[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0]],[[0,2],[1,2],[2,2]],[[0,2],[1,1],[2,0]]]},
-'9':{g:[[cT(0),cY(0),cB(0)],[cB(1),cT(1),cY(1)],[cY(2),cB(2),cT(2)]],ln:[[[0,0],[0,1],[0,2]],[[1,0],[1,1],[1,2]],[[2,0],[2,1],[2,2]],[[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,2],[1,1],[2,0]],{c:[[0,1],[0,0],[1,0]],off:[[0,9],[9,9],[9,0]]},{c:[[1,2],[2,2],[2,1]],off:[[-9,0],[-9,-9],[0,-9]]}]}};
-const layOf=d=>LAY[FORM(d).reduce((a,b)=>a+b,0)<=3?'1':d===2?'2':FORM(d).reduce((a,b)=>a+b,0)];
-function capCells(L){return layOf(S.days).g.map(row=>row.map(c=>c&&L.find(x=>x.cap===c[0]&&x.slot===c[1])))}
 function looksOf(L){const on=r=>L.filter(x=>x.cap===r&&S.pk.has(x.id)),t=on(0).length,b=on(1),dr=b.filter(x=>DRESS.includes(x.id)).length,ly=Math.max(1,on(2).length);return{looks:(t*(b.length-dr)+dr)*ly*(t+b.length?1:0),pieces:L.filter(x=>x.cap<3&&S.pk.has(x.id)).length}}
 function basicsRec(){const d=S.days;return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(d)}</b>: one pair of socks and underwear a day.</span></p>`}
-function wearSheet(L){const cells=capCells(L),lk=looksOf(L),out=L.filter(x=>x.cap===3),F=FORM(S.days),cols=cells[0].length;
-const cp=x=>x?`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`:'<span class="cp cpx"></span>';
+function wearSheet(L){const lk=looksOf(L),out=L.filter(x=>x.cap===3),F=FORM(S.days);
+const cp=x=>`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`;
 const pl=(n,w)=>n+' '+w+(n>1?'s':''),opt=L.some(x=>x.cap<3&&x.maybe);
-return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(S.days)}</b>: ${pl(F[0],'top')}, ${pl(F[1],'bottom')}, ${pl(F[2],'layer')}. You wear one outfit on the way.</span></p><div class="caph">${lk.looks?`<b>${pl(lk.looks,'outfit')}</b><span>from ${pl(lk.pieces,'piece')}.</span>`:`<span>Tap pieces to add them. Each line is a ready outfit.</span>`}</div><div class="cap">${`<svg class="lines" aria-hidden="true"></svg>`}${cells.flat().map(cp).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}<p class="cnote">Any top goes with any bottom. The lines show ready outfits.${opt?' The dashed bottom is optional: it’s the same kind as the first.':''}</p>`}
-function drawCaps(){const box=sheet.querySelector('.cap');if(!box)return;const R=box.getBoundingClientRect(),c=[...box.children].filter(e=>e.classList.contains('cp')),at=(i,j)=>c[i*3+j],ctr=e=>{const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};
-let d='';layOf(S.days).ln.forEach(l=>{const cs=l.c||l,off=l.off||cs.map(()=>[0,0]),els=cs.map(([i,j])=>at(i,j));if(els.some(e=>!e||e.classList.contains('cpx')))return;const p=els.map((e,k)=>{const q=ctr(e);return[q[0]+off[k][0],q[1]+off[k][1]]}),on=els.every(e=>e.classList.contains('on'));d+=`<path d="M${p.map(q=>q.join(' ')).join('L')}" class="${on?'ln on':'ln'}"/>`});
-box.querySelector('.lines').innerHTML=`<defs><linearGradient id="lnG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${R.width}" y2="${R.height}"><stop offset="0" stop-color="#F2682A"/><stop offset=".55" stop-color="#E0336E"/><stop offset="1" stop-color="#7B4DE8"/></linearGradient></defs>`+d}
+return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(S.days)}</b> and your ${S.bag==='combo'?'backpack and case':'30L backpack'}: ${pl(F[0],'top')}, ${pl(F[1],'bottom')}, ${pl(F[2],'layer')}. You travel in one of these outfits.</span></p>${lk.looks?`<div class="caph"><b>${pl(lk.looks,'outfit')}</b><span>from ${pl(lk.pieces,'piece')}.</span></div>`:''}<div class="cap">${ROWN.map((n,r)=>`<div class="ccol"><small>${n}</small>${L.filter(x=>x.cap===r).map(cp).join('')}</div>`).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}<p class="cnote">Any top goes with any bottom.${opt?' The dashed bottom is optional: it’s the same kind as the first.':''}</p>`}
 function fly(id){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const scrn=$('#app'),SR=scrn.getBoundingClientRect(),t=scr.querySelector('.g-'+I[id].g),b=scr.querySelector('.bw .bag');if(!t||!b)return;const a=t.getBoundingClientRect(),c=b.getBoundingClientRect(),fx=a.left+a.width/2-SR.left-26,fy=a.top+a.height*.4-SR.top-26,tx=c.left+c.width/2-SR.left-26,ty=c.top+c.height*.45-SR.top-26,el=document.createElement('div');el.className='fly';el.innerHTML=art(id);scrn.appendChild(el);const mx=(fx+tx)/2,my=Math.min(fy,ty)-60,r=(Math.random()*60-30)|0;el.animate([{transform:`translate(${fx}px,${fy}px) scale(1) rotate(0)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.3) rotate(${r*2}deg)`,opacity:.4}],{duration:620,easing:'cubic-bezier(.45,0,.6,1)'}).onfinish=()=>el.remove()}
 function render(){const V=S.intro?vIntro:[vSetup,vStyle,vNeeds,vLay,vCheck][S.step];const y=scr.scrollTop;scr.innerHTML=V();scr.scrollTop=y;
-if(S.sheet){sheet.innerHTML=sheetHtml();requestAnimationFrame(drawCaps)}
+if(S.sheet)sheet.innerHTML=sheetHtml();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('.lvl[data-to]').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));
 if(S.step>=3){S.prevP=stats(build()).p}
 const mo=scr.querySelector('.ms .on');if(mo){const m=mo.parentElement;m.scrollLeft=mo.offsetLeft-m.clientWidth/2+mo.offsetWidth/2}
@@ -996,7 +983,7 @@ function packAll(){if(packing)return;const L=build().filter(x=>!x.maybe&&!x.ess&
 function setMonth(m,quiet){const before=build().filter(x=>!x.maybe),bp=pc();S.month=m;S.pm=true;const after=build().filter(x=>!x.maybe);
 if(S.auto)after.forEach(x=>{if(!x.ess&&!before.some(b=>b.id===x.id))S.pk.add(x.id)});
 render();if(S.step>=3&&!quiet){const ins=after.filter(x=>!before.some(b=>b.id===x.id)).map(x=>x.n),outs=before.filter(x=>!after.some(a=>a.id===x.id)).map(x=>x.n);const p=P();toast(`<b>${MONL[m]} in ${city().n}: ${p.n.toLowerCase()}.</b> ${bp===pc()?'Same climate, same pack.':`${ins.length?'In: '+ins.join(', ')+'. ':''}${outs.length?'Out: '+outs.join(', ')+'.':''}`}`)}}
-function openSheet(g){S.sheet=g;sheet.innerHTML=sheetHtml();sheet.classList.add('open');scrim.classList.add('on');sheet.scrollTop=0;requestAnimationFrame(drawCaps);setTimeout(drawCaps,420)}
+function openSheet(g){S.sheet=g;sheet.innerHTML=sheetHtml();sheet.classList.add('open');scrim.classList.add('on');sheet.scrollTop=0}
 function askUp(){const n=S.goals.includes('night');sheet.innerHTML=`<div class="grab"></div><div class="shh"><div><h3>${n?'Going out?':'Dinner plans?'}</h3><span>${n?'Looks like you’re planning a night out.':'Looks like you’re dining out.'} Want to bring something dressed up?</span></div><button class="ib" data-a="close" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button></div><div class="upv">${['blouse','shirt','dress','blazer'].map(art).join('')}</div><div class="upb"><button class="btn" data-a="goup">Show dressed up</button><button class="btn2" data-a="skipup">Not this time</button></div>`;sheet.classList.add('open');scrim.classList.add('on')}
 function closeSheet(){S.sheet=null;sheet.classList.remove('open');scrim.classList.remove('on')}
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
