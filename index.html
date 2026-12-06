@@ -842,26 +842,27 @@ function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" 
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const NEEDS=[['meds','Medicine'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
 const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs and money']];
-/* CAPSULE = 9 pieces, 3 tops x 3 bottoms x 3 layers, laid out as a Latin square (GRID):
-     T L B
-     B T L
-     L B T
-   Every row, every column and the bottom-left to top-right diagonal holds one top, one bottom and one layer,
-   so the 9 pieces make 7 complete outfits. Rain shell or puffer sits outside the 9 and is worn on the way.
+/* CAPSULE. Piece counts come from trip length (FORM), bottoms x tops x layers:
+     1 day 1x1x1 · 2 days 1x2x1 · 3-5 days 2x2x1 · 6-9 days 2x3x2 · 10+ days 3x3x3.
+   Outfits = tops x bottoms x layers (a dress is a bottom that needs no top). On 3-5 day trips a second bottom of the
+   same kind (two pairs of trousers) is optional. Each size has its own layout (LAY); the 9-piece one is the Latin square
+     T L B / B T L / L B T  with rows, columns, the top-right to bottom-left diagonal and two corner Ls as outfit lines.
+   Rain shell or puffer sits outside the capsule and is worn on the way.
    STYLE. Two sets, each garment lives in one. Picks are many per row and kept across both tabs.
    SEASON. Only shorts and the casual dress (and sandals, in build) are dropped in cool and cold profiles. Warm layers stay everywhere: evenings get chilly.
    FILL: picks first (up to 3 a row), then suggestions from the same set that suit the climate. Slots past the day count are optional (dashed). */
 const CAPK=['top','bottom','layer'],ROWN=['Tops','Bottoms','Layers'];
-const STY={casual:{top:['tshirt','tank','longtee','sundress'],bottom:['shorts','jeans','joggers','skirt'],layer:['hoodie','denim','cardi','knit']},up:{top:['blouse','shirt','dress'],bottom:['trousers','dskirt'],layer:['blazer','lcoat','coat']}};
+const STY={casual:{top:['tshirt','longtee','sundress'],bottom:['shorts','jeans','joggers','skirt'],layer:['hoodie','denim','knit']},up:{top:['blouse','shirt','dress'],bottom:['trousers','dskirt'],layer:['blazer','lcoat','coat']}};
 const SEA={shorts:'hum',sundress:'hum'};
 const fits=id=>!SEA[id]||SEA[id].includes(pc());
 const isUp=id=>CAPK.some(k=>STY.up[k].includes(id));
 const DRESS=['sundress','dress'],TEES=['tshirt','tank','longtee'];
 const OUTER=['coat','lcoat','rain','puffer'];
-const DEF={h:['tshirt','shorts','denim'],u:['tshirt','shorts','denim'],m:['tshirt','jeans','denim'],w:['tshirt','jeans','hoodie'],c:['longtee','jeans','knit']};
-function sel(){const s=S.sel||{top:[DEF[pc()][0]],bottom:[DEF[pc()][1]],layer:[DEF[pc()][2]]},o={};CAPK.forEach(k=>o[k]=s[k].filter(fits));return o}
+function sel(){const s=S.sel||{top:[],bottom:[],layer:[]},o={};CAPK.forEach(k=>o[k]=s[k].filter(fits));return o}
 function fillFor(k,up,p){const hot=p==='h'||p==='u',U={top:['shirt','blouse'],bottom:['trousers','chinos'],layer:hot?['blazer']:p==='m'?['blazer','lcoat']:['blazer','coat']}[k],C0={top:['tshirt','longtee','tank'],bottom:hot?['shorts','jeans','joggers']:['jeans','joggers','chinos'],layer:hot?['denim','cardi','hoodie']:p==='m'?['denim','hoodie','cardi']:['knit','hoodie','denim']}[k];return up?[...U,...C0]:[...C0,...U]}
-const recN=d=>[Math.min(3,d),d<=3?2:3,d<=5?2:3];
+const dayW=d=>d+(d===1?' day':' days');
+const FORM=d=>d<=1?[1,1,1]:d===2?[2,1,1]:d<=5?[2,2,1]:d<=9?[3,2,2]:[3,3,3];
+const BKIND=id=>DRESS.includes(id)?'dress':['skirt','dskirt'].includes(id)?'skirt':id==='shorts'?'shorts':'pants';
 const basicsN=d=>d;
 const CHK=[['charge','Charge phone and power bank'],['pass','Save the boarding pass offline'],['wx',''],['liq','Liquids under 100ml, in one clear bag']];
 const svgc={};const art=id=>svgc[id]||(svgc[id]=I[id].s());
@@ -883,13 +884,13 @@ const SAY2={wd:'Most travellers say days are crisp and clear, but it gets cold f
 const say=()=>{const c=clim();return SAY2[c.k==='c'?(c.snow?'':c.r==='d'?'cd':'cr'):c.k+c.r]||SAY[c.k]};
 function build(){const p=pc(),d=S.days,L=[],hot=p==='h'||p==='u',wet=p==='w',cold=p==='c',g=k=>S.goals.includes(k);
 const add=(id,o={})=>{if(!L.some(x=>x.id===id))L.push({id,q:1,...o,...(S.qo[id]!=null?{q:S.qo[id]}:{})})};
-const sl=sel(),all=CAPK.flatMap(k=>sl[k]),upMost=all.filter(isUp).length>all.length/2,big=S.bag==='combo'?1:0;
-CAPK.forEach((k,r)=>{const pk=sl[k].slice(0,3),up=pk.length?pk.every(isUp):upMost,rec=Math.min(3,recN(d)[r]+big),a=[...pk],fill=fillFor(k,up,p).filter(x=>fits(x)&&!a.includes(x));
-while(a.length<3&&fill.length)a.push(fill.shift());
-if(r===0&&g('night')&&!a.some(x=>isUp(x)||x==='sundress')){const i=pk.length<3?2:-1;if(i>=0)a[i]='shirt'}
-const tee=a.find(x=>TEES.includes(x)),wo=r===2&&!(wet||p==='u'||cold&&!a.includes('coat'))?a.find(x=>OUTER.includes(x)):null;
-a.forEach((id,j)=>add(id,{cap:r,slot:j,maybe:j>=Math.max(rec,pk.length)?1:0,worn:(r===1&&j===0)||id===wo?1:0,...(r===0&&id===tee?{q:d<=2?1:d<=4?2:3}:{})}))});
-{const o=wet||p==='u'?'rain':cold&&!L.some(x=>x.id==='coat')?'puffer':null;if(o)add(o,{cap:3,worn:1})}
+const sl0=sel(),sl={top:sl0.top.filter(x=>!DRESS.includes(x)),bottom:[...sl0.bottom,...sl0.top.filter(x=>DRESS.includes(x))],layer:sl0.layer},all=CAPK.flatMap(k=>sl0[k]),upMost=all.filter(isUp).length>all.length/2,F=FORM(d);
+CAPK.forEach((k,r)=>{const n=F[r],pk=sl[k].slice(0,n),up=pk.length?pk.every(isUp):upMost,a=[...pk],fill=fillFor(k,up,p).filter(x=>fits(x)&&!a.includes(x));
+while(a.length<n&&fill.length)a.push(fill.shift());
+if(r===0&&g('night')&&!all.some(x=>isUp(x)||DRESS.includes(x))&&n>1&&pk.length<n)a[n-1]='shirt';
+const tee=a.find(x=>TEES.includes(x));
+a.forEach((id,j)=>add(id,{cap:r,slot:j,maybe:r===1&&j===1&&d>=3&&d<=5&&BKIND(a[0])===BKIND(id)?1:0,worn:r===1&&j===0?1:0,...(r===0&&id===tee&&d>=3?{q:d<=4?2:3}:{})}))});
+{const o=wet||p==='u'?'rain':cold&&!L.some(x=>x.id==='coat')?'puffer':null;if(o)add(o,{cap:3,worn:1});else{const c=L.find(x=>x.cap===2&&OUTER.includes(x.id));if(c)c.worn=1}}
 const bq=basicsN(d);
 add(wet||cold?'boots':'trainers',{worn:1});
 add('under',{q:bq});add('socks',{q:bq});
@@ -921,7 +922,7 @@ function vSetup(){const p=P();return `${hdr()}<div class="pad"><h2 class="h">Whe
 <div class="plc"><label class="sr" for="pq">Place</label><div class="pin"><i class="ti ti-search" aria-hidden="true"></i><input id="pq" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="plist" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="go" placeholder="Search a city or country" value="${S.pc0?city().n:''}">${S.pc0?`<span class="pco">${city().co}</span><button class="pclr" data-a="pclr" aria-label="Clear place"><i class="ti ti-x" aria-hidden="true"></i></button>`:''}</div><div class="plist" id="plist" role="listbox" aria-label="Places" hidden></div></div>
 <div class="lbl">When</div><div class="when"><label class="msel"><span class="sr">Month</span><select id="msel"><option value="" disabled${S.pm?'':' selected'}>Month</option>${MONL.map((m,i)=>`<option value="${i}"${S.pm&&S.month===i?' selected':''}>${m}</option>`).join('')}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></label><div class="seg" role="group" aria-label="Part of the month">${PARTS.map((t,i)=>`<button class="${ON(S.part===i)}" data-a="part" data-v="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div></div>
 ${S.pc0&&S.pm?`<div class="wxc"><div class="wxt">${wx(p.wx)}<div><b>${S.part!=null?PARTS[S.part][0]+' ':''}${MONL[S.month]}: ${p.n.toLowerCase()}</b><span>${p.t}</span></div></div><p class="say"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><span>${say()}</span></p></div>`:`<div class="wxc wxe"><i class="ti ti-cloud" aria-hidden="true"></i><span>Pick a place and a month to see the weather, and what travellers say about it.</span></div>`}
-<div class="dbrow"><div><div class="lbl">How many days?</div><div class="stepr"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><b>${S.days} days</b><button data-a="days" data-v="1" aria-label="More days">+</button></div></div><div><div class="lbl">Bag <span class="hint">· ${S.bag==='pack'?'30L':'+ case'}</span></div><div class="seg bagseg">${BAGS.map(b=>`<button class="${ON(S.bag===b[0])}" data-a="bag" data-v="${b[0]}" aria-label="${b[1]}" aria-pressed="${S.bag===b[0]}">${bagIcon(b[0])}</button>`).join('')}</div></div></div>
+<div class="dbrow"><div><div class="lbl">How many days?</div><div class="stepr"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><b>${dayW(S.days)}</b><button data-a="days" data-v="1" aria-label="More days">+</button></div></div><div><div class="lbl">Bag <span class="hint">· ${S.bag==='pack'?'30L':'+ case'}</span></div><div class="seg bagseg">${BAGS.map(b=>`<button class="${ON(S.bag===b[0])}" data-a="bag" data-v="${b[0]}" aria-label="${b[1]}" aria-pressed="${S.bag===b[0]}">${bagIcon(b[0])}</button>`).join('')}</div></div></div>
 <div class="lbl">Plans <span class="hint">· pick any</span></div><div class="plans">${GOALS.map(g=>`<button class="plan ${ON(S.goals.includes(g[0]))}" data-a="goal" data-v="${g[0]}" aria-pressed="${S.goals.includes(g[0])}"><span class="pv">${SC1[g[0]]}</span><b>${g[1]}</b></button>`).join('')}</div>
 </div><div class="cta"><button class="btn" data-a="next">Next</button></div>`}
 function vStyle(){const sl=sel(),set=STY[S.smart?'up':'casual'];
@@ -938,7 +939,7 @@ const EO=['passport','cards','insure','meds','charger'];
 function vLay(){const p=P(),L=build(),s=stats(L),core=L.filter(x=>!x.maybe),ess=core.filter(x=>x.ess).sort((a,b)=>EO.indexOf(a.id)-EO.indexOf(b.id)),restIn=core.filter(x=>!x.ess).every(x=>S.pk.has(x.id));
 const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=(g==='wear'?[core.find(x=>x.cap===0),core.find(x=>x.cap===1)].filter(Boolean).map(x=>x.id):g==='basics'?['socks']:g==='extras'?['bottle']:it.slice(0,1).map(x=>x.id)).map(art).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span><div class="mb"><i style="width:${it.length?k/it.length*100:0}%"></i></div></button>`};
 const sg=s.full?swapSugg(L):null;
-return `${hdr()}<div class="pad"><div><span class="tag trip">${city().n} · ${MONL[S.month]} · ${S.days} days · ${bagName()}</span><h2 class="h">Time to pack</h2></div>
+return `${hdr()}<div class="pad"><div><span class="tag trip">${city().n} · ${MONL[S.month]} · ${dayW(S.days)} · ${bagName()}</span><h2 class="h">Time to pack</h2></div>
 <p class="intro2">Tick things off as they go in, so nothing gets left behind.</p>
 <div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${x.n}</button>`).join('')}</div></div>
 <div class="lay">${tile(GR[0])}${tile(GR[1])}${tile(GR[2])}<div class="bw">${bagSvg(s.p,{id:'bg1',full:s.full,res:s.res,from:S.prevP})}<div class="pct"><b>${Math.round(s.p*100)}<small>%</small></b><span>${s.full?'Too full to close':s.used===0?'Empty. Tap a group.':s.p>.85?'Nearly full':'Room to spare'}</span></div></div>${tile(GR[3])}${tile(GR[4])}${tile(GR[5])}</div>
@@ -963,17 +964,24 @@ if(g==='wear')return head+wearSheet(L);
 const plus=g==='care'?`<button class="it add" data-a="other"><span class="plus" aria-hidden="true"><i class="ti ti-plus"></i></span><b>Add your own</b></button>`:'';
 return head+(g==='basics'?basicsRec():'')+`<div class="its">${core.map(itc).join('')}${plus}</div>${mb.length?`<p class="maybe">Room to spare? Maybe add:</p><div class="its">${mb.map(itc).join('')}</div>`:''}`}
 const COUNT=['under','socks','swim'];
-const GRID=[[[0,0],[2,0],[1,0]],[[1,1],[0,1],[2,1]],[[2,2],[1,2],[0,2]]];
-const LOOKS=[[[0,0],[0,1],[0,2]],[[1,0],[1,1],[1,2]],[[2,0],[2,1],[2,2]],[[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,2],[1,1],[2,0]]];
-function capCells(L){return GRID.map(row=>row.map(([r,j])=>L.find(x=>x.cap===r&&x.slot===j)))}
-function looksOf(L){const c=capCells(L),on=x=>x&&S.pk.has(x.id),lk=LOOKS.filter(o=>o.every(([i,j])=>on(c[i][j]))).length;return{looks:lk,pieces:L.filter(x=>x.cap<3&&S.pk.has(x.id)).length}}
-function basicsRec(){const d=S.days;return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${d} days</b>: one pair of socks and underwear a day.</span></p>`}
-function wearSheet(L){const cells=capCells(L),lk=looksOf(L),out=L.filter(x=>x.cap===3);
+/* LAY: cells are [cap,slot] or null; lines are lists of cells [row,col]; off shifts a line so corner Ls sit beside the row and column lines. */
+const cT=j=>[0,j],cB=j=>[1,j],cY=j=>[2,j];
+const LAY={
+'1':{g:[[cT(0),cY(0),cB(0)]],ln:[[[0,0],[0,1],[0,2]]]},
+'2':{g:[[cT(0),null,null],[null,cY(0),cB(0)],[cT(1),null,null]],ln:[[[0,0],[1,1]],[[2,0],[1,1]],[[1,1],[1,2]]]},
+'5':{g:[[cT(0),null,cB(0)],[null,cY(0),null],[cT(1),null,cB(1)]],ln:[[[0,0],[1,1]],[[2,0],[1,1]],[[1,1],[0,2]],[[1,1],[2,2]]]},
+'7':{g:[[cT(0),null,cB(0)],[cB(1),cT(1),cY(0)],[cY(1),null,cT(2)]],ln:[[[1,0],[1,1],[1,2]],[[0,0],[1,0],[2,0]],[[0,2],[1,2],[2,2]],[[0,2],[1,1],[2,0]]]},
+'9':{g:[[cT(0),cY(0),cB(0)],[cB(1),cT(1),cY(1)],[cY(2),cB(2),cT(2)]],ln:[[[0,0],[0,1],[0,2]],[[1,0],[1,1],[1,2]],[[2,0],[2,1],[2,2]],[[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,2],[1,1],[2,0]],{c:[[0,1],[0,0],[1,0]],off:[[0,9],[9,9],[9,0]]},{c:[[1,2],[2,2],[2,1]],off:[[-9,0],[-9,-9],[0,-9]]}]}};
+const layOf=d=>LAY[FORM(d).reduce((a,b)=>a+b,0)<=3?'1':d===2?'2':FORM(d).reduce((a,b)=>a+b,0)];
+function capCells(L){return layOf(S.days).g.map(row=>row.map(c=>c&&L.find(x=>x.cap===c[0]&&x.slot===c[1])))}
+function looksOf(L){const on=r=>L.filter(x=>x.cap===r&&S.pk.has(x.id)),t=on(0).length,b=on(1),dr=b.filter(x=>DRESS.includes(x.id)).length,ly=Math.max(1,on(2).length);return{looks:(t*(b.length-dr)+dr)*ly*(t+b.length?1:0),pieces:L.filter(x=>x.cap<3&&S.pk.has(x.id)).length}}
+function basicsRec(){const d=S.days;return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(d)}</b>: one pair of socks and underwear a day.</span></p>`}
+function wearSheet(L){const cells=capCells(L),lk=looksOf(L),out=L.filter(x=>x.cap===3),F=FORM(S.days),cols=cells[0].length;
 const cp=x=>x?`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`:'<span class="cp cpx"></span>';
-const d=S.days,rc=recN(d).map(n=>Math.min(3,n+(S.bag==='combo'?1:0)));
-return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Recommended for <b>${d} days</b>: ${rc[0]} tops, ${rc[1]} bottoms, ${rc[2]} layers. You wear one outfit on the way.</span></p><div class="caph">${lk.looks?`<b>${lk.looks} ${lk.looks>1?'outfits':'outfit'}</b><span>from ${lk.pieces} pieces. Each line is one outfit.</span>`:`<span>Tap pieces to add them. Each line is one outfit: across, down and corner to corner.</span>`}</div><div class="cap"><svg class="lines" aria-hidden="true"></svg>${cells.flat().map(cp).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}<p class="cnote">A 9-piece capsule makes 7 outfits. Your picks come first, then pieces that suit the weather. Dashed ones are optional.</p>`}
+const pl=(n,w)=>n+' '+w+(n>1?'s':''),opt=L.some(x=>x.cap<3&&x.maybe);
+return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(S.days)}</b>: ${pl(F[0],'top')}, ${pl(F[1],'bottom')}, ${pl(F[2],'layer')}. You wear one outfit on the way.</span></p><div class="caph">${lk.looks?`<b>${pl(lk.looks,'outfit')}</b><span>from ${pl(lk.pieces,'piece')}.</span>`:`<span>Tap pieces to add them. Each line is a ready outfit.</span>`}</div><div class="cap">${`<svg class="lines" aria-hidden="true"></svg>`}${cells.flat().map(cp).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}<p class="cnote">Any top goes with any bottom. The lines show ready outfits.${opt?' The dashed bottom is optional: it’s the same kind as the first.':''}</p>`}
 function drawCaps(){const box=sheet.querySelector('.cap');if(!box)return;const R=box.getBoundingClientRect(),c=[...box.children].filter(e=>e.classList.contains('cp')),at=(i,j)=>c[i*3+j],ctr=e=>{const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};
-let d='';LOOKS.forEach(o=>{const els=o.map(([i,j])=>at(i,j)),p=els.map(ctr),on=els.every(e=>e.classList.contains('on'));d+=`<path d="M${p[0][0]} ${p[0][1]}L${p[1][0]} ${p[1][1]}L${p[2][0]} ${p[2][1]}" class="${on?'ln on':'ln'}"/>`});
+let d='';layOf(S.days).ln.forEach(l=>{const cs=l.c||l,off=l.off||cs.map(()=>[0,0]),els=cs.map(([i,j])=>at(i,j));if(els.some(e=>!e||e.classList.contains('cpx')))return;const p=els.map((e,k)=>{const q=ctr(e);return[q[0]+off[k][0],q[1]+off[k][1]]}),on=els.every(e=>e.classList.contains('on'));d+=`<path d="M${p.map(q=>q.join(' ')).join('L')}" class="${on?'ln on':'ln'}"/>`});
 box.querySelector('.lines').innerHTML=`<defs><linearGradient id="lnG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${R.width}" y2="${R.height}"><stop offset="0" stop-color="#F2682A"/><stop offset=".55" stop-color="#E0336E"/><stop offset="1" stop-color="#7B4DE8"/></linearGradient></defs>`+d}
 function fly(id){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const scrn=$('#app'),SR=scrn.getBoundingClientRect(),t=scr.querySelector('.g-'+I[id].g),b=scr.querySelector('.bw .bag');if(!t||!b)return;const a=t.getBoundingClientRect(),c=b.getBoundingClientRect(),fx=a.left+a.width/2-SR.left-26,fy=a.top+a.height*.4-SR.top-26,tx=c.left+c.width/2-SR.left-26,ty=c.top+c.height*.45-SR.top-26,el=document.createElement('div');el.className='fly';el.innerHTML=art(id);scrn.appendChild(el);const mx=(fx+tx)/2,my=Math.min(fy,ty)-60,r=(Math.random()*60-30)|0;el.animate([{transform:`translate(${fx}px,${fy}px) scale(1) rotate(0)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.3) rotate(${r*2}deg)`,opacity:.4}],{duration:620,easing:'cubic-bezier(.45,0,.6,1)'}).onfinish=()=>el.remove()}
 function render(){const V=S.intro?vIntro:[vSetup,vStyle,vNeeds,vLay,vCheck][S.step];const y=scr.scrollTop;scr.innerHTML=V();scr.scrollTop=y;
@@ -994,12 +1002,12 @@ function closeSheet(){S.sheet=null;sheet.classList.remove('open');scrim.classLis
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 switch(a){
 case'back':go(Math.max(0,S.step-1));break;
-case'next':if(S.step===0&&!(S.pc0&&S.pm)){toast('<b>Pick a place and a month</b> so we can check the weather.');break}if(S.step===1){const sl=sel();if(!sl.top.length||!(sl.bottom.length||sl.top.some(x=>DRESS.includes(x)))){toast('<b>Pick at least one top and one bottom.</b> A dress counts as both.');break}if(!S.askUp&&(S.goals.includes('night')||S.goals.includes('eats'))&&!CAPK.some(k=>sl[k].some(isUp))){S.askUp=1;askUp();break}}if(S.step===3&&build().some(x=>!x.maybe&&x.ess&&!S.pk.has(x.id))){scr.scrollTo({top:0,behavior:'smooth'});const df=scr.querySelector('.df');if(df){df.classList.remove('blink');void df.offsetWidth;df.classList.add('blink')}toast('<b>Tick off everything in Don’t forget</b> before the final check.');break}if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${S.days} days · ${bagName()}</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
+case'next':if(S.step===0&&!(S.pc0&&S.pm)){toast('<b>Pick a place and a month</b> so we can check the weather.');break}if(S.step===1){const sl=sel();if(!sl.top.length||!(sl.bottom.length||sl.top.some(x=>DRESS.includes(x)))){toast('<b>Pick at least one top and one bottom.</b> A dress counts as both.');break}if(!S.askUp&&(S.goals.includes('night')||S.goals.includes('eats'))&&!CAPK.some(k=>sl[k].some(isUp))){S.askUp=1;askUp();break}}if(S.step===3&&build().some(x=>!x.maybe&&x.ess&&!S.pk.has(x.id))){scr.scrollTo({top:0,behavior:'smooth'});const df=scr.querySelector('.df');if(df){df.classList.remove('blink');void df.offsetWidth;df.classList.add('blink')}toast('<b>Tick off everything in Don’t forget</b> before the final check.');break}if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${dayW(S.days)} · ${bagName()}</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
 case'skip':S.needs=[];go(3);break;
 case'city':S.city=v;S.pc0=true;render();break;
 case'pclr':S.pc0=false;render();$('#pq').focus();break;
 case'month':setMonth(+v);break;
-case'days':S.days=Math.min(7,Math.max(2,S.days+ +v));S.qo={};S.zero=new Set();if(S.auto)build().filter(x=>!x.maybe&&!x.ess).forEach(x=>S.pk.add(x.id));render();break;
+case'days':S.days=Math.min(30,Math.max(1,S.days+ +v));S.qo={};S.zero=new Set();if(S.auto)build().filter(x=>!x.maybe&&!x.ess).forEach(x=>S.pk.add(x.id));render();break;
 case'budget':S.budget=+v;render();break;
 case'bag':S.bag=v;render();break;
 case'part':S.part=+v;render();break;
