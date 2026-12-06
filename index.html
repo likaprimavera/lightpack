@@ -346,16 +346,17 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .screen .g-wear .art svg:nth-child(2){width:64px;height:64px;transform:translate(-50%,-30%)}
 .screen .it{border:1.5px dashed var(--gb)}
 .screen .it.on .ck,.screen .it.ess.on .ck{background:var(--ag);border-color:transparent}
-.capw{background:var(--glass);border:1px solid var(--gb);border-radius:22px;padding:12px}
 .caph{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .caph b{font-size:22px;font-weight:800;letter-spacing:-.02em;background:var(--ag);-webkit-background-clip:text;background-clip:text;color:transparent}
 .caph span{font-size:13px;color:var(--mut)}
-.cap{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.cap .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.ln{fill:none;stroke:var(--mut);stroke-width:1.4;stroke-dasharray:3 4;opacity:.45}
-.ln.on{stroke:url(#lnG);stroke-width:2.2;stroke-dasharray:none;opacity:1}
-.ccol{display:flex;flex-direction:column;gap:8px;position:relative}
-.ccol small{font-size:13px;color:var(--mut);text-align:center}
+.cap{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 26px;margin-top:10px}
+.cap .cp{position:relative;z-index:1;background:light-dark(#FFFFFF,#2B2633)}
+.cpx{visibility:hidden}
+.cap .cp.mb{background:light-dark(#FBF7F2,#1C1922)}
+.capo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 26px;margin-top:16px}.capo small{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.cap .lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.ln{fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:3 4;opacity:.5;stroke-linejoin:round}
+.ln.on{stroke:url(#lnG);stroke-width:3;stroke-dasharray:none;opacity:1}
 .cp{position:relative;border:1.5px solid var(--gb);background:light-dark(rgba(255,255,255,.75),rgba(40,36,48,.9));border-radius:16px;padding:4px 4px 6px;text-align:center}
 .cp svg{width:100%;aspect-ratio:1;display:block}
 .cp b{display:block;font-size:13px;font-weight:500;line-height:1.15}
@@ -841,9 +842,15 @@ function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" 
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const NEEDS=[['meds','Medicine'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
 const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs and money']];
-/* STYLE. Two sets, each garment lives in one. Picks are many per row and kept across both tabs.
+/* CAPSULE = 9 pieces, 3 tops x 3 bottoms x 3 layers, laid out as a Latin square (GRID):
+     T L B
+     B T L
+     L B T
+   Every row, every column and the bottom-left to top-right diagonal holds one top, one bottom and one layer,
+   so the 9 pieces make 7 complete outfits. Rain shell or puffer sits outside the 9 and is worn on the way.
+   STYLE. Two sets, each garment lives in one. Picks are many per row and kept across both tabs.
    SEASON. Only shorts and the casual dress (and sandals, in build) are dropped in cool and cold profiles. Warm layers stay everywhere: evenings get chilly.
-   CAPSULE (interim until the matrix rules land): picks first, then suggestions from the same set that suit the climate. A dress is a whole outfit. */
+   FILL: picks first (up to 3 a row), then suggestions from the same set that suit the climate. Slots past the day count are optional (dashed). */
 const CAPK=['top','bottom','layer'],ROWN=['Tops','Bottoms','Layers'];
 const STY={casual:{top:['tshirt','tank','longtee','sundress'],bottom:['shorts','jeans','joggers','skirt'],layer:['hoodie','denim','cardi','knit']},up:{top:['blouse','shirt','dress'],bottom:['trousers','dskirt'],layer:['blazer','lcoat','coat']}};
 const SEA={shorts:'hum',sundress:'hum'};
@@ -853,7 +860,7 @@ const DRESS=['sundress','dress'],TEES=['tshirt','tank','longtee'];
 const OUTER=['coat','lcoat','rain','puffer'];
 const DEF={h:['tshirt','shorts','denim'],u:['tshirt','shorts','denim'],m:['tshirt','jeans','denim'],w:['tshirt','jeans','hoodie'],c:['longtee','jeans','knit']};
 function sel(){const s=S.sel||{top:[DEF[pc()][0]],bottom:[DEF[pc()][1]],layer:[DEF[pc()][2]]},o={};CAPK.forEach(k=>o[k]=s[k].filter(fits));return o}
-function fillFor(k,up,p){const hot=p==='h'||p==='u';if(up)return{top:['shirt','blouse'],bottom:['trousers'],layer:['blazer']}[k];return{top:['tshirt','longtee','tank'],bottom:hot?['shorts','jeans','joggers']:['jeans','joggers'],layer:hot?['denim','cardi','hoodie']:p==='m'?['denim','hoodie','cardi']:['knit','hoodie','denim']}[k]}
+function fillFor(k,up,p){const hot=p==='h'||p==='u',U={top:['shirt','blouse'],bottom:['trousers','chinos'],layer:hot?['blazer']:p==='m'?['blazer','lcoat']:['blazer','coat']}[k],C0={top:['tshirt','longtee','tank'],bottom:hot?['shorts','jeans','joggers']:['jeans','joggers','chinos'],layer:hot?['denim','cardi','hoodie']:p==='m'?['denim','hoodie','cardi']:['knit','hoodie','denim']}[k];return up?[...U,...C0]:[...C0,...U]}
 const recN=d=>[Math.min(3,d),d<=3?2:3,d<=5?2:3];
 const basicsN=d=>d;
 const CHK=[['charge','Charge phone and power bank'],['pass','Save the boarding pass offline'],['wx',''],['liq','Liquids under 100ml, in one clear bag']];
@@ -877,12 +884,12 @@ const say=()=>{const c=clim();return SAY2[c.k==='c'?(c.snow?'':c.r==='d'?'cd':'c
 function build(){const p=pc(),d=S.days,L=[],hot=p==='h'||p==='u',wet=p==='w',cold=p==='c',g=k=>S.goals.includes(k);
 const add=(id,o={})=>{if(!L.some(x=>x.id===id))L.push({id,q:1,...o,...(S.qo[id]!=null?{q:S.qo[id]}:{})})};
 const sl=sel(),all=CAPK.flatMap(k=>sl[k]),upMost=all.filter(isUp).length>all.length/2,big=S.bag==='combo'?1:0;
-CAPK.forEach((k,r)=>{const pk=sl[k],up=pk.length?pk.every(isUp):upMost,rec=recN(d)[r]+big,a=[...pk],fill=fillFor(k,up,p).filter(x=>fits(x)&&!a.includes(x));
-if(r===0&&g('night')&&!a.some(x=>isUp(x)||x==='sundress'))a.push('shirt');
-while(a.length<rec&&fill.length)a.push(fill.shift());const nr=a.length;while(a.length<3&&fill.length)a.push(fill.shift());
-if(r===2){const o=wet||p==='u'?'rain':cold&&!a.includes('coat')?'puffer':null;if(o)a.push(o)}
-const wo=a.find(x=>OUTER.includes(x)),tee=a.find(x=>TEES.includes(x));
-a.forEach((id,j)=>add(id,{cap:r,maybe:j>=nr&&!OUTER.includes(id)?1:0,worn:(r===1&&j===0)||id===wo?1:0,...(r===0&&id===tee?{q:d<=2?1:d<=4?2:3}:{})}))});
+CAPK.forEach((k,r)=>{const pk=sl[k].slice(0,3),up=pk.length?pk.every(isUp):upMost,rec=Math.min(3,recN(d)[r]+big),a=[...pk],fill=fillFor(k,up,p).filter(x=>fits(x)&&!a.includes(x));
+while(a.length<3&&fill.length)a.push(fill.shift());
+if(r===0&&g('night')&&!a.some(x=>isUp(x)||x==='sundress')){const i=pk.length<3?2:-1;if(i>=0)a[i]='shirt'}
+const tee=a.find(x=>TEES.includes(x)),wo=r===2&&!(wet||p==='u'||cold&&!a.includes('coat'))?a.find(x=>OUTER.includes(x)):null;
+a.forEach((id,j)=>add(id,{cap:r,slot:j,maybe:j>=Math.max(rec,pk.length)?1:0,worn:(r===1&&j===0)||id===wo?1:0,...(r===0&&id===tee?{q:d<=2?1:d<=4?2:3}:{})}))});
+{const o=wet||p==='u'?'rain':cold&&!L.some(x=>x.id==='coat')?'puffer':null;if(o)add(o,{cap:3,worn:1})}
 const bq=basicsN(d);
 add(wet||cold?'boots':'trainers',{worn:1});
 add('under',{q:bq});add('socks',{q:bq});
@@ -955,18 +962,19 @@ const head=`<div class="grab"></div><div class="shh"><div><h3>${nm}</h3><span>${
 if(g==='wear')return head+wearSheet(L);
 const plus=g==='care'?`<button class="it add" data-a="other"><span class="plus" aria-hidden="true"><i class="ti ti-plus"></i></span><b>Add your own</b></button>`:'';
 return head+(g==='basics'?basicsRec():'')+`<div class="its">${core.map(itc).join('')}${plus}</div>${mb.length?`<p class="maybe">Room to spare? Maybe add:</p><div class="its">${mb.map(itc).join('')}</div>`:''}`}
-const CAPS=[['Tops',['tshirt','shirt','knit','dress']],['Bottoms',['jeans','chinos','skirt','shorts']],['Layers',['hoodie','fleece','blazer','rain','puffer']]];
 const COUNT=['under','socks','swim'];
-function looksOf(L){const on=r=>L.filter(x=>x.cap===r&&S.pk.has(x.id)),t=on(0),dr=t.filter(x=>DRESS.includes(x.id)).length,base=(t.length-dr)*on(1).length+dr,lay=on(2).length;return{looks:base*(1+lay),base,pieces:t.length+on(1).length+lay}}
+const GRID=[[[0,0],[2,0],[1,0]],[[1,1],[0,1],[2,1]],[[2,2],[1,2],[0,2]]];
+const LOOKS=[[[0,0],[0,1],[0,2]],[[1,0],[1,1],[1,2]],[[2,0],[2,1],[2,2]],[[0,0],[1,0],[2,0]],[[0,1],[1,1],[2,1]],[[0,2],[1,2],[2,2]],[[0,2],[1,1],[2,0]]];
+function capCells(L){return GRID.map(row=>row.map(([r,j])=>L.find(x=>x.cap===r&&x.slot===j)))}
+function looksOf(L){const c=capCells(L),on=x=>x&&S.pk.has(x.id),lk=LOOKS.filter(o=>o.every(([i,j])=>on(c[i][j]))).length;return{looks:lk,pieces:L.filter(x=>x.cap<3&&S.pk.has(x.id)).length}}
 function basicsRec(){const d=S.days;return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${d} days</b>: one pair of socks and underwear a day.</span></p>`}
-function wearSheet(L){const cols=CAPS.map(([n],r)=>[n,L.filter(x=>x.cap===r)]),lk=looksOf(L);
-const cp=x=>`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`;
-const d=S.days,rc=recN(d);
-return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Recommended for <b>${d} days</b>: ${rc[0]} tops, ${rc[1]} bottoms, ${rc[2]} layers. You wear one outfit on the way.</span></p><div class="capw"><div class="caph">${lk.looks?`<b>${lk.looks} looks</b><span>from ${lk.pieces} pieces. Every line is a match.</span>`:`<span>Tap pieces to add them to your bag. Every line is a match.</span>`}</div><div class="cap"><svg class="lines" aria-hidden="true"></svg>${cols.map(([n,it])=>`<div class="ccol"><small>${n}</small>${it.map(cp).join('')}</div>`).join('')}</div><p class="cnote">Your picks come first, then pieces that suit the weather. Dashed ones are optional. Add one for more looks.</p></div>`}
-function drawCaps(){const box=sheet.querySelector('.cap');if(!box)return;const R=box.getBoundingClientRect(),cols=[...box.querySelectorAll('.ccol')].map(c=>[...c.querySelectorAll('.cp')]);let d='';
-const pt=(el,side)=>{const r=el.getBoundingClientRect();return[side?r.right-R.left-4:r.left-R.left+4,r.top-R.top+r.height*.42]};
-for(let i=0;i<2;i++)cols[i].forEach(a=>cols[i+1].forEach(b=>{const[x1,y1]=pt(a,1),[x2,y2]=pt(b,0),m=(x1+x2)/2,on=a.classList.contains('on')&&b.classList.contains('on');d+=`<path d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}" class="${on?'ln on':'ln'}"/>`}));
-box.querySelector('.lines').innerHTML=`<defs><linearGradient id="lnG" x1="0" x2="1"><stop offset="0" stop-color="#F2682A"/><stop offset=".55" stop-color="#E0336E"/><stop offset="1" stop-color="#7B4DE8"/></linearGradient></defs>`+d}
+function wearSheet(L){const cells=capCells(L),lk=looksOf(L),out=L.filter(x=>x.cap===3);
+const cp=x=>x?`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`:'<span class="cp cpx"></span>';
+const d=S.days,rc=recN(d).map(n=>Math.min(3,n+(S.bag==='combo'?1:0)));
+return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Recommended for <b>${d} days</b>: ${rc[0]} tops, ${rc[1]} bottoms, ${rc[2]} layers. You wear one outfit on the way.</span></p><div class="caph">${lk.looks?`<b>${lk.looks} ${lk.looks>1?'outfits':'outfit'}</b><span>from ${lk.pieces} pieces. Each line is one outfit.</span>`:`<span>Tap pieces to add them. Each line is one outfit: across, down and corner to corner.</span>`}</div><div class="cap"><svg class="lines" aria-hidden="true"></svg>${cells.flat().map(cp).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}<p class="cnote">A 9-piece capsule makes 7 outfits. Your picks come first, then pieces that suit the weather. Dashed ones are optional.</p>`}
+function drawCaps(){const box=sheet.querySelector('.cap');if(!box)return;const R=box.getBoundingClientRect(),c=[...box.children].filter(e=>e.classList.contains('cp')),at=(i,j)=>c[i*3+j],ctr=e=>{const r=e.getBoundingClientRect();return[r.left-R.left+r.width/2,r.top-R.top+r.height/2]};
+let d='';LOOKS.forEach(o=>{const els=o.map(([i,j])=>at(i,j)),p=els.map(ctr),on=els.every(e=>e.classList.contains('on'));d+=`<path d="M${p[0][0]} ${p[0][1]}L${p[1][0]} ${p[1][1]}L${p[2][0]} ${p[2][1]}" class="${on?'ln on':'ln'}"/>`});
+box.querySelector('.lines').innerHTML=`<defs><linearGradient id="lnG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${R.width}" y2="${R.height}"><stop offset="0" stop-color="#F2682A"/><stop offset=".55" stop-color="#E0336E"/><stop offset="1" stop-color="#7B4DE8"/></linearGradient></defs>`+d}
 function fly(id){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const scrn=$('#app'),SR=scrn.getBoundingClientRect(),t=scr.querySelector('.g-'+I[id].g),b=scr.querySelector('.bw .bag');if(!t||!b)return;const a=t.getBoundingClientRect(),c=b.getBoundingClientRect(),fx=a.left+a.width/2-SR.left-26,fy=a.top+a.height*.4-SR.top-26,tx=c.left+c.width/2-SR.left-26,ty=c.top+c.height*.45-SR.top-26,el=document.createElement('div');el.className='fly';el.innerHTML=art(id);scrn.appendChild(el);const mx=(fx+tx)/2,my=Math.min(fy,ty)-60,r=(Math.random()*60-30)|0;el.animate([{transform:`translate(${fx}px,${fy}px) scale(1) rotate(0)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.3) rotate(${r*2}deg)`,opacity:.4}],{duration:620,easing:'cubic-bezier(.45,0,.6,1)'}).onfinish=()=>el.remove()}
 function render(){const V=S.intro?vIntro:[vSetup,vStyle,vNeeds,vLay,vCheck][S.step];const y=scr.scrollTop;scr.innerHTML=V();scr.scrollTop=y;
 if(S.sheet){sheet.innerHTML=sheetHtml();requestAnimationFrame(drawCaps)}
