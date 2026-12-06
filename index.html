@@ -420,21 +420,6 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .rec b{color:var(--ink)}
 .card.on::after,.need.on::after,.plan.on::after,.it .ck,.tg,.ci i,.dc.on::after,.it.on .ck::before,.tg.on::before,.ci.on i::before{line-height:1}
 .it .ck,.tg,.ci i{display:grid;place-items:center}
-/* v7 */
-.start{padding-bottom:24px}
-.cta.cta-start{padding-bottom:42px}
-.ah{min-height:44px;padding-top:0!important;padding-bottom:4px}
-.msel select:focus,.msel select:focus-visible{outline:none}
-.screen .msel:focus-within{border-color:transparent;box-shadow:0 0 0 2.5px var(--ring),0 8px 20px -10px rgba(224,51,110,.45)}
-.toast{background:rgba(44,38,54,.78);color:var(--ink);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--gb);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
-.needs{margin-top:12px!important}
-.plans{margin-top:4px}
-.tag.trip{display:inline-flex;align-self:flex-start;margin:6px 0 14px;padding:6px 12px;border-radius:999px;color:var(--ink);font-size:13px;font-weight:500;border:1px solid transparent;background:linear-gradient(135deg,rgba(242,104,42,.2),rgba(224,51,110,.2) 55%,rgba(123,77,232,.2)) padding-box,linear-gradient(#18151E,#18151E) padding-box,var(--ag) border-box}
-.lay{grid-template-columns:86px minmax(0,1fr) 86px}
-.grp .mb{display:none}
-.screen .g-wear .art svg{width:50px;height:50px}
-.screen .g-wear .art svg:first-child{transform:translate(-72%,-60%)}
-.screen .g-wear .art svg:nth-child(2){width:48px;height:48px;transform:translate(-30%,-42%)}
 /* v6 */
 .lay{grid-template-columns:96px minmax(0,1fr) 96px}
 .tag.trip{display:block;margin:4px 0 10px}
@@ -518,6 +503,39 @@ body.apponly .stage{margin:0;min-height:100svh;border-radius:0;padding:24px 16px
 .po.act,.po:hover{background:light-dark(rgba(30,26,21,.06),rgba(255,255,255,.09))}
 .pnone{padding:8px 10px 6px;font-size:13px;color:var(--mut)}
 .pnone b{color:var(--ink);font-weight:700}
+/* v7 */
+.start{padding-bottom:24px}
+.cta.cta-start{padding-bottom:42px}
+.ah{min-height:44px!important;padding-top:0!important;padding-bottom:4px;margin-top:-10px}
+.msel select:focus,.msel select:focus-visible{outline:none}
+.screen .msel:focus-within{border-color:transparent;box-shadow:0 0 0 2.5px var(--ring),0 8px 20px -10px rgba(224,51,110,.45)}
+.toast{background:rgba(44,38,54,.78);color:var(--ink);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--gb);box-shadow:0 12px 30px -12px rgba(0,0,0,.6)}
+.needs{margin-top:12px!important}
+.plans{margin-top:4px}
+.tag.trip{display:inline-flex;align-self:flex-start;margin:6px 0 14px;padding:6px 12px;border-radius:999px;color:var(--ink);font-size:13px;font-weight:500;border:0;background:linear-gradient(135deg,rgba(242,104,42,.3),rgba(224,51,110,.3) 55%,rgba(123,77,232,.3))}
+.lay{grid-template-columns:80px minmax(0,1fr) 80px}
+.grp .mb{display:none}
+.screen .g-wear .art svg{width:50px;height:50px}
+.screen .g-wear .art svg:first-child{transform:translate(-72%,-60%)}
+.screen .g-wear .art svg:nth-child(2){width:48px;height:48px;transform:translate(-30%,-42%)}
+/* v8 */
+.screen .pin{border-width:1px}
+.screen .pin:focus-within{border-color:transparent;box-shadow:0 0 0 2.5px var(--ring),0 8px 20px -10px rgba(224,51,110,.45)}
+.sheet{max-height:90%}
+.shh{margin-bottom:14px}
+.sheet .rec{margin:0 0 20px;padding:12px 14px;border-radius:16px;border:1.5px solid transparent;background:linear-gradient(#1F1B26,#1F1B26) padding-box,var(--ag) border-box;align-items:center}
+.sheet .its{margin-top:6px}
+.screen .it,.screen .it.on{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.screen .it{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:8px 6px 10px}
+.screen .it>svg{width:72%;flex:none}
+.screen .it.add .plus{width:72%}
+.sheet .cp,.sheet .cap .cp,.sheet .cap .cp.mb{background:transparent!important;border-width:1px}
+.sheet .cp.on{border-width:2px}
+@media(max-width:600px){.ah{margin-top:0;padding-top:6px!important}}
+.screen .df .sc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.screen .df .dc{flex-direction:column;justify-content:center;gap:2px;min-height:0;padding:6px 2px 7px;border-radius:14px;font-size:11px;font-weight:500;line-height:1.1;text-align:center;background:transparent}
+.screen .df .dc svg{width:40px;height:40px;display:block}
+.screen .df .dc span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -961,13 +979,14 @@ function vNeeds(){return `${hdr()}<div class="pad"><h2 class="h">Anything person
 </div><div class="cta"><button class="btn2 txt" data-a="skip">Skip</button><button class="btn" data-a="next">Build my pack</button></div>`}
 const pctB=v=>Math.max(1,Math.round(v/BAGS.find(b=>b[0]===S.bag)[3]*100))+'%';
 function swapSugg(L){const c=L.filter(x=>S.pk.has(x.id)&&!x.ess&&!x.worn&&vol(x)>0).sort((a,b)=>(b.maybe?1:0)-(a.maybe?1:0)||vol(b)-vol(a))[0];if(!c)return null;const a=c.alt&&fits(c.alt)&&!L.some(x=>x.id===c.alt&&S.pk.has(x.id))?I[c.alt]:null;if(a&&!c.maybe)return{id:c.id,alt:c.alt,t:`Swap the ${c.n.toLowerCase()} for a ${a.n.toLowerCase()}. Frees ${pctB(c.l-a.l)} of the bag.`,b:'Swap'};return{id:c.id,t:`Leave the ${c.n.toLowerCase()} at home. Frees ${pctB(vol(c))} of the bag.`,b:'Leave it'}}
+const DFS={passport:'Passport',cards:'Cards',insure:'Insurance',meds:'Medicine',charger:'Charger'};
 const EO=['passport','cards','insure','meds','charger'];
 function vLay(){const p=P(),L=build(),s=stats(L),core=L.filter(x=>!x.maybe),ess=core.filter(x=>x.ess).sort((a,b)=>EO.indexOf(a.id)-EO.indexOf(b.id)),restIn=core.filter(x=>!x.ess).every(x=>S.pk.has(x.id));
 const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=(g==='wear'?[core.find(x=>x.cap===0),core.find(x=>x.cap===1)].filter(Boolean).map(x=>x.id):g==='basics'?['socks']:g==='extras'?['bottle']:it.slice(0,1).map(x=>x.id)).map(art).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span></button>`};
 const sg=s.full?swapSugg(L):null;
 return `${hdr()}<div class="pad"><div><span class="tag trip">${city().n} · ${MONL[S.month]} · ${dayW(S.days)} · ${bagName()}</span><h2 class="h">Time to pack</h2></div>
 <p class="intro2">Tick things off as they go in, so nothing gets left behind.</p>
-<div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${x.n}</button>`).join('')}</div></div>
+<div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}" aria-label="${x.n}">${art(x.id)}<span>${DFS[x.id]||x.n}</span></button>`).join('')}</div></div>
 <div class="lay">${tile(GR[0])}${tile(GR[1])}${tile(GR[2])}<div class="bw">${bagSvg(s.p,{id:'bg1',full:s.full,res:s.res,from:S.prevP})}<div class="pct"><b>${Math.round(s.p*100)}<small>%</small></b><span>${s.full?'Too full to close':s.used===0?'Empty. Tap a group.':s.p>.85?'Nearly full':'Room to spare'}</span></div></div>${tile(GR[3])}${tile(GR[4])}${tile(GR[5])}</div>
 ${sg?`<div class="fullb"><div><b>Bag’s full</b>${sg.t}</div><button data-a="swap" data-v="${sg.id}" data-alt="${sg.alt||''}">${sg.b}</button></div>`:''}
 </div><div class="cta"><button class="btn" data-a="${restIn?'next':'packall'}">${restIn?'Final check':'Packing complete'}</button></div>`}
@@ -985,7 +1004,7 @@ function itc(x){const on=S.pk.has(x.id),cnt=COUNT.includes(x.id),n=cnt?(on?x.q:(
 if(cnt)return `<div class="it cnt ${ON(on)}"><button class="cov" data-a="tog" data-v="${x.id}" aria-pressed="${on}" aria-label="${x.n}"></button>${art(x.id)}<b>${x.n}</b><span class="mq"><button data-a="qty" data-v="${x.id}" data-d="-1" aria-label="Fewer ${x.n}">−</button><b>${n}</b><button data-a="qty" data-v="${x.id}" data-d="1" aria-label="More ${x.n}">+</button></span>${bd}${ck}</div>`;
 return `<button class="it ${ON(on)} ${x.ess?'ess':''}" data-a="tog" data-v="${x.id}" aria-pressed="${on}">${art(x.id)}<b>${x.n}</b>${x.worn?'<span><em class="wt">Wear it</em></span>':''}${bd}${ck}</button>`}
 function sheetHtml(){const g=S.sheet,L=build().filter(x=>x.g===g),core=L.filter(x=>!x.maybe),mb=L.filter(x=>x.maybe),k=core.filter(x=>S.pk.has(x.id)),v=k.reduce((a,x)=>a+vol(x),0),nm=GR.find(x=>x[0]===g)[1];
-const head=`<div class="grab"></div><div class="shh"><div><h3>${nm}</h3><span>${k.length} of ${core.length} packed${v>0?` · ${pctB(v)} of the bag`:''}</span></div><button class="ib" data-a="close" aria-label="Close"><i class="ti ti-x" aria-hidden="true"></i></button></div>`;
+const head=`<div class="grab"></div><div class="shh"><div><h3>${nm}</h3><span>${k.length} of ${core.length} packed${v>0?` · ${pctB(v)} of the bag`:''}</span></div></div>`;
 if(g==='wear')return head+wearSheet(L);
 const plus=g==='care'?`<button class="it add" data-a="other"><span class="plus" aria-hidden="true"><i class="ti ti-plus"></i></span><b>Add your own</b></button>`:'';
 return head+(g==='basics'?basicsRec():'')+`<div class="its">${core.map(itc).join('')}${plus}</div>${mb.length?`<p class="maybe">Room to spare? Maybe add:</p><div class="its">${mb.map(itc).join('')}</div>`:''}`}
