@@ -417,6 +417,23 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .rec b{color:var(--ink)}
 .card.on::after,.need.on::after,.plan.on::after,.it .ck,.tg,.ci i,.dc.on::after,.it.on .ck::before,.tg.on::before,.ci.on i::before{line-height:1}
 .it .ck,.tg,.ci i{display:grid;place-items:center}
+/* v6 */
+.lay{grid-template-columns:96px minmax(0,1fr) 96px}
+.tag.trip{display:block;margin:4px 0 10px}
+.btn2.txt{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0 14px}
+.screen .df{border:1.5px solid transparent;border-radius:20px;padding:12px;background:linear-gradient(light-dark(#FBF6F4,#1F1B26),light-dark(#FBF6F4,#1F1B26)) padding-box,var(--ag) border-box;gap:10px}
+.screen .df .dfh b{background:none;color:var(--ink);-webkit-background-clip:border-box;background-clip:border-box}
+.screen .df .sc{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:6px}
+.screen .df .dc{min-height:34px;padding:0 13px;font-size:13px;border:1px solid var(--gb);background:var(--glass);color:var(--ink)}
+.screen .df .dc.on{background:var(--ag);border-color:transparent;color:#fff}
+.screen .df .dc.on::after{content:none}
+.plans .plan{padding:8px 6px 9px;text-align:center}
+.plans .pv{height:40px!important}
+.plans .plan b{margin:6px 2px 0;text-align:center}
+.start{justify-content:flex-start;padding-top:0}
+.drop{flex:1 1 auto;height:auto;min-height:300px}
+.fall{animation-name:fall2;animation-duration:4.4s}
+@keyframes fall2{0%{top:-70px;transform:translate(var(--x),0) rotate(var(--r));opacity:0}6%{opacity:1}55%{top:calc(100% - 172px);transform:translate(calc(var(--x)*.25),0) rotate(calc(var(--r)*-1)) scale(.8);opacity:1}68%,100%{top:calc(100% - 142px);transform:translate(0,0) scale(.35);opacity:0}}
 /* v5 */
 .ah{min-height:54px}
 .dbrow>div{display:flex;flex-direction:column;gap:10px}
@@ -567,7 +584,7 @@ const fl=(d,c)=>`<path d="${d}" fill="${c}"/>`;
 const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
 const circ=(x,y,r)=>`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`;
 const rr=(x,y,w,h,r)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
-function sv(parts,det='',rot=0,pre=''){const g=rot?` transform="rotate(${rot} 50 50)"`:'';return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(2.5 3.5)"><g${g}>${pre}${parts.map(p=>`<path d="${p[0]}" fill="var(--shd)"/>`).join('')}</g></g><g${g}>${parts.map(p=>`<path d="${p[0]}" fill="${p[1]}"/><path d="${p[0]}" fill="url(#lpS)"/>`).join('')}${det}</g></svg>`}
+function sv(parts,det='',rot=0,pre=''){const g=rot?` transform="rotate(${rot} 50 50)"`:'';return `<svg viewBox="0 0 100 100" aria-hidden="true"><g transform="translate(2.5 3.5)"><g${g}>${pre}${parts.map(p=>`<path d="${p[0]}" fill="var(--shd)"${p[2]?` transform="${p[2]}"`:''}/>`).join('')}</g></g><g${g}>${parts.map(p=>{const t=p[2]?` transform="${p[2]}"`:'';return `<path d="${p[0]}" fill="${p[1]}"${t}/><path d="${p[0]}" fill="url(#lpS)"${t}/>`}).join('')}${det}</g></svg>`}
 const shd=(d,w)=>`<path d="${d}" fill="none" stroke="var(--shd)" stroke-width="${w}" stroke-linecap="round"/>`;
 const TEE='M31 16L43 12C45 19 55 19 57 12L69 16L88 31L80 45L70 39V86C57 89 43 89 30 86V39L20 45L12 31Z';
 const LS='M32 14L42 11C45 17 55 17 58 11L68 14L76 24L92 72L80 76L70 46V86H30V46L20 76L8 72L24 24Z';
@@ -602,30 +619,32 @@ sandals:{n:'Sandals',g:'basics',l:1.6,s:()=>sv([['M16 30C16 10 40 10 40 30L41 82
 beanie:{n:'Beanie',g:'basics',l:0.4,s:()=>{let r='';for(let x=22;x<=78;x+=6)r+=`M${x} 64V78`;return sv([['M20 64C20 26 80 26 80 64Z',C.sage],['M16 60H84V80H16Z',C.sage],[circ(50,20,9),C.white]],st(r,1.4,.2)+st('M16 60H84',1.6,.25)+hi('M28 52C30 40 38 33 46 31',1.6,.4))}},
 gloves:{n:'Gloves',g:'basics',l:0.3,s:()=>sv([['M20 32C20 20 40 20 40 32V76H20V60C12 60 10 46 18 44L20 44Z',C.navy],['M60 32C60 20 80 20 80 32V44L82 44C90 46 88 60 80 60V76H60Z',C.navy]],st('M20 68H40M60 68H80',4,.25)+hi('M24 30C25 26 28 24 31 24',1.4,.4))},
 scarf:{n:'Scarf',g:'basics',l:0.8,s:()=>sv([['M26 8H46V62H26Z',C.plum],['M52 26H72V84H52Z',C.plum]],sc('M26 20H46M26 26H46M52 38H72M52 44H72',C.sun,2.4)+st('M29 62V70M33 62V70M37 62V70M41 62V70M55 84V92M59 84V92M63 84V92M67 84V92',1.6,.4))},
-cap:{n:'Cap',g:'extras',l:0.5,s:()=>sv([[circ(50,44,26),C.forest],['M30 62C30 92 70 92 70 62C62 69 38 69 30 62Z','#22382B']],st('M50 18V44M29 30L50 44M71 30L50 44',1.2,.25)+dot(50,44,2.6,'rgba(255,255,255,.35)'))},
+cap:{n:'Hat',g:'extras',l:0.5,s:()=>sv([['M6 66C6 54 94 54 94 66C94 78 6 78 6 66Z','#D8C3A0'],['M28 64C28 30 36 22 50 22C64 22 72 30 72 64Z','#E2D4B8']],fl('M28.6 52H71.4L72 62H28Z',C.forest)+st('M28 64C40 68 60 68 72 64',1.4,.2)+hi('M36 46C36 34 40 28 48 27',1.6,.5))},
 swim:{n:'Swimwear',g:'basics',l:0.4,s:()=>sv([['M26 30H74L78 70H56L50 54L44 70H22Z',C.sky]],st('M26 37H74',1.6,.25)+hi('M47 40L45 50M53 40L55 50',1.6,.8)+fl('M60 46h8v8h-8z','rgba(255,255,255,.4)'))},
 shades:{n:'Sunglasses',g:'extras',l:0.3,s:()=>sv([[circ(28,50,14),C.black],[circ(72,50,14),C.black]],sc('M42 47C46 43 54 43 58 47',C.black,3.4)+sc('M14 46L6 32M86 46L94 32',C.black,3)+hi('M20 46C22 41 26 40 30 40M64 46C66 41 70 40 74 40',2,.5))},
 charger:{n:'Charger',g:'tech',l:0.4,ess:1,s:()=>sv([[rr(34,14,32,36,6),C.white]],fl('M42 5h4v10h-4zM54 5h4v10h-4z','#8C8378')+sc('M50 50C50 66 24 60 26 76C28 90 66 90 70 78C72 70 62 66 60 74',C.white,3.6)+fl(rr(56,72,8,12,2),C.grey)+st('M38 40H62',1.2,.15),0,shd('M50 50C50 66 24 60 26 76C28 90 66 90 70 78C72 70 62 66 60 74',3.6))},
 pbank:{n:'Power bank',g:'tech',l:0.4,s:()=>sv([[rr(28,12,44,76,8),'#3A3840']],[42,47,52,57].map((x,i)=>dot(x,22,1.8,i<3?'#9BD19B':'rgba(255,255,255,.25)')).join('')+fl(rr(42,80,16,4,2),'rgba(0,0,0,.5)')+hi('M32 20V80',1.4,.2))},
 buds:{n:'Earbuds',g:'tech',l:0.2,s:()=>sv([['M26 36C26 18 74 18 74 36V62C74 82 26 82 26 62Z',C.white]],st('M26 42H74',1.4,.22)+dot(50,56,1.8,'#7BC47F')+hi('M30 34C32 26 40 23 48 23',1.6,.6))},
 adapter:{n:'Plug adapter',g:'tech',l:0.3,s:()=>sv([[rr(26,26,48,48,8),C.white]],fl('M36 74h6v14h-6zM58 74h6v14h-6zM47 74h6v10h-6z','#8C8378')+fl(rr(38,38,8,14,2),'rgba(0,0,0,.35)')+fl(rr(54,38,8,14,2),'rgba(0,0,0,.35)')+st('M30 62H70',1.2,.15))},
-brush:{n:'Toothbrush',g:'care',l:0.15,ess:1,s:()=>sv([[rr(6,50,62,11,5.5),C.sky],[rr(64,52,12,7,3),C.sky],[rr(72,48,24,15,6),C.white],...[76,80,84,88,92].map((x,i)=>[rr(x-1.6,33,3.2,16,1.2),i%2?'#8FD0E8':'#FFFFFF'])],st('M74 49H94',1,.2)+fl(rr(14,53,30,4,2),'rgba(255,255,255,.45)'),-28)},
+brush:{n:'Dental care',g:'care',l:0.35,s:()=>{const T='rotate(-58 60 58)';return sv([['M12 24H40V30L36 88H16L12 30Z',C.white],[rr(19,86,14,10,3),C.navy],[rr(30,53,62,10,5),C.sky,T],[rr(86,52,22,13,5),C.white,T],...[90,94,98,102].map((x,k)=>[rr(x-1.5,38,3,15,1.2),k%2?'#8FD0E8':'#FFFFFF',T])],fl('M15 46H37L36 60H16Z',C.sky)+st('M12 28H40',1.2,.25)+`<g transform="${T}">${fl(rr(38,56,28,3.5,1.75),'rgba(255,255,255,.5)')}</g>`)}},
 paste:{n:'Toothpaste',g:'care',l:0.2,s:()=>sv([['M24 12H76V20L66 80H34L24 20Z',C.white],[rr(40,78,20,16,3),C.navy]],st('M24 16H76',1.2,.25)+fl('M29 38H71L69 54H31Z',C.sky)+st('M28 26H72',1,.12),-12)},
 deo:{n:'Deodorant',g:'care',l:0.25,s:()=>sv([[rr(34,24,32,68,8),C.oxford],[rr(32,8,36,20,6),C.navy]],fl('M34 46H66V64H34Z','rgba(52,64,95,.25)')+hi('M38 30V86',1.4,.4))},
 spf:{n:'Sunscreen',g:'care',l:0.3,s:()=>sv([[rr(30,22,40,70,8),C.sun],[rr(40,8,20,16,3),C.white]],dot(50,56,9,'#FF8A3D')+st('M50 41V44M50 68V71M35 56H38M62 56H65',1.6,.3)+hi('M34 28V86',1.4,.4))},
 skin:{n:'Skincare',g:'care',l:0.2,s:()=>sv([[rr(32,34,36,58,8),C.tan],[rr(43,10,14,26,4),C.black]],fl('M38 54H62V74H38Z',C.white)+st('M42 60H58M42 66H54',1.2,.2)+hi('M36 40V86',1.4,.35))},
-meds:{n:'Medication',g:'care',l:0.2,ess:1,s:()=>sv([[rr(12,28,76,44,6),'#E3DCCF']],fl(rr(16,32,20,36,3),C.sky)+fl(rr(40,32,20,36,3),C.mustard)+fl(rr(64,32,20,36,3),C.sage)+st('M16 40H36M40 40H60M64 40H84',1,.2))},
-period:{n:'Period products',g:'care',l:0.5,ess:1,s:()=>sv([[rr(14,28,72,52,10),C.plum]],st('M18 38H82',2,.38)+fl(rr(74,34,8,10,2),'#E3DCCF')+[30,44,58].map(x=>dot(x,60,3,'rgba(255,255,255,.25)')).join(''))},
-glasses:{n:'Glasses',g:'care',l:0.3,ess:1,s:()=>sv([[circ(28,50,14),'#DCE6EE'],[circ(72,50,14),'#DCE6EE']],sc(circ(28,50,14)+circ(72,50,14),C.black,3.4)+sc('M42 47C46 43 54 43 58 47',C.black,3.4)+sc('M14 46L6 32M86 46L94 32',C.black,3)+hi('M20 46C22 41 26 40 30 40M64 46C66 41 70 40 74 40',2,.8))},
-lenses:{n:'Contact lenses',g:'care',l:0.2,ess:1,s:()=>sv([['M30 42H70V58H30Z','#E3DCCF'],[circ(30,50,18),C.white],[circ(70,50,18),C.sky]],st(circ(30,50,11),1.6,.2)+st(circ(70,50,11),1.6,.2))},
+meds:{n:'Medicine',g:'care',l:0.2,ess:1,s:()=>sv([[rr(14,22,72,56,8),'#DCE6EE']],[30,50,70].map(x=>[36,62].map(y=>fl(rr(x-8,y-7,16,14,7),'#C5D2DC')+fl(rr(x-6,y-4.5,12,9,4.5),x===50&&y===62?'rgba(0,0,0,0)':'#F2547D')+fl(`M${x} ${y-4.5}H${x+1.5}Q${x+6} ${y-4.5} ${x+6} ${y}Q${x+6} ${y+4.5} ${x+1.5} ${y+4.5}H${x}Z`,'#F7F4EE')).join('')).join('')+hi('M20 30H80',1.2,.5),-10)},
+hair:{n:'Hair and styling',g:'care',l:0.4,s:()=>sv([[rr(56,12,24,78,8),'#9B7BE6'],[rr(58,6,20,10,3),C.white],[rr(14,40,40,14,6),C.tan],['M18 54H50V62H18Z',C.tan]],[18,24,30,36,42,48].map(x=>fl(rr(x,54,3,20,1.5),C.tan)).join('')+fl(rr(60,42,16,22,3),'rgba(255,255,255,.35)')+hi('M60 20V84',1.4,.4),0)},
+groom:{n:'Grooming kit',g:'care',l:0.2,s:()=>sv([[rr(30,8,14,56,6),C.char],[rr(22,62,30,12,4),'#BDB5A8'],['M60 18L66 18L72 84Q69 90 66 84L63 30Z','#BDB5A8'],['M74 18L80 18L77 30L74 84Q71 90 68 84Z','#D9D3CC']],fl(rr(24,74,26,6,2),'#8C8378')+hi('M34 14V58',1.4,.3)+st('M22 68H52',1,.2),-8)},
+period:{n:'Period products',g:'care',l:0.5,s:()=>sv([[rr(14,28,72,52,10),C.plum]],st('M18 38H82',2,.38)+fl(rr(74,34,8,10,2),'#E3DCCF')+[30,44,58].map(x=>dot(x,60,3,'rgba(255,255,255,.25)')).join(''))},
+glasses:{n:'Glasses',g:'care',l:0.3,s:()=>sv([[circ(28,50,14),'#DCE6EE'],[circ(72,50,14),'#DCE6EE']],sc(circ(28,50,14)+circ(72,50,14),C.black,3.4)+sc('M42 47C46 43 54 43 58 47',C.black,3.4)+sc('M14 46L6 32M86 46L94 32',C.black,3)+hi('M20 46C22 41 26 40 30 40M64 46C66 41 70 40 74 40',2,.8))},
+lenses:{n:'Contact lenses',g:'care',l:0.2,s:()=>sv([['M30 42H70V58H30Z','#E3DCCF'],[circ(30,50,18),C.white],[circ(70,50,18),C.sky]],st(circ(30,50,11),1.6,.2)+st(circ(70,50,11),1.6,.2))},
 passport:{n:'Passport',g:'docs',l:0.1,ess:1,s:()=>sv([[rr(26,8,50,84,4),'#6B2A3A']],sc(circ(51,42,10),'rgba(232,178,58,.9)',2)+fl('M40 62H62V65H40zM44 70H58V72H44z','rgba(232,178,58,.9)')+st('M31 8V92',1.4,.25),-8)},
-cards:{n:'Money',g:'docs',l:0.1,ess:1,s:()=>sv([['M24 14H70V44H24Z',C.sky],[rr(14,26,72,56,6),C.brown]],fl('M30 20h8v6h-8z',C.mustard)+'<path d="'+rr(18,30,64,48,4)+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>')},
-phone:{n:'Boarding pass',g:'docs',l:0,ess:1,s:()=>sv([[rr(30,4,40,92,8),C.black]],fl(rr(33,12,34,76,3),C.white)+fl(rr(33,12,34,12,3),C.navy)+fl('M39 34h8v8h-8zM53 34h8v8h-8zM39 48h8v8h-8zM50 46h3v3h-3zM56 50h5v6h-5zM50 54h4v3h-4z',C.black)+st('M39 66H61M39 72H54',1.6,.25),8)},
+cards:{n:'Cards and cash',g:'docs',l:0.1,ess:1,s:()=>sv([['M24 14H70V44H24Z',C.sky],[rr(14,26,72,56,6),C.brown]],fl('M30 20h8v6h-8z',C.mustard)+'<path d="'+rr(18,30,64,48,4)+'" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>')},
+phone:{n:'Boarding pass',g:'docs',l:0,s:()=>sv([[rr(30,4,40,92,8),C.black]],fl(rr(33,12,34,76,3),C.white)+fl(rr(33,12,34,12,3),C.navy)+fl('M39 34h8v8h-8zM53 34h8v8h-8zM39 48h8v8h-8zM50 46h3v3h-3zM56 50h5v6h-5zM50 54h4v3h-4z',C.black)+st('M39 66H61M39 72H54',1.6,.25),8)},
 cash:{n:'Cash',g:'docs',l:0.05,s:()=>sv([['M14 36H80V72H14Z','#B8C9A8'],['M22 28H88V64H22Z','#A9BFA4']],st(circ(55,46,8),1.6,.25)+st('M28 34V58M82 34V58',1.2,.2))},
 umbrella:{n:'Umbrella',g:'extras',l:0.6,s:()=>sv([['M43 10L57 10L60 72H40Z',C.navy],[rr(44,72,12,22,4),C.brown]],st('M47 12L46 70M53 12L54 70',1.2,.3)+sc('M40 40H60',C.mustard,3)+hi('M45 16L43 66',1.2,.3),30)},
 bottle:{n:'Water bottle',g:'extras',l:0.8,s:()=>sv([['M34 30Q34 22 42 22H58Q66 22 66 30V88Q66 94 60 94H40Q34 94 34 88Z','#5E7F6B'],[rr(40,8,20,16,4),C.black]],st('M34 44H66',1.4,.2)+hi('M39 30V86',2,.35),14)},
 tote:{n:'Tote bag',g:'extras',l:0.3,s:()=>sv([['M18 38H82L78 92H22Z',C.cream]],sc('M34 38C34 14 66 14 66 38',C.cream,5)+st('M34 38C34 14 66 14 66 38',1,.15)+fl(rr(40,56,20,14,3),'rgba(47,74,58,.3)'),0,shd('M34 38C34 14 66 14 66 38',5))},
-mask:{n:'Sleep mask',g:'extras',l:0.1,s:()=>sv([['M14 44C14 30 40 28 50 37C60 28 86 30 86 44C86 60 64 64 50 54C36 64 14 60 14 44Z','#5B3E8F']],sc('M14 44Q6 46 4 54M86 44Q94 46 96 54','#5B3E8F',3)+hi('M26 46Q32 51 38 46M62 46Q68 51 74 46',2,.8)+hi('M24 38Q34 33 44 38',1.2,.35))},
+mask:{n:'Sleep mask',g:'extras',l:0.1,s:()=>sv([['M14 44C14 30 40 28 50 37C60 28 86 30 86 44C86 60 64 64 50 54C36 64 14 60 14 44Z','#5B3E8F']],sc('M14 44Q6 46 4 54M86 44Q94 46 96 54','#5B3E8F',3)+'')},
 plugs:{n:'Earplugs',g:'extras',l:0.02,s:()=>sv([[rr(22,26,22,40,11),'#F5C35B'],[rr(56,32,22,40,11),'#FF8A3D']],sc('M33 66Q40 92 67 72','#8C8378',1.6)+st('M26 36H40M60 42H74',1.2,.15)+hi('M27 32V58M61 38V64',1.4,.5))},
 pjs:{n:'Sleepwear',g:'extras',l:0.8,s:()=>sv([[LS,'#B79BE0']],sc('M42 11L50 24L58 11',C.white,2.4)+[34,46,58,70].map(y=>dot(50,y,1.7,C.white)).join('')+st('M50 24V86',1.2,.18)+sc('M30 82H70M9 69L19 73M91 69L81 73',C.white,2)+fl(rr(56,36,10,9,2),'rgba(255,255,255,.35)'))},
 sanit:{n:'Hand sanitiser',g:'care',l:0.1,s:()=>sv([[rr(32,34,36,58,10),'#BFE3E8'],[rr(44,22,12,14,2),C.white],['M44 14H66V22H44Z',C.white]],fl(rr(38,52,24,24,4),C.white)+sc('M50 57V71M43 64H57','#2FA37A',3.4)+hi('M36 40V86',1.4,.5))},
@@ -639,7 +658,7 @@ const CITIES=[{id:'bcn',n:'Barcelona',cl:'mmmmmuuuummm'},{id:'lis',n:'Lisbon',cl
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const PROF={h:{n:'Hot and dry',t:'24–33°C, sunny',pk:'Sun Seeker',why:'Strong sun, no rain. Breathe and cover up.',wx:'sun',ck:'Sunscreen in the outside pocket',ex:['lis',6],key:['cap','shades','spf','sandals']},u:{n:'Hot and humid',t:'26–34°C, sudden showers',pk:'Tropic Light',why:'Sticky heat and showers. Quick-dry wins.',wx:'humid',ck:'Umbrella in the outside pocket',ex:['bkk',6],key:['umbrella','tshirt','spf','sandals']},m:{n:'Mild',t:'14–22°C, mixed',pk:'Easy City Break',why:'Cool evenings. One layer does the job.',wx:'part',ck:'Check tomorrow’s forecast once more',ex:['edi',6],key:['fleece','trainers','shades','chinos']},w:{n:'Cool and wet',t:'5–11°C, rain most days',pk:'Rainy City Break',why:'Rain most days. Waterproof beats bulky.',wx:'rain',ck:'Rain shell and boots by the door',ex:['edi',10],key:['rain','boots','umbrella','beanie']},c:{n:'Cold',t:'−3–5°C, snow likely',pk:'Cold Escape',why:'Near freezing. Wear the big coat there.',wx:'snow',ck:'Coat, hat and gloves by the door',ex:['rey',0],key:['puffer','beanie','gloves','scarf']}};
-const GOALS=[['city','Sightseeing'],['hiking','Nature'],['beach','Beach'],['eats','Food'],['night','Nights out'],['shopping','Shopping']];
+const GOALS=[['city','Sightseeing'],['hiking','Nature'],['beach','Beach'],['eats','Dining out'],['night','Nights out'],['shopping','Shopping']];
 const SAY={h:'Most travellers say it’s hot and bright all day, and evenings stay warm. Shade and water matter more than layers.',u:'Most travellers say it’s sticky from the morning, with a quick downpour most afternoons. Clothes take ages to dry.',m:'Most travellers say days are warm and sunny, but evenings turn chilly. Good to have a sweater.',w:'Most travellers say it’s grey and drizzly most days. Shoes get wet first, so waterproof ones pay off.',c:'Most travellers say the wind makes it feel colder than it is. A hat and gloves make evenings easy.'};
 const PARTS=[['Early','1–10'],['Mid','11–20'],['Late','21–31']];
 const BAGS=[['pack','30L backpack','Carry-on only',18],['combo','Backpack + case','Adds a cabin case',42]];
@@ -649,26 +668,35 @@ const W=(...o)=>`<svg viewBox="0 0 150 100" aria-hidden="true">${o.join('')}</sv
 const qbz=(t,a,b,c)=>{const u=1-t;return[u*u*a[0]+2*u*t*b[0]+t*t*c[0],u*u*a[1]+2*u*t*b[1]+t*t*c[1]]};
 const NK=[...Array(17)].map((_,i)=>qbz(.06+i*.0555,[14,22],[50,104],[86,22]));
 const LT=[.08,.24,.4,.6,.76,.92].map(t=>[6+138*t,16+56*t*(1-t)]);
+let SC_BIKINI,SC_PLATE,SC_COCKTAIL,SC_NECK;
 const SC={
 city:W(ob([['M24 34H44V94H24Z','#CDBB98'],['M80 34H100V94H80Z','#CDBB98'],['M42 44H82V94H42Z','#E2D4B8'],['M22 36L34 10L46 36Z','#5E7399'],['M78 36L90 10L102 36Z','#5E7399'],['M40 46L62 24L84 46Z','#5E7399'],['M59 28L62 2L65 28Z','#46597D']],fl(circ(62,60,8),'#9B7BE6')+sc(circ(62,60,8),'rgba(255,255,255,.6)',1.4)+st('M62 52V68M54 60H70M56.5 54.5L67.5 65.5M67.5 54.5L56.5 65.5',1,.3)+fl('M55 94V82Q62 72 69 82V94Z','#6A4E3A')+fl('M31 62V54Q34 48 37 54V62ZM31 80V72Q34 66 37 72V80ZM87 62V54Q90 48 93 54V62ZM87 80V72Q90 66 93 72V80Z','#46597D')+sc('M34 3V10M31 5.5H37M90 3V10M87 5.5H93','#E8B23A',1.6)),
  ob([[rr(92,60,46,32,7),'#2E2B33'],[rr(100,53,16,9,3),'#2E2B33'],[circ(115,76,11),'#4A4652'],[circ(115,76,7),'#4C6C9C']],dot(112,73,2.2,'rgba(255,255,255,.75)')+fl(rr(126,64,7,5,1.5),'#F5C35B'))),
 hiking:W(ob([['M44 94L92 20L140 94Z','#9DB4AE']],fl('M92 20L104 52L98 94H140Z','rgba(0,0,0,.1)')+fl('M92 20L81 37L87 35L92 41L98 35L103 37Z','#F7F4EE')),
  ob([['M8 94L58 28L108 94Z','#5E7F6B']],fl('M58 28L72 60L64 94H108Z','rgba(0,0,0,.14)')+fl('M58 28L46 46L53 43L58 49L64 43L70 46Z','#F7F4EE')),
  ob([['M124 82h4v12h-4z','#6A4E3A'],['M126 46L114 66H138Z','#2F4A3A'],['M126 56L112 78H140Z','#2F4A3A'],['M126 66L110 88H142Z','#2F4A3A']])),
-beach:W('<g transform="translate(5 0)">'+ob([['M22 50Q24 34 38 26Q46 38 46 52Q34 58 22 50Z','#FF7A59'],['M70 50Q68 34 54 26Q46 38 46 52Q58 58 70 50Z','#FF7A59'],['M24 64H68Q66 74 56 78L50 94H42L36 78Q26 74 24 64Z','#FF7A59']],sc('M38 26L34 8M54 26L58 8M22 50Q14 52 10 48M70 50Q78 52 82 48M24 64L17 69M68 64L75 69','#FF7A59',2.6)+[[32,42],[40,48],[58,40],[52,48],[36,72],[46,70],[56,72],[44,82]].map(([x,y])=>dot(x,y,1.8,'rgba(255,255,255,.75)')).join(''))
+beach:W('<g transform="translate(5 0)">'+(SC_BIKINI=ob([['M22 50Q24 34 38 26Q46 38 46 52Q34 58 22 50Z','#FF7A59'],['M70 50Q68 34 54 26Q46 38 46 52Q58 58 70 50Z','#FF7A59'],['M24 64H68Q66 74 56 78L50 94H42L36 78Q26 74 24 64Z','#FF7A59']],sc('M38 26L34 8M54 26L58 8M22 50Q14 52 10 48M70 50Q78 52 82 48M24 64L17 69M68 64L75 69','#FF7A59',2.6)+[[32,42],[40,48],[58,40],[52,48],[36,72],[46,70],[56,72],[44,82]].map(([x,y])=>dot(x,y,1.8,'rgba(255,255,255,.75)')).join('')))
  +ob([['M106 24C106 10 130 10 130 26L129 84C129 96 107 96 107 84Z','#9B7BE6']],sc('M109 44Q118 34 118 26Q118 34 127 44','#F7F4EE',3.4)+dot(118,26,2,'#F7F4EE'))
  +ob([['M84 30C84 16 108 16 108 32L107 88C107 98 85 98 85 88Z','#6FB7D2']],sc('M87 50Q96 40 96 32Q96 40 105 50','#F7F4EE',3.4)+dot(96,32,2,'#F7F4EE'))+'</g>'),
-eats:W(ob([[circ(75,52,38),'#F7F4EE'],[circ(75,52,27),'#EFE8DC']],sc(circ(75,52,34.5),'#E8B23A',1.2)+fl('M54 62Q64 40 94 46Q80 50 70 64Z','#E06B4A')+fl('M62 52C62 43 87 41 89 50C91 59 64 61 62 52Z','#B98A5E')+st('M68 47L72 56M75 46L79 55M82 46L85 54',1.4,.25)+dot(70,63,3.4,'#8FA58A')+dot(77,65,2.6,'#7C8F6E')+dot(86,59,2.4,'#8FA58A')+dot(60,45,2.4,'#F2547D')+dot(60,45,1,'#F5C35B')),
+eats:W(SC_PLATE=ob([[circ(75,52,38),'#F7F4EE'],[circ(75,52,27),'#EFE8DC']],sc(circ(75,52,34.5),'#E8B23A',1.2)+fl('M54 62Q64 40 94 46Q80 50 70 64Z','#E06B4A')+fl('M62 52C62 43 87 41 89 50C91 59 64 61 62 52Z','#B98A5E')+st('M68 47L72 56M75 46L79 55M82 46L85 54',1.4,.25)+dot(70,63,3.4,'#8FA58A')+dot(77,65,2.6,'#7C8F6E')+dot(86,59,2.4,'#8FA58A')+dot(60,45,2.4,'#F2547D')+dot(60,45,1,'#F5C35B')),
  ob([[rr(30,10,3,20,1.5),'#BDB5A8'],[rr(35.5,10,3,20,1.5),'#BDB5A8'],[rr(41,10,3,20,1.5),'#BDB5A8'],['M30 26H44V32Q44 40 37 42Q30 40 30 32Z','#BDB5A8'],[rr(34.5,40,5,52,2.5),'#BDB5A8']]),
  ob([['M108 10Q121 16 119 44H108Z','#D9D3CC'],[rr(107.5,42,8,50,3),'#2E2B33']],hi('M110 14V40',1.2,.6))),
-night:W(ob([['M46 42H104L75 70Z','#DCE6EE'],[rr(73.5,68,3,20,1.5),'#DCE6EE'],['M60 92Q75 85 90 92V94H60Z','#DCE6EE']],fl('M52 45H98L75 66Z','#F2547D')+fl('M52 45H98L96.4 46.6H53.6Z','#FFB38A')+sc('M92 30L72 58','#F5C35B',1.8)+dot(90,33,4,'#C2185B')+dot(103,42,7,'#9FD07F')+dot(103,42,5,'#C8E6A8')+st('M103 37V47M98 42H108',1,.25)),
+night:W(SC_COCKTAIL=ob([['M46 42H104L75 70Z','#DCE6EE'],[rr(73.5,68,3,20,1.5),'#DCE6EE'],['M60 92Q75 85 90 92V94H60Z','#DCE6EE']],fl('M52 45H98L75 66Z','#F2547D')+fl('M52 45H98L96.4 46.6H53.6Z','#FFB38A')+sc('M92 30L72 58','#F5C35B',1.8)+dot(90,33,4,'#C2185B')+dot(103,42,7,'#9FD07F')+dot(103,42,5,'#C8E6A8')+st('M103 37V47M98 42H108',1,.25)),
  sc('M6 16Q75 44 144 16','#8C8378',1.6)+LT.map(([x,y],i)=>{const c=['#FFC46B','#F2547D','#9B7BE6'][i%3];return `<circle cx="${x}" cy="${y+6}" r="8" fill="${c}" opacity=".25"/>`+fl(rr(x-1.6,y,3.2,3,1),'#8C8378')+dot(x,y+6,3.8,c)+dot(x-1.2,y+4.8,1.1,'rgba(255,255,255,.8)')}).join('')),
 shopping:W(ob([['M58 34H124L128 94H54Z','#6A4A9E']],fl('M58 34H124L124.5 41H57.5Z','rgba(255,255,255,.14)')+sc('M76 36C76 12 106 12 106 36','#E8B23A',3)+sc(rr(80,58,22,16,3),'#E8B23A',1.6)+fl('M91 62L94 66L91 70L88 66Z','#E8B23A')),
- ob([...NK.map(([x,y])=>[circ(+x.toFixed(1),+y.toFixed(1),3.3),'#F7F4EE']),['M50 66L58 74L50 88L42 74Z','#9B7BE6']],dot(50,64.5,2.4,'#E8B23A')+st('M42 74H58M46 74L50 66L54 74L50 88Z',1,.25)+hi('M47 71L50 68',1.2,.8)))};
+ SC_NECK=ob([...NK.map(([x,y])=>[circ(+x.toFixed(1),+y.toFixed(1),3.3),'#F7F4EE']),['M50 66L58 74L50 88L42 74Z','#9B7BE6']],dot(50,64.5,2.4,'#E8B23A')+st('M42 74H58M46 74L50 66L54 74L50 88Z',1,.25)+hi('M47 71L50 68',1.2,.8)))};
+const V1=(vb,...o)=>`<svg viewBox="${vb}" aria-hidden="true">${o.join('')}</svg>`;
+const SC1={
+city:V1('0 0 100 100',ob([['M10 36L50 12L90 36Z','#E2D4B8'],['M12 36H88V44H12Z','#CDBB98'],...[18,32,46,60,74].map(x=>[rr(x,44,8,36,1.5),'#EFE6D2']),['M10 80H90V87H10Z','#CDBB98'],['M5 87H95V94H5Z','#BBA780']],fl(circ(50,28,4),'#BBA780')+[18,32,46,60,74].map(x=>st(`M${x+2.7} 47V77M${x+5.3} 47V77`,.9,.14)).join('')+st('M12 40H88',1,.15))),
+hiking:V1('0 0 100 100',ob([['M6 92L50 18L94 92Z','#5E7F6B']],fl('M50 18L64 52L56 92H94Z','rgba(0,0,0,.14)')+fl('M50 18L38 38L45 35L50 41L56 35L62 38Z','#F7F4EE'))),
+beach:V1('8 4 88 92',SC_BIKINI),
+eats:V1('33 10 84 84',SC_PLATE),
+night:V1('34 22 82 76',SC_COCKTAIL),
+shopping:V1('6 14 88 82',SC_NECK)};
 function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" stroke-width="3.5" fill="none"/><path d="${rr(27,10,36,50,10)}" fill="#2F4A3A"/><path d="${rr(34,34,22,18,4)}" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>`;const cs=`<path d="M70 14V6H80V14" stroke="#6A4E3A" stroke-width="3" fill="none"/><path d="${rr(62,14,26,44,5)}" fill="#D8C3A0"/><path d="M69 18V54M81 18V54" stroke="rgba(0,0,0,.18)" stroke-width="2"/><circle cx="67" cy="60" r="2.5" fill="#26231F"/><circle cx="83" cy="60" r="2.5" fill="#26231F"/>`;return `<svg viewBox="0 0 90 64" aria-hidden="true"><g transform="translate(${k==='combo'?-14:0} 0)">${bp}</g>${k==='combo'?cs:''}</svg>`}
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const ROWS=[['top','Top',['tshirt','shirt','knit','dress']],['bottom','Bottom',['jeans','chinos','skirt','shorts']],['layer','Layer',['hoodie','fleece','blazer']]];
-const NEEDS=[['meds','Medication'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
+const NEEDS=[['meds','Medicine'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
 const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs and money']];
 /* 3x3 capsule: 3 tops x 3 bottoms x 3 layers. Every top pairs with every bottom, every layer goes over every base. A dress is a whole outfit. */
 const CAPK=['top','bottom','layer'];
@@ -701,10 +729,10 @@ if(hot){add('cap');add('sandals')}
 if(g('beach')){add('swim');add('sandals')}
 if(wet||cold)add('trainers2',{maybe:1});
 add('charger');add('pbank');add('buds');if(city().plug)add('adapter');add('laptop',{maybe:1});add('ereader',{maybe:1});
-add('brush');add('paste');add('deo');add('sanit');
+add('brush');add('hair');add('groom');add('deo');add('sanit');
 if(hot||g('beach')||g('hiking'))add('spf');
 S.needs.forEach(n=>add(n));
-add('passport');add('phone');add('cards');add('insure');add('license',{maybe:1});if(S.budget===0||p==='h'||p==='u')add('cash');
+add('passport');add('phone');add('cards');add('insure');add('license',{maybe:1});
 if(wet||p==='u')add('umbrella');
 if(S.budget===0||hot||g('hiking'))add('bottle');
 if(g('shopping')||S.budget===0)add('tote');
@@ -724,33 +752,33 @@ function vSetup(){const p=P();return `${hdr()}<div class="pad"><h2 class="h">Whe
 <div class="lbl">When</div><div class="when"><label class="msel"><span class="sr">Month</span><select id="msel"><option value="" disabled${S.pm?'':' selected'}>Month</option>${MONL.map((m,i)=>`<option value="${i}"${S.pm&&S.month===i?' selected':''}>${m}</option>`).join('')}</select><i class="ti ti-chevron-down" aria-hidden="true"></i></label><div class="seg" role="group" aria-label="Part of the month">${PARTS.map((t,i)=>`<button class="${ON(S.part===i)}" data-a="part" data-v="${i}">${t[0]}<small>${t[1]}</small></button>`).join('')}</div></div>
 ${S.pc0&&S.pm?`<div class="wxc"><div class="wxt">${wx(p.wx)}<div><b>${S.part!=null?PARTS[S.part][0]+' ':''}${MONL[S.month]}: ${p.n.toLowerCase()}</b><span>${p.t}</span></div></div><p class="say"><span class="av" aria-hidden="true"><i></i><i></i><i></i></span><span>${SAY[pc()]}</span></p></div>`:`<div class="wxc wxe"><i class="ti ti-cloud" aria-hidden="true"></i><span>Pick a place and a month to see the weather, and what travellers say about it.</span></div>`}
 <div class="dbrow"><div><div class="lbl">How many days?</div><div class="stepr"><button data-a="days" data-v="-1" aria-label="Fewer days">−</button><b>${S.days} days</b><button data-a="days" data-v="1" aria-label="More days">+</button></div></div><div><div class="lbl">Bag <span class="hint">· ${S.bag==='pack'?'30L':'+ case'}</span></div><div class="seg bagseg">${BAGS.map(b=>`<button class="${ON(S.bag===b[0])}" data-a="bag" data-v="${b[0]}" aria-label="${b[1]}" aria-pressed="${S.bag===b[0]}">${bagIcon(b[0])}</button>`).join('')}</div></div></div>
-<div class="lbl">Plans <span class="hint">· pick any</span></div><div class="plans">${GOALS.map(g=>`<button class="plan ${ON(S.goals.includes(g[0]))}" data-a="goal" data-v="${g[0]}" aria-pressed="${S.goals.includes(g[0])}"><span class="pv">${SC[g[0]]}</span><b>${g[1]}</b></button>`).join('')}</div>
-</div><div class="cta"><button class="btn" data-a="next">Next: your style</button></div>`}
+<div class="lbl">Plans <span class="hint">· pick any</span></div><div class="plans">${GOALS.map(g=>`<button class="plan ${ON(S.goals.includes(g[0]))}" data-a="goal" data-v="${g[0]}" aria-pressed="${S.goals.includes(g[0])}"><span class="pv">${SC1[g[0]]}</span><b>${g[1]}</b></button>`).join('')}</div>
+</div><div class="cta"><button class="btn" data-a="next">Next</button></div>`}
 function vStyle(){return `${hdr()}<div class="pad"><h2 class="h">What do you like to wear?</h2><p class="sub">Garments only. No gender labels.</p>
 <div class="seg" style="margin-top:4px"><button class="${ON(!S.smart)}" data-a="smart" data-v="0">Casual</button><button class="${ON(S.smart)}" data-a="smart" data-v="1">Chic</button></div>
 ${ROWS.map(r=>`<div class="lbl">${r[1]}</div><div class="sc cards">${r[2].map(id=>`<button class="card ${ON(S[r[0]]===id)}" data-a="pick" data-k="${r[0]}" data-v="${id}" aria-pressed="${S[r[0]]===id}">${art(id)}<b>${I[id].n}</b></button>`).join('')}</div>`).join('')}
 <button class="ghost" data-a="auto"><i class="ti ti-sparkles" aria-hidden="true"></i>Choose for me</button>
-</div><div class="cta"><button class="btn" data-a="next">Next: personal needs</button></div>`}
-function vNeeds(){return `${hdr()}<div class="pad"><h2 class="h">Anything personal?</h2><p class="sub">Optional. Picks go to your don’t-forget row.</p>
+</div><div class="cta"><button class="btn" data-a="next">Continue</button></div>`}
+function vNeeds(){return `${hdr()}<div class="pad"><h2 class="h">Anything personal?</h2><p class="sub">Optional. Picks go into your pack.</p>
 <div class="needs">${NEEDS.map(n=>`<button class="need ${ON(S.needs.includes(n[0]))}" data-a="need" data-v="${n[0]}" aria-pressed="${S.needs.includes(n[0])}">${art(n[0])}<b>${n[1]}</b></button>`).join('')}<button class="need other" data-a="other"><span class="plus" aria-hidden="true"><i class="ti ti-plus"></i></span><b>Other</b></button></div>
-</div><div class="cta"><button class="btn2" data-a="skip">Skip</button><button class="btn" data-a="next">Build my pack</button></div>`}
+</div><div class="cta"><button class="btn2 txt" data-a="skip">Skip</button><button class="btn" data-a="next">Build my pack</button></div>`}
 const pctB=v=>Math.max(1,Math.round(v/BAGS.find(b=>b[0]===S.bag)[3]*100))+'%';
 function swapSugg(L){const c=L.filter(x=>S.pk.has(x.id)&&!x.ess&&!x.worn&&vol(x)>0).sort((a,b)=>(b.maybe?1:0)-(a.maybe?1:0)||vol(b)-vol(a))[0];if(!c)return null;const a=c.alt&&!L.some(x=>x.id===c.alt&&S.pk.has(x.id))?I[c.alt]:null;if(a&&!c.maybe)return{id:c.id,alt:c.alt,t:`Swap the ${c.n.toLowerCase()} for a ${a.n.toLowerCase()}. Frees ${pctB(c.l-a.l)} of the bag.`,b:'Swap'};return{id:c.id,t:`Leave the ${c.n.toLowerCase()} at home. Frees ${pctB(vol(c))} of the bag.`,b:'Leave it'}}
-const EO=['passport','phone','cards','insure','charger','meds','period','glasses','lenses','brush'];
+const EO=['passport','cards','insure','meds','charger'];
 function vLay(){const p=P(),L=build(),s=stats(L),core=L.filter(x=>!x.maybe),ess=core.filter(x=>x.ess).sort((a,b)=>EO.indexOf(a.id)-EO.indexOf(b.id)),restIn=core.filter(x=>!x.ess).every(x=>S.pk.has(x.id));
-const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=(g==='wear'?[core.find(x=>x.cap===0),core.find(x=>x.cap===1)].filter(Boolean).map(x=>x.id):g==='basics'?['socks']:it.slice(0,1).map(x=>x.id)).map(art).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span><div class="mb"><i style="width:${it.length?k/it.length*100:0}%"></i></div></button>`};
+const tile=([g,n])=>{const it=core.filter(x=>x.g===g),k=it.filter(x=>S.pk.has(x.id)).length,ar=(g==='wear'?[core.find(x=>x.cap===0),core.find(x=>x.cap===1)].filter(Boolean).map(x=>x.id):g==='basics'?['socks']:g==='extras'?['bottle']:it.slice(0,1).map(x=>x.id)).map(art).join('');return `<button class="grp g-${g}" data-a="group" data-v="${g}" aria-label="${n}, ${k} of ${it.length} packed"><div class="art">${ar}</div><b>${g==='docs'?'Docs':n}</b><span>${k}/${it.length}</span><div class="mb"><i style="width:${it.length?k/it.length*100:0}%"></i></div></button>`};
 const sg=s.full?swapSugg(L):null;
-return `${hdr()}<div class="pad"><div><span class="tag">${city().n} · ${MONL[S.month]} · ${S.days} days · ${bagName()}</span><h2 class="h">${p.pk}</h2></div>
-<p class="intro2">Everything ${p.n.toLowerCase()} days ask for, ready to go. Tick things off as they go in, and nothing gets left behind.</p>
-<div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}${x.n}</button>`).join('')}</div></div>
+return `${hdr()}<div class="pad"><div><span class="tag trip">${city().n} · ${MONL[S.month]} · ${S.days} days · ${bagName()}</span><h2 class="h">Time to pack</h2></div>
+<p class="intro2">Tick things off as they go in, so nothing gets left behind.</p>
+<div class="df"><div class="dfh"><b>Don’t forget</b><span>${ess.filter(x=>S.pk.has(x.id)).length} of ${ess.length}</span></div><div class="sc">${ess.map(x=>`<button class="dc ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${x.n}</button>`).join('')}</div></div>
 <div class="lay">${tile(GR[0])}${tile(GR[1])}${tile(GR[2])}<div class="bw">${bagSvg(s.p,{id:'bg1',full:s.full,res:s.res,from:S.prevP})}<div class="pct"><b>${Math.round(s.p*100)}<small>%</small></b><span>${s.full?'Too full to close':s.used===0?'Empty. Tap a group.':s.p>.85?'Nearly full':'Room to spare'}</span></div></div>${tile(GR[3])}${tile(GR[4])}${tile(GR[5])}</div>
 ${sg?`<div class="fullb"><div><b>Bag’s full</b>${sg.t}</div><button data-a="swap" data-v="${sg.id}" data-alt="${sg.alt||''}">${sg.b}</button></div>`:''}
-</div><div class="cta"><button class="btn" data-a="${restIn?'next':'packall'}">${restIn?'Night-before check':'Pack the suggested items'}</button></div>`}
+</div><div class="cta"><button class="btn" data-a="${restIn?'next':'packall'}">${restIn?'Final check':'Packing complete'}</button></div>`}
 function vIntro(){const F=[['tshirt',-46,-14],['jeans',38,12],['socks',-18,20],['hoodie',30,-10],['passport',-36,16],['charger',20,-18],['cap',-8,10],['brush',44,24]];
 return `<div class="start"><div class="drop" aria-hidden="true">${bagSvg(.72,{id:'bgI',from:0})}${F.map(([id,x,r],i)=>`<span class="fall" style="--i:${i};--x:${x}px;--r:${r}deg">${art(id)}</span>`).join('')}</div>
-<div class="itx"><span class="brand">LightPack</span><h1 class="h">Pack calculator</h1><p>Everything you need for a short trip, worked out to fit one small bag.</p></div></div><div class="cta"><button class="btn" data-a="start">Calculate pack</button></div>`}
+<div class="itx"><span class="brand">LightPack</span><h1 class="h">Pack Right</h1><p>Ever packed too much, or not enough? We work out the wardrobe you need from the forecast and what travellers say, so it all fits one small bag.</p></div></div><div class="cta"><button class="btn" data-a="start">Plan my pack</button></div>`}
 function vCheck(){const p=P(),L=build(),s=stats(L),miss=L.filter(x=>x.ess&&!S.pk.has(x.id)),inb=L.filter(x=>S.pk.has(x.id)),ok=!s.full;
-return `${hdr()}<div class="pad"><h2 class="h">Night-before check</h2><p class="sub">${city().n}, ${MONL[S.month]}. ${p.t}.</p>
+return `${hdr()}<div class="pad"><h2 class="h">Final check</h2><p class="sub">${city().n}, ${MONL[S.month]}. ${p.t}.</p>
 <div class="nb">${bagSvg(s.p,{id:'bg2',full:s.full,closed:ok,res:s.res,from:s.p})}<div><b class="${ok?'ok':'no'}">${ok?'The bag closes':'It won’t close'}</b><span>${Math.round(s.p*100)}% full</span></div></div>
 ${miss.length?`<div class="miss"><div class="dfh"><b>Still out</b></div><div class="sc">${miss.map(x=>`<button class="dc" data-a="tog" data-v="${x.id}">${art(x.id)}${x.n}</button>`).join('')}</div></div>`:''}
 <div class="lbl">In the bag</div><div class="mini">${GR.map(([g])=>{const r=inb.filter(x=>x.g===g);return r.length?`<div class="mrow">${r.map(x=>`<span title="${x.n}">${art(x.id)}</span>`).join('')}</div>`:''}).join('')}</div>
@@ -795,7 +823,7 @@ const AUTO={c:['knit','jeans','fleece'],w:['tshirt','jeans','hoodie'],m:['tshirt
 $('#app').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=b.dataset.v;
 switch(a){
 case'back':go(Math.max(0,S.step-1));break;
-case'next':if(S.step===0&&!(S.pc0&&S.pm)){toast('<b>Pick a place and a month</b> so we can check the weather.');break}if(S.step===3&&build().some(x=>!x.maybe&&x.ess&&!S.pk.has(x.id))){scr.scrollTo({top:0,behavior:'smooth'});const df=scr.querySelector('.df');if(df){df.classList.remove('blink');void df.offsetWidth;df.classList.add('blink')}toast('<b>Tick off everything in Don’t forget</b> before the night-before check.');break}if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${S.days} days · ${bagName()}</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
+case'next':if(S.step===0&&!(S.pc0&&S.pm)){toast('<b>Pick a place and a month</b> so we can check the weather.');break}if(S.step===3&&build().some(x=>!x.maybe&&x.ess&&!S.pk.has(x.id))){scr.scrollTo({top:0,behavior:'smooth'});const df=scr.querySelector('.df');if(df){df.classList.remove('blink');void df.offsetWidth;df.classList.add('blink')}toast('<b>Tick off everything in Don’t forget</b> before the final check.');break}if(S.step===2){over.innerHTML=`${bagSvg(.15,{id:'bg3',from:0})}<h3>Packing for ${MONL[S.month]}</h3><p>${city().n} · ${P().n.toLowerCase()} · ${S.days} days · ${bagName()}</p>`;over.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>over.querySelectorAll('.lvl').forEach(g=>g.style.transform=`translateY(${g.dataset.to}px)`)));setTimeout(()=>{over.classList.remove('on');S.prevP=0;go(3)},900)}else go(S.step+1);break;
 case'skip':S.needs=[];go(3);break;
 case'city':S.city=v;S.pc0=true;render();break;
 case'month':setMonth(+v);break;
