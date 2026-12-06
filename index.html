@@ -350,7 +350,9 @@ footer{padding:28px var(--g);display:flex;justify-content:space-between;gap:12px
 .caph b{font-size:22px;font-weight:800;letter-spacing:-.02em;background:var(--ag);-webkit-background-clip:text;background-clip:text;color:transparent}
 .caph span{font-size:13px;color:var(--mut)}
 .cap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;align-items:start}
-.ccol{display:flex;flex-direction:column;gap:10px}.ccol small{font-size:13px;color:var(--mut);text-align:center}
+.ccol{display:flex;flex-direction:column;gap:10px}
+.swp{display:flex;flex-direction:column;gap:6px;margin-top:2px}.swp small{font-size:12px;color:var(--mut);text-align:center}
+.swc{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;border:1.5px dashed var(--gb);border-radius:12px;background:transparent;padding:4px 6px;font-size:13px;line-height:1.15;text-align:left;color:inherit}.swc svg{width:32px;height:32px;flex:none}.ccol small{font-size:13px;color:var(--mut);text-align:center}
 .cap .cp{position:relative;z-index:1;background:light-dark(#FFFFFF,#2B2633)}
 .cpx{visibility:hidden}
 .cap .cp.mb{background:light-dark(#FBF7F2,#1C1922)}
@@ -840,11 +842,14 @@ function bagIcon(k){const bp=`<path d="M38 12C38 4 52 4 52 12" stroke="#22382B" 
 const BUD=[['€','Tight'],['€€','Mid'],['€€€','Treat']];
 const NEEDS=[['meds','Medicine'],['period','Period products'],['glasses','Glasses'],['lenses','Contact lenses'],['skin','Skincare']];
 const GR=[['wear','Wear'],['basics','Basics'],['extras','Extras'],['tech','Tech'],['care','Care'],['docs','Docs and money']];
-/* CAPSULE. Piece counts (FORM) are [tops, bottoms, layers], sized to fit the bag:
+/* CAPSULE. Counts decide how many, weather decides which, picks decide the look.
+   FORM = [tops, bottoms, layers] by trip length and bag:
      30L backpack: 1 day 1/1/1 · 2-3 days 2/1/1 · 4-6 days 3/1/1 · 7+ days 3/2/2
      Backpack + case: 1 day 1/1/1 · 2 days 2/1/1 · 3-5 days 2/2/1 · 6+ days 3/2/2
-   Never more than 2 bottoms; a dress counts as a bottom. A second layer only comes if it is a different kind
-   (warm knit vs jacket). With the case, on 3-5 day trips a second bottom of the same kind is optional.
+   BOTTOMS. The one you wear is the most weather-proof pick: long trousers, unless it's hot (h/u), then a light
+   piece. From 2 days a light second bottom (shorts, skirt, dress) comes along if picked; it weighs under 1L.
+   A second pair of long trousers only when FORM allows 2 bottoms. Never more than 2.
+   Picks that get no slot show as "Or swap in" under their column (S.lead puts one into a slot).
    Outfits = tops x bottoms x layers. Rain shell or puffer sits outside the capsule and is worn on the way.
    STYLE. Two sets, each garment lives in one. Picks are many per row and kept across both tabs.
    SEASON. Only shorts and the casual dress (and sandals, in build) are dropped in cool and cold profiles. Warm layers stay everywhere: evenings get chilly.
@@ -860,7 +865,7 @@ function sel(){const s=S.sel||{top:[],bottom:[],layer:[]},o={};CAPK.forEach(k=>o
 function fillFor(k,up,p){const hot=p==='h'||p==='u',U={top:['shirt','blouse'],bottom:['trousers','chinos'],layer:hot?['blazer']:p==='m'?['blazer','lcoat']:['blazer','coat']}[k],C0={top:['tshirt','longtee','tank'],bottom:hot?['shorts','jeans','joggers']:['jeans','joggers','chinos'],layer:hot?['denim','cardi','hoodie']:p==='m'?['denim','hoodie','cardi']:['knit','hoodie','denim']}[k];return up?[...U,...C0]:[...C0,...U]}
 const dayW=d=>d+(d===1?' day':' days');
 const FORM=(d,bag=S.bag)=>bag==='combo'?(d<=1?[1,1,1]:d===2?[2,1,1]:d<=5?[2,2,1]:[3,2,2]):(d<=1?[1,1,1]:d<=3?[2,1,1]:d<=6?[3,1,1]:[3,2,2]);
-const LKIND=id=>['denim','blazer','lcoat','coat'].includes(id)?'jacket':'warm';
+const LONG=id=>BKIND(id)==='pants';let EXTRA=[[],[],[]];
 const BKIND=id=>DRESS.includes(id)?'dress':['skirt','dskirt'].includes(id)?'skirt':id==='shorts'?'shorts':'pants';
 const basicsN=d=>d;
 const CHK=[['charge','Charge phone and power bank'],['pass','Save the boarding pass offline'],['wx',''],['liq','Liquids under 100ml, in one clear bag']];
@@ -884,12 +889,15 @@ const say=()=>{const c=clim();return SAY2[c.k==='c'?(c.snow?'':c.r==='d'?'cd':'c
 function build(){const p=pc(),d=S.days,L=[],hot=p==='h'||p==='u',wet=p==='w',cold=p==='c',g=k=>S.goals.includes(k);
 const add=(id,o={})=>{if(!L.some(x=>x.id===id))L.push({id,q:1,...o,...(S.qo[id]!=null?{q:S.qo[id]}:{})})};
 const sl0=sel(),sl={top:sl0.top.filter(x=>!DRESS.includes(x)),bottom:[...sl0.bottom,...sl0.top.filter(x=>DRESS.includes(x))],layer:sl0.layer},all=CAPK.flatMap(k=>sl0[k]),upMost=all.filter(isUp).length>all.length/2,F=FORM(d);
-CAPK.forEach((k,r)=>{const n=F[r],pk=sl[k].slice(0,n),up=pk.length?pk.every(isUp):upMost,a=[...pk],fill=fillFor(k,up,p).filter(x=>fits(x)&&!a.includes(x));
-if(r===2&&n>1){const k0=a[0]||fill[0];const rest=[...a.slice(1),...fill].filter(x=>x!==k0);a.length=0;if(k0)a.push(k0);for(const x of rest){if(a.length>=n)break;if(!a.some(y=>LKIND(y)===LKIND(x)))a.push(x)}}
-else while(a.length<n&&fill.length)a.push(fill.shift());
-if(r===0&&g('night')&&!all.some(x=>isUp(x)||DRESS.includes(x))&&n>1&&pk.length<n)a[n-1]='shirt';
-const tee=a.find(x=>TEES.includes(x));
-a.forEach((id,j)=>add(id,{cap:r,slot:j,maybe:S.bag==='combo'&&r===1&&j===1&&d>=3&&d<=5&&BKIND(a[0])===BKIND(id)?1:0,worn:r===1&&j===0?1:0}))});
+const ld=S.lead||{};
+CAPK.forEach((k,r)=>{const n=F[r],src=ld[r]&&sl[k].includes(ld[r])?(r===1?[ld[r],...sl[k].filter(x=>x!==ld[r])]:[...sl[k].filter(x=>x!==ld[r]).slice(0,n-1),ld[r]]):sl[k],pk=src.slice(0,n),up=pk.length?pk.every(isUp):upMost,fill=fillFor(k,up,p).filter(x=>fits(x)&&!pk.includes(x));let a;
+if(r===1){const hot=p==='h'||p==='u',lp=src.filter(LONG),lt=src.filter(x=>!LONG(x)),main=(hot&&lt[0])||lp[0]||fill.find(LONG)||lt[0]||fill[0];a=[main];
+  const light=lt.find(x=>x!==main),long2=lp.find(x=>x!==main);
+  if(d>=2&&light)a.push(light);else if(hot&&d>=2&&long2)a.push(long2);else if(F[1]>=2){const l2=long2||fill.find(x=>LONG(x)&&x!==main);if(l2)a.push(l2)}}
+else{a=[...pk];while(a.length<n&&fill.length)a.push(fill.shift());
+  if(r===0&&g('night')&&!all.some(x=>isUp(x)||DRESS.includes(x))&&n>1&&pk.length<n)a[n-1]='shirt'}
+EXTRA[r]=S.sel?sl[k].filter(x=>!a.includes(x)):[];
+a.forEach((id,j)=>add(id,{cap:r,slot:j,worn:r===1&&j===0?1:0}))});
 {const o=wet||p==='u'?'rain':cold&&!L.some(x=>x.id==='coat')?'puffer':null;if(o)add(o,{cap:3,worn:1});else{const c=L.find(x=>x.cap===2&&OUTER.includes(x.id));if(c)c.worn=1}}
 const bq=basicsN(d);
 add(wet||cold?'boots':'trainers',{worn:1});
@@ -966,10 +974,11 @@ return head+(g==='basics'?basicsRec():'')+`<div class="its">${core.map(itc).join
 const COUNT=['under','socks','swim'];
 function looksOf(L){const on=r=>L.filter(x=>x.cap===r&&S.pk.has(x.id)),t=on(0).length,b=on(1),dr=b.filter(x=>DRESS.includes(x.id)).length,ly=Math.max(1,on(2).length);return{looks:(t*(b.length-dr)+dr)*ly*(t+b.length?1:0),pieces:L.filter(x=>x.cap<3&&S.pk.has(x.id)).length}}
 function basicsRec(){const d=S.days;return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(d)}</b>: one pair of socks and underwear a day.</span></p>`}
-function wearSheet(L){const lk=looksOf(L),out=L.filter(x=>x.cap===3),F=FORM(S.days);
-const cp=x=>`<button class="cp ${ON(S.pk.has(x.id))} ${x.maybe&&!S.pk.has(x.id)?'mb':''}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`;
-const pl=(n,w)=>n+' '+w+(n>1?'s':''),opt=L.some(x=>x.cap<3&&x.maybe);
-return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span>Worked out for <b>${dayW(S.days)}</b> and your ${S.bag==='combo'?'backpack and case':'30L backpack'}: ${pl(F[0],'top')}, ${pl(F[1],'bottom')}, ${pl(F[2],'layer')}. You travel in one of these outfits.</span></p>${lk.looks?`<div class="caph"><b>${pl(lk.looks,'outfit')}</b><span>from ${pl(lk.pieces,'piece')}.</span></div>`:''}<div class="cap">${ROWN.map((n,r)=>`<div class="ccol"><small>${n}</small>${L.filter(x=>x.cap===r).map(cp).join('')}</div>`).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}<p class="cnote">Any top goes with any bottom.${opt?' The dashed bottom is optional: it’s the same kind as the first.':''}</p>`}
+function wearSheet(L){const lk=looksOf(L),out=L.filter(x=>x.cap===3),cnt=r=>L.filter(x=>x.cap===r).length;
+const cp=x=>`<button class="cp ${ON(S.pk.has(x.id))}" data-a="tog" data-v="${x.id}" aria-pressed="${S.pk.has(x.id)}">${art(x.id)}<b>${x.n}</b>${x.q>1?`<em class="qb">×${x.q}</em>`:''}${x.worn?'<em class="wt2">Wear it</em>':''}<i class="ck" aria-hidden="true"></i></button>`;
+const sw=r=>EXTRA[r].length?`<div class="swp"><small>Or swap in</small>${EXTRA[r].map(id=>`<button class="swc" data-a="swapin" data-k="${r}" data-v="${id}" aria-label="Swap in ${I[id].n}">${art(id)}<span>${I[id].n}</span></button>`).join('')}</div>`:'';
+const pl=(n,w)=>n+' '+w+(n>1?'s':'');
+return `<p class="rec"><i class="ti ti-calculator" aria-hidden="true"></i><span><b>${dayW(S.days)}</b>: ${pl(cnt(0),'top')}, ${pl(cnt(1),'bottom')}, ${pl(cnt(2),'layer')}. Mix any top with any bottom, and travel in one outfit.</span></p>${lk.looks?`<div class="caph"><b>${pl(lk.looks,'outfit')}</b><span>from ${pl(lk.pieces,'piece')}.</span></div>`:''}<div class="cap">${ROWN.map((n,r)=>`<div class="ccol"><small>${n}</small>${L.filter(x=>x.cap===r).map(cp).join('')}${sw(r)}</div>`).join('')}</div>${out.length?`<div class="capo"><small>Outerwear</small>${out.map(cp).join('')}</div>`:''}`}
 function fly(id){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const scrn=$('#app'),SR=scrn.getBoundingClientRect(),t=scr.querySelector('.g-'+I[id].g),b=scr.querySelector('.bw .bag');if(!t||!b)return;const a=t.getBoundingClientRect(),c=b.getBoundingClientRect(),fx=a.left+a.width/2-SR.left-26,fy=a.top+a.height*.4-SR.top-26,tx=c.left+c.width/2-SR.left-26,ty=c.top+c.height*.45-SR.top-26,el=document.createElement('div');el.className='fly';el.innerHTML=art(id);scrn.appendChild(el);const mx=(fx+tx)/2,my=Math.min(fy,ty)-60,r=(Math.random()*60-30)|0;el.animate([{transform:`translate(${fx}px,${fy}px) scale(1) rotate(0)`,opacity:1},{transform:`translate(${mx}px,${my}px) scale(1.15) rotate(${r}deg)`,opacity:1,offset:.45},{transform:`translate(${tx}px,${ty}px) scale(.3) rotate(${r*2}deg)`,opacity:.4}],{duration:620,easing:'cubic-bezier(.45,0,.6,1)'}).onfinish=()=>el.remove()}
 function render(){const V=S.intro?vIntro:[vSetup,vStyle,vNeeds,vLay,vCheck][S.step];const y=scr.scrollTop;scr.innerHTML=V();scr.scrollTop=y;
 if(S.sheet)sheet.innerHTML=sheetHtml();
@@ -1000,6 +1009,7 @@ case'bag':S.bag=v;render();break;
 case'part':S.part=+v;render();break;
 case'goal':S.goals=S.goals.includes(v)?S.goals.filter(x=>x!==v):[...S.goals,v];render();break;
 case'smart':S.smart=v==='1';render();break;
+case'swapin':{const r=+b.dataset.k,ids=()=>build().filter(x=>x.cap<3).map(x=>x.id),before=ids();S.lead={...(S.lead||{}),[r]:v};const after=ids(),gone=before.filter(x=>!after.includes(x)),wasOn=gone.some(x=>S.pk.has(x));gone.forEach(x=>S.pk.delete(x));if(wasOn)after.filter(x=>!before.includes(x)).forEach(x=>S.pk.add(x));render();break}
 case'goup':closeSheet();S.smart=true;render();scr.scrollTop=0;break;
 case'skipup':closeSheet();go(2);break;
 case'pick':{const k=b.dataset.k;S.sel=sel();S.sel[k]=S.sel[k].includes(v)?S.sel[k].filter(x=>x!==v):[...S.sel[k],v];render();break}
